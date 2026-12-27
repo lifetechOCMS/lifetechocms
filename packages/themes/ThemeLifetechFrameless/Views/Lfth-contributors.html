@@ -1,0 +1,65 @@
+<!-- Views/Lfth-contributors.html -->
+<section
+  id="contributors"
+  class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden"
+>
+  <!-- Header -->
+  <div
+    class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-block"
+  >
+    <div class="max-w-2xl">
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400"
+        >MarketHub Ecosystem</span
+      >
+      <h2 class="mt-2 font-display font-bold text-3xl text-white">
+        Top MarketHub Contributors
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-400">
+        Independent builders publishing verified Modules, Themes, and Plugins.
+        <span class="font-mono text-cyan-300 ml-1">
+          <span id="contributors-total-builders">8</span> Contributors •
+          <span id="contributors-total-products">62</span> Registered Products
+        </span>
+      </p>
+    </div>
+
+    <a
+      href="<?= ltSiteUrl() ?>/contributors-all"
+      class="magnetic-btn self-start md:self-auto px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#070B14] font-semibold text-xs sm:text-sm transition shadow-lg shadow-cyan-500/20 inline-flex items-center gap-2 shrink-0"
+    >
+      <span>View All Contributors</span>
+      <i class="fa-solid fa-arrow-right text-xs"></i>
+    </a>
+  </div>
+
+  <!-- Dual-Row Opposing Marquee Slider -->
+  <div
+    id="lt-contributors-showcase"
+    data-contributors-endpoint="/products/markethub/contributors?limit=12"
+    class="space-y-5 relative"
+  >
+    <!-- Edge Gradient Fades -->
+    <div
+      class="hidden sm:block absolute left-0 top-0 bottom-0 w-16 lt-edge-fade-l z-10 pointer-events-none"
+    ></div>
+    <div
+      class="hidden sm:block absolute right-0 top-0 bottom-0 w-16 lt-edge-fade-r z-10 pointer-events-none"
+    ></div>
+
+    <!-- Row 1: Left -> Right -->
+    <div class="marquee-group overflow-hidden">
+      <div
+        id="lt-contributors-row-1"
+        class="flex w-max gap-5 animate-marquee-ltr"
+      ></div>
+    </div>
+
+    <!-- Row 2: Right -> Left -->
+    <div class="marquee-group overflow-hidden">
+      <div
+        id="lt-contributors-row-2"
+        class="flex w-max gap-5 animate-marquee-rtl"
+      ></div>
+    </div>
+  </div>
+</section>

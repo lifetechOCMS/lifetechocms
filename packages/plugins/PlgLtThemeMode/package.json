@@ -1,0 +1,12 @@
+{
+    "ltId": "179598984050614",
+    "packageName": "PlgLtThemeMode",
+    "packageType": "plugin",
+    "version": "1.0.0",
+    "dependsOn": [],
+    "isPublished": null,
+    "readme": "Framework-wide Dark &amp; Light Theme Mode Manager",
+    "description": "Shared dark\/light mode state, no-FOUC initializer, and CSS design tokens for LifeTech OCMS themes and modules",
+    "languageUsed": "javascript, css",
+    "ltVersion": "2.8.1"
+}

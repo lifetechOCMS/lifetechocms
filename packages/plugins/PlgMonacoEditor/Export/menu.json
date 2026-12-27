@@ -1,0 +1,18 @@
+[
+    {
+        "ltId": "179766404260822",
+        "packageName": "PlgMonacoEditor",
+        "menuLevel": 1,
+        "menuName": "PlgMonacoEditor",
+        "contentName": null,
+        "parentMenuId": null,
+        "routePath": "#",
+        "slug": null,
+        "target": "_self",
+        "sortOrder": 8,
+        "updatedAt": "2026-12-19 08:07:22",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    }
+]

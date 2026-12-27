@@ -14,6 +14,8 @@ use Lt\Modules\MdLt\Services\TbPageContentService;
 
 use Lt\Modules\MdLt\Models\TbPage;
 use Lt\Modules\MdLt\Models\TbPackage;
+use Lt\Modules\MdLt\Models\TbPageContent;
+use Lt\Modules\MdLt\Services\LtService;
 use Lt\Modules\MdLt\Services\TbRoleService;
 
 use DbConnect;
@@ -36,689 +38,282 @@ class TbContentService
         $this->userId = LtSession::get('ltUid');
         $this->request = new LtRequest;
     }
+
     
-    public function store($model, $isService){
+    public function store($model, $isService = false)
+    {
         $menuService = new TbMenuService();
         $pageService = new TbPageService();
-        //check whether the parameter is object or an array
+
+        // 1. Validate and hydrate $this->contentModel
         if (is_object($model) && ($model->className ?? '') === 'tb_content') {
-        $this->contentModel = $model;
-        }
-        // If it's an object or array (not tb_content), copy its values
-        elseif (is_iterable($model)) {
+            $this->contentModel = $model;
+        } elseif (is_iterable($model)) {
             foreach ($model as $key => $value) {
                 $this->contentModel->$key = $value;
             }
-           
+        } else {
+            return LtResponse::json("Content Value should be Array or Object", 3502, 100);
         }
-        else {
-            // Unsupported input
-            return  LtResponse::json("Content Value should be Array or Object", 3502, 100); 
+
+        // 2. Safely extract properties (PHP 8.1+ null-safe)
+        $contentName         = trim((string) ($this->contentModel->contentName ?? ''));
+        $packageName         = trim((string) ($this->contentModel->packageName ?? ''));
+        $contentType         = strtolower(trim((string) ($this->contentModel->contentType ?? '')));
+        $storeType           = trim((string) ($this->contentModel->storeType ?? ''));
+        $pageType            = trim((string) ($this->contentModel->pageType ?? ''));
+        $isPage              = $this->contentModel->isPage ?? false;
+        $isMenu              = $this->contentModel->isMenu ?? false;
+        $additionalPath      = trim((string) ($this->contentModel->additionalPath ?? ''));
+        $contentBody         = $this->request->content ?? ($this->contentModel->content ?? '');
+
+        $packageResourceType = trim((string) ($this->contentModel->packageResourceType ?? ''));
+
+        unset(
+            $this->contentModel->isPage,
+            $this->contentModel->isMenu,
+            $this->contentModel->content
+        );
+
+        if ($contentName === '') {
+            return LtResponse::json("Content name is required.", 3501, 100);
         }
-        
-        $contentName = $this->contentModel->contentName;
-        $packageName = $this->contentModel->packageName;
-        $mvcType = ucfirst($this->contentModel->mvcType);
-        $contentType = $this->contentModel->contentType;
-        $storeType = $this->contentModel->storeType;
-        $pageType = $this->contentModel->pageType;
-        $isPage = $this->contentModel->isPage;
-        $isMenu = $this->contentModel->isMenu;
-        $themeResourceType = $this->contentModel->themeResourceType;
-        $additionalPath = $this->contentModel->additionalPath;
-        
-         //check for extension
-            $extension = pathinfo($contentName, PATHINFO_EXTENSION);
-            if($contentType == 'module' || $contentType == 'plugin'){
-                if ($extension === '') {
-                    if($mvcType == 'View'){
-                        $contentName = $contentName.".html";
-                    }else{
-                        $contentName = $contentName.".php";
-                    }
-                    
-                } 
-            }else if ($contentType == 'theme'){
-                if ($extension === '') {
-                    $contentName = $contentName.".html";
-                } 
-            }
-            
-            
-        $this->contentModel->select();
-        if($packageName){
-            $this->contentModel->where('contentName', '=', $contentName)->andWhere('packageName', '=', $packageName);
-        }else{
-            $this->contentModel->where('contentName', '=', $contentName);
+
+        //Guard against empty packageResourceType for folder-backed package content
+        if (in_array($contentType, ['module', 'plugin', 'theme'], true) && $storeType === 'folder' && $packageResourceType === '') {
+            return LtResponse::json("Package resource type is required.", 3501, 100);
         }
-        
-      $exist = $this->contentModel->get();
-        
-        if(count($exist) > 0){
-            return  LtResponse::json("Content {$contentName} record already exist", 3503, 100); 
-        }
-        
-        $this->contentModel->select('MAX(sort_order) AS highestSortNo')->where('packageName', '=', $packageName)->get();
-        
-        $highestSortNo = $this->contentModel->responseData[0]->highestSortNo ?? null; 
-    
-        if (empty($highestSortNo)) {
-          $highestSortNo =   8;
-        }else{ 
-            $highestSortNo += 8;
-        }
-        
-        // checking if role of developer is available, then auto publish it for developer
-        $roleModel = new TbRoleService();
-        $developerRoleId = "accbc87e4b5ce2";
-        $roleExist = $roleModel->roleExist($developerRoleId);
-        
-        $contentId = ltId();
-        $this->contentModel->contentName = $contentName;
-        $this->contentModel->ltId = $contentId;
-        $this->contentModel->sortOrder = $highestSortNo;
-        $this->contentModel->updatedBy = $this->userId;
-        $this->contentModel->updatedAt = $this->ltNow;
-        $this->contentModel->createdAt = $this->ltNow;
-        if($roleExist){
-            if($mvcType == 'View' || $themeResourceType == 'View'){
-                $this->contentModel->$developerRoleId = 1;
+
+        // 3. Normalize file extension based on contentType and packageResourceType
+        $extension = pathinfo($contentName, PATHINFO_EXTENSION);
+        if ($extension === '') {
+            if ($contentType === 'module' || $contentType === 'plugin') {
+                $contentName .= ($packageResourceType === 'Views') ? '.html' : '.php';
+            } elseif ($contentType === 'theme') {
+                $contentName .= '.html';
             }
         }
 
-        // return $template;
+        // 4. Check uniqueness using a clean model instance (prevents query state pollution)
+        $checkModel = new TbContent();
+        $checkModel->select();
+        if ($packageName !== '') {
+            $checkModel->where('contentName', '=', $contentName)
+                ->andWhere('packageName', '=', $packageName);
+        } else {
+            $checkModel->where('contentName', '=', $contentName);
+        }
+
+        $exist = $checkModel->get();
+        if (!empty($exist)) {
+            return LtResponse::json("Content {$contentName} record already exists", 3503, 100);
+        }
+
+        // 5. Calculate next sortOrder using a clean model instance
+        $sortModel = new TbContent();
+        $sortModel->select('MAX(sort_order) AS highestSortNo');
+        if ($packageName !== '') {
+            $sortModel->where('packageName', '=', $packageName);
+        }
+        $sortModel->get();
+
+        $highestSortNo = $sortModel->responseData[0]->highestSortNo ?? null;
+        $highestSortNo = empty($highestSortNo) ? 8 : ((int) $highestSortNo + 8);
+
+        // 6. Check developer role
+        $roleModel       = new TbRoleService();
+        $developerRoleId = 'accbc87e4b5ce2';
+        $roleExist       = $roleModel->roleExist($developerRoleId);
+
+        // 7. Prepare and insert tb_content record
+        $contentId                               = ltId();
+        $this->contentModel->contentName         = $contentName;
+        $this->contentModel->packageResourceType = $packageResourceType;
+        $this->contentModel->ltId                = $contentId;
+        $this->contentModel->sortOrder           = $highestSortNo;
+        $this->contentModel->updatedBy           = $this->userId;
+        $this->contentModel->updatedAt           = $this->ltNow;
+        $this->contentModel->createdAt           = $this->ltNow;
+
+        if ($roleExist && $packageResourceType === 'Views') {
+            $this->contentModel->$developerRoleId = 1;
+        }
+
         $this->contentModel->insert();
-        
-        if($this->contentModel->responseCategory == 200){
-            $packageModel = new TbPackage();
-            $defaultTheme = $packageModel->select('package_name')->where('packageType', '=', 'theme')->andWhere('isThemeDefault', '=', 1)->get();
-            $defaultThemePackage = $defaultTheme[0]->packageName;
-            
-            
-            if($contentType == 'module' || $contentType == 'plugin'){
 
-                if($storeType === 'folder'){
-                    //creating file and ddm file for this page $contentType
-                    $path="packages/".$contentType.'s/'.$packageName.'/'.$mvcType.'s/';
-                    $ddmpath="packages/".$contentType.'s/'.$packageName.'/ddm';
-                    $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-                    $ddmFilename = $ddmContentName.'.'.$mvcType.'.lifetech';
-                    LtFile::path($path)->createFile($contentName);
-                    LtFile::path($ddmpath)->createFile($ddmFilename);
-                    $template = $this->autoCreateTemplate($packageName, $contentName, $mvcType, $isService, $contentType);
-                    if($template){
-                        LtFile::path($path)->writeFile($contentName, $template);
-                        LtFile::path($ddmpath)->writeFile($ddmFilename, $template);
-                    }
-                    
-                }
-
-        
-                if($mvcType == 'View'){
-                    
-                    $contentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
-                    $path = '/'.$packageName.'/'.$contentRoutePath;
-                    $pageId = ltId();
-                    $pageModel = [
-                        'ltId' => $pageId,
-                        'pageName'=> $contentName, 
-                        'packageName' => $packageName, 
-                        'routePath' => $path,
-                        'pageType' => $pageType,
-                        'themeLayout' => 'Default.html',
-                        'themeLayoutPackage' => $defaultThemePackage,
-                        'createdFrom' => $contentType,
-                        'updatedAt' => $this->ltNow,
-                        'createdAt' => $this->ltNow,
-                    ];
-                    if($roleExist){
-                        $pageModel[$developerRoleId] = 1;
-                    }
-                    // creating page for the package content
-                    
-                    $result = $pageService->store($pageModel);
-                    
-                    if($pageType !== 'api'){
-                                 // Create menu for the package
-                         
-                        $parentId = $menuService->getMenuId($packageName);
-                        
-                        $menuModel = [
-                            'menuName'=> $contentName, 
-                            'contentName'=> $contentName, 
-                            'packageName' => $packageName, 
-                            'routePath' => $path,
-                            'parentMenuId' => $parentId->ltId,
-                            'target' => '_blank',
-                            'menuLevel' => '2',
-                            'isPublished' => '1',
-                            'publishedAt' => $this->ltNow,
-                            'updatedAt' => $this->ltNow,
-                            'createdAt' => $this->ltNow,
-                        ];
-                         if($roleExist){
-                            $menuModel[$developerRoleId] = 1;
-                        }
-                        
-                        $result = $menuService->store($menuModel);
-                        
-                    }
-                    
-                    // publish to page content
-                    $pageContent = [
-                        "pageId" => $pageId,
-                        "contentId" => $contentId,
-                        "publishStatus" => 1,
-                        "contentType" => $contentType,
-                        "packageName" => $packageName,
-                        "publishSource" => "content"
-                    ];
-                    // 
-                     $pageContentService = new TbPageContentService();
-                     $publishedContent = $pageContentService->publishPageContent($pageContent);
-                     
-                    
-                    // if($pageType == 'theme'){
-                        
-                    //     $pageContent = [
-                    //         "pageId" => $pageId,
-                    //         "contentType" => 'theme',
-                    //         "packageName" => $packageName,
-                    //     ];
-                    //   $pageContentService->publishPageRegion($pageContent);
-                    // }
-                    
-                    
-                    $this->contentModel->responseData->routePath = $path;
-
-                }
-            }
-            else if($contentType == 'theme'){
-                    
-                    if($storeType === 'folder'){
-                        //creating file and ddm file for this page $contentType
-                        if(!empty($additionalPath)){
-                            $additionalPath = ltrim($additionalPath, '/');
-                        }
-                        
-                        $path="packages/".$contentType.'s/'.$packageName.'/'.$themeResourceType.'s/'.$additionalPath;
-                        
-                        $ddmpath="packages/".$contentType.'s/'.$packageName.'/ddm';
-                        $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-                        $ddmFilename = $ddmContentName.'.'.$themeResourceType.'.lifetech';
-                        LtFile::path($path)->createFile($contentName);
-                        LtFile::path($ddmpath)->createFile($ddmFilename);
-                    
-                    }     
-                    
-                    if($themeResourceType == 'View'){
-                        
-                        $contentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
-                        $path = '/'.$packageName.'/'.$contentRoutePath;
-                        $pageId = ltId();
-                        $pageModel = [
-                            'ltId' => $pageId,
-                            'pageName'=> $contentName, 
-                            'packageName' => $packageName, 
-                            'routePath' => $path,
-                            'pageType' => "theme",
-                            'themeLayout' => 'Default.html',
-                            'themeLayoutPackage' => $packageName,
-                            'createdFrom' => $contentType,
-                            'updatedAt' => $this->ltNow,
-                            'createdAt' => $this->ltNow,
-                        ];
-                        if($roleExist){
-                            $pageModel[$developerRoleId] = 1;
-                        }
-                        
-                        // // creating page for the package content
-                        $pageService->store($pageModel);
-                        
-                        //// Menu Start
-                        $parentId = $menuService->getMenuId($packageName);
-                        
-                        $menuModel = [
-                            'menuName'=> $contentName, 
-                            'contentName'=> $contentName, 
-                            'packageName' => $packageName, 
-                            'routePath' => $path,
-                            'parentMenuId' => $parentId->ltId,
-                            'target' => '_blank',
-                            'menuLevel' => '2',
-                            'isPublished' => '1',
-                            'publishedAt' => $this->ltNow,
-                            'updatedAt' => $this->ltNow,
-                            'createdAt' => $this->ltNow,
-                        ];
-                        if($roleExist){
-                            $menuModel[$developerRoleId] = 1;
-                        }
-                        // creating menu for the package content
-                        $menuService->store($menuModel);
-                        
-                        // Page Content
-                         // publish to page content
-                        $pageContent = [
-                            "pageId" => $pageId,
-                            "contentId" => $contentId,
-                            "publishStatus" => 1,
-                            "contentType" => $contentType,
-                            "packageName" => $packageName,
-                            "publishSource" => "content"
-                        ];
-                        // 
-                         $pageContentService = new TbPageContentService();
-                         $pageContentService->publishPageContent($pageContent);
-                        
-                         $this->contentModel->responseData->routePath = $path;
-                         $this->contentModel->responseData->isPublished = 1;
-                        
-                    }
-                    
-            }else if($contentType == 'text' || $contentType == 'html'){
-                $path = '/'.$contentName;
-                if($isMenu){
-                    
-                    $menuModel = [
-                            'menuName'=> $contentName, 
-                            'contentName'=> $contentName, 
-                            'routePath' => $path,
-                            'target' => '_blank',
-                            'menuLevel' => '1',
-                            'isPublished' => '1',
-                            'publishedAt' => $this->ltNow
-                        ];
-                         if($roleExist){
-                            $menuModel[$developerRoleId] = 1;
-                        }
-                        
-                        $result = $menuService->store($menuModel);
-                    
-                }
-                if($isPage){
-                    $pageId = ltId();
-                    $pageModel = [
-                        'ltId' => $pageId,
-                        'pageName'=> $contentName,
-                        'routePath' => $path,
-                        'pageType' => $pageType,
-                        'themeLayout' => 'Default.html',
-                        'themeLayoutPackage' => $defaultThemePackage,
-                        'createdFrom' => 'lifecontent',
-                        'updatedAt' => $this->ltNow,
-                        'createdAt' => $this->ltNow,
-                    ];
-                    if($roleExist){
-                        $pageModel[$developerRoleId] = 1;
-                    }
-                    // creating page for the package content
-                    $pageService = new TbPageService();
-                    $result = $pageService->store($pageModel);
-                    
-                    
-                    // publish to page content
-                    $pageContent = [
-                        "pageId" => $pageId,
-                        "contentId" => $contentId,
-                        "publishStatus" => 1,
-                        "contentType" => $contentType,
-                        "publishSource" => "content"
-                    ];
-                    // 
-                     $pageContentService = new TbPageContentService();
-                     $publishedContent = $pageContentService->publishPageContent($pageContent);
-                     
-                    
-                    if($pageType == 'theme'){
-                        
-                        $pageContent = [
-                            "pageId" => $pageId,
-                            "contentType" => 'theme',
-                        ];
-                        $pageContentService->publishPageRegion($pageContent);
-                    }
-                    
-                    
-                    $this->contentModel->responseData->routePath = $path;
-                }
-            }
-            
+        if ((int) $this->contentModel->responseCategory !== 200) {
+            return $this->contentModel->responseJson();
         }
-        // return $template;
+
+        // 8. Handle post-insert scaffolding & page/menu registration
+
+        if (in_array(strtolower($contentType), ['module', 'plugin', 'theme'], true)) {
+
+            if ($storeType === 'folder') {
+                $path           = $this->buildPackageFilePath($contentType, $packageName, $packageResourceType, $additionalPath);
+                $ddmPath        = "packages/{$contentType}s/{$packageName}/ddm";
+                $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
+                $ddmFilename    = "{$ddmContentName}.{$packageResourceType}.lifetech";
+
+                LtFile::path($path, 'yes')->createFile($contentName);
+                LtFile::path($ddmPath, 'yes')->createFile($ddmFilename);
+
+                if ($contentType === 'module' || $contentType === 'plugin') {
+                    $template = $this->autoCreateTemplate($packageName, $contentName, $packageResourceType, (bool) $isService, $contentType);
+                    if ($template) {
+                        LtFile::path($path)->writeFile($contentName, $template);
+                        LtFile::path($ddmPath)->writeFile($ddmFilename, $template);
+                    }
+                }
+            }
+
+            if ($packageResourceType === 'Views') {
+                $contentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
+                $routePath        = "/{$packageName}/{$contentRoutePath}";
+                $pageId           = ltId();
+                $resolvedPageType = ($contentType === 'theme') ? 'theme' : $pageType;
+
+                $pageModel = [
+                    'ltId'        => $pageId,
+                    'pageName'    => $contentName,
+                    'packageName' => $packageName,
+                    'routePath'   => $routePath,
+                    'pageType'    => $resolvedPageType,
+                    'createdFrom' => $contentType,
+                    'updatedAt'   => $this->ltNow,
+                    'createdAt'   => $this->ltNow,
+                ];
+
+                // Only assign Default.html theme layout to frontend ('theme') pages, NOT 'api' or 'router'
+                if ($resolvedPageType === 'theme') {
+                    $pageModel['themeLayout']        = 'Default.html';
+                    $pageModel['themeLayoutPackage'] = ($contentType === 'theme')
+                        ? $packageName
+                        : $this->getDefaultThemePackageName();
+                }
+
+                if ($roleExist) {
+                    $pageModel[$developerRoleId] = 1;
+                }
+
+                $pageService->store($pageModel);
+
+                if ($contentType === 'theme' || $pageType !== 'api') {
+                    $parentMenu   = $menuService->getMenuId($packageName);
+                    $parentMenuId = is_object($parentMenu) ? ($parentMenu->ltId ?? null) : null;
+
+                    $menuModel = [
+                        'menuName'     => $contentName,
+                        'contentName'  => $contentName,
+                        'packageName'  => $packageName,
+                        'routePath'    => $routePath,
+                        'parentMenuId' => $parentMenuId,
+                        'target'       => '_self',
+                        'menuLevel'    => '2',
+                        'isPublished'  => '1',
+                        'publishedAt'  => $this->ltNow,
+                        'updatedAt'    => $this->ltNow,
+                        'createdAt'    => $this->ltNow,
+                    ];
+
+                    if ($roleExist) {
+                        $menuModel[$developerRoleId] = 1;
+                    }
+
+                    $menuService->store($menuModel);
+                }
+
+                $pageContent = [
+                    'pageId'        => $pageId,
+                    'contentId'     => $contentId,
+                    'publishStatus' => 1,
+                    'contentType'   => $contentType,
+                    'packageName'   => $packageName,
+                    'publishSource' => 'content',
+                ];
+
+                (new TbPageContentService())->publishPageContent($pageContent);
+
+                if (is_object($this->contentModel->responseData)) {
+                    $this->contentModel->responseData->routePath = $routePath;
+                    $this->contentModel->responseData->isPublished = 1;
+                }
+            }
+
+        } elseif ($contentType === 'text' || $contentType === 'html') {
+            $lifeContentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
+            $filePath             = 'includes/lifecontents';
+            $routePath            = '/' . $lifeContentRoutePath;
+
+            LtFile::path($filePath)->createFile($contentName, $contentBody);
+
+            if ($isMenu) {
+                $menuModel = [
+                    'menuName'    => $contentName,
+                    'contentName' => $contentName,
+                    'packageName' => $packageName,
+                    'routePath'   => $routePath,
+                    'target'      => '_self',
+                    'menuLevel'   => '1',
+                    'isPublished' => '1',
+                    'publishedAt' => $this->ltNow,
+                ];
+
+                if ($roleExist) {
+                    $menuModel[$developerRoleId] = 1;
+                }
+
+                $menuService->store($menuModel);
+            }
+
+            if ($isPage) {
+                $pageId    = ltId();
+                $pageModel = [
+                    'ltId'        => $pageId,
+                    'pageName'    => $contentName,
+                    'packageName' => $packageName,
+                    'routePath'   => $routePath,
+                    'pageType'    => $pageType,
+                    'createdFrom' => 'FromLifeContent',
+                    'updatedAt'   => $this->ltNow,
+                    'createdAt'   => $this->ltNow,
+                ];
+
+                if ($pageType === 'theme') {
+                    $pageModel['themeLayout']        = 'Default.html';
+                    $pageModel['themeLayoutPackage'] = $this->getDefaultThemePackageName();
+                }
+
+                if ($roleExist) {
+                    $pageModel[$developerRoleId] = 1;
+                }
+
+                $pageService->store($pageModel);
+
+                $pageContent = [
+                    'pageId'        => $pageId,
+                    'contentId'     => $contentId,
+                    'publishStatus' => 1,
+                    'contentType'   => $contentType,
+                    'packageName'   => $packageName,
+                    'publishSource' => 'content',
+                ];
+
+                (new TbPageContentService())->publishPageContent($pageContent);
+
+                if (is_object($this->contentModel->responseData)) {
+                    $this->contentModel->responseData->routePath = $routePath;
+                    $this->contentModel->responseData->isPublished = 1;
+                }
+            }
+        }
+
         return $this->contentModel->responseJson();
-        
     }
     
     
-// public function store($model, $isService = false) {
-//     $menuService = new TbMenuService();
-//     $pageService = new TbPageService();
-
-//     // 1. Validate and hydrate $this->contentModel
-//     if (is_object($model) && ($model->className ?? '') === 'tb_content') {
-//         $this->contentModel = $model;
-//     } elseif (is_iterable($model)) {
-//         foreach ($model as $key => $value) {
-//             $this->contentModel->$key = $value;
-//         }
-//     } else {
-//         return LtResponse::json("Content Value should be Array or Object", 3502, 100);
-//     }
-
-//     // 2. Safely extract properties (PHP 8.1+ null-safe)
-//     $contentName       = trim($this->contentModel->contentName ?? '');
-//     $packageName       = trim($this->contentModel->packageName ?? '');
-//     $mvcType           = ucfirst(trim($this->contentModel->mvcType ?? ''));
-//     $contentType       = trim($this->contentModel->contentType ?? '');
-//     $storeType         = trim($this->contentModel->storeType ?? '');
-//     $pageType          = trim($this->contentModel->pageType ?? '');
-//     $isPage            = $this->contentModel->isPage ?? false;
-//     $isMenu            = $this->contentModel->isMenu ?? false;
-//     $themeResourceType = trim($this->contentModel->themeResourceType ?? '');
-//     $additionalPath    = trim($this->contentModel->additionalPath ?? '');
-
-//     // Remove non-table helper properties so they don't break ORM insert()
-//     unset(
-//         $this->contentModel->pageType,
-//         $this->contentModel->isPage,
-//         $this->contentModel->isMenu,
-//         $this->contentModel->additionalPath
-//     );
-
-//     if ($contentName === '') {
-//         return LtResponse::json("Content name is required.", 3501, 100);
-//     }
-
-//     // 3. Normalize file extension based on contentType and mvcType
-//     $extension = pathinfo($contentName, PATHINFO_EXTENSION);
-//     if ($extension === '') {
-//         if ($contentType === 'module' || $contentType === 'plugin') {
-//             $contentName .= ($mvcType === 'View') ? '.html' : '.php';
-//         } elseif ($contentType === 'theme') {
-//             $contentName .= '.html';
-//         }
-//     }
-
-//     // 4. Check uniqueness using a clean model instance (prevents query state pollution)
-//     $checkModel = new TbContent();
-//     $checkModel->select();
-//     if ($packageName !== '') {
-//         $checkModel->where('contentName', '=', $contentName)
-//                   ->andWhere('packageName', '=', $packageName);
-//     } else {
-//         $checkModel->where('contentName', '=', $contentName);
-//     }
-
-//     $exist = $checkModel->get();
-//     if (!empty($exist)) {
-//         return LtResponse::json("Content {$contentName} record already exists", 3503, 100);
-//     }
-
-//     // 5. Calculate next sortOrder using a clean model instance
-//     $sortModel = new TbContent();
-//     $sortModel->select('MAX(sort_order) AS highestSortNo');
-//     if ($packageName !== '') {
-//         $sortModel->where('packageName', '=', $packageName);
-//     }
-//     $sortModel->get();
-
-//     $highestSortNo = $sortModel->responseData[0]->highestSortNo ?? null;
-//     $highestSortNo = empty($highestSortNo) ? 8 : ((int) $highestSortNo + 8);
-
-//     // 6. Check developer role
-//     $roleModel       = new TbRoleService();
-//     $developerRoleId = 'accbc87e4b5ce2';
-//     $roleExist       = $roleModel->roleExist($developerRoleId);
-
-//     // 7. Prepare and insert tb_content record
-//     $contentId                       = ltId();
-//     $this->contentModel->contentName = $contentName;
-//     $this->contentModel->ltId        = $contentId;
-//     $this->contentModel->sortOrder   = $highestSortNo;
-//     $this->contentModel->updatedBy   = $this->userId;
-//     $this->contentModel->updatedAt   = $this->ltNow;
-//     $this->contentModel->createdAt   = $this->ltNow;
-
-//     if ($roleExist && ($mvcType === 'View' || $themeResourceType === 'View')) {
-//         $this->contentModel->$developerRoleId = 1;
-//     }
-
-//     $this->contentModel->insert();
-
-//     if ((int) $this->contentModel->responseCategory !== 200) {
-//         return $this->contentModel->responseJson();
-//     }
-
-//     // 8. Handle post-insert scaffolding & page/menu registration
-//     if ($contentType === 'module' || $contentType === 'plugin') {
-
-//         if ($storeType === 'folder') {
-//             $path           = "packages/{$contentType}s/{$packageName}/{$mvcType}s/";
-//             $ddmPath        = "packages/{$contentType}s/{$packageName}/ddm";
-//             $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-//             $ddmFilename    = "{$ddmContentName}.{$mvcType}.lifetech";
-
-//             LtFile::path($path)->createFile($contentName);
-//             LtFile::path($ddmPath)->createFile($ddmFilename);
-
-//             $template = $this->autoCreateTemplate($packageName, $contentName, $mvcType, $isService, $contentType);
-//             if ($template) {
-//                 LtFile::path($path)->writeFile($contentName, $template);
-//                 LtFile::path($ddmPath)->writeFile($ddmFilename, $template);
-//             }
-//         }
-
-//         if ($mvcType === 'View') {
-//             $contentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
-//             $routePath        = "/{$packageName}/{$contentRoutePath}";
-//             $pageId           = ltId();
-
-//             $pageModel = [
-//                 'ltId'        => $pageId,
-//                 'pageName'    => $contentName,
-//                 'packageName' => $packageName,
-//                 'routePath'   => $routePath,
-//                 'pageType'    => $pageType,
-//                 'createdFrom' => $contentType,
-//                 'updatedAt'   => $this->ltNow,
-//                 'createdAt'   => $this->ltNow,
-//             ];
-
-//             // Only assign Default.html theme layout to frontend ('theme') pages, NOT 'api' or 'router'
-//             if ($pageType === 'theme') {
-//                 $pageModel['themeLayout']        = 'Default.html';
-//                 $pageModel['themeLayoutPackage'] = $this->getDefaultThemePackageName();
-//             }
-
-//             if ($roleExist) {
-//                 $pageModel[$developerRoleId] = 1;
-//             }
-
-//             $pageService->store($pageModel);
-
-//             if ($pageType !== 'api') {
-//                 $parentMenu   = $menuService->getMenuId($packageName);
-//                 $parentMenuId = is_object($parentMenu) ? ($parentMenu->ltId ?? null) : null;
-
-//                 $menuModel = [
-//                     'menuName'     => $contentName,
-//                     'contentName'  => $contentName,
-//                     'packageName'  => $packageName,
-//                     'routePath'    => $routePath,
-//                     'parentMenuId' => $parentMenuId,
-//                     'target'       => '_blank',
-//                     'menuLevel'    => '2',
-//                     'isPublished'  => '1',
-//                     'publishedAt'  => $this->ltNow,
-//                     'updatedAt'    => $this->ltNow,
-//                     'createdAt'    => $this->ltNow,
-//                 ];
-
-//                 if ($roleExist) {
-//                     $menuModel[$developerRoleId] = 1;
-//                 }
-
-//                 $menuService->store($menuModel);
-//             }
-
-//             $pageContent = [
-//                 'pageId'        => $pageId,
-//                 'contentId'     => $contentId,
-//                 'publishStatus' => 1,
-//                 'contentType'   => $contentType,
-//                 'packageName'   => $packageName,
-//                 'publishSource' => 'content',
-//             ];
-
-//             (new TbPageContentService())->publishPageContent($pageContent);
-
-//             if (is_object($this->contentModel->responseData)) {
-//                 $this->contentModel->responseData->routePath = $routePath;
-//             }
-//         }
-
-//     } elseif ($contentType === 'theme') {
-
-//         if ($storeType === 'folder') {
-//             $cleanSubPath   = !empty($additionalPath) ? ltrim($additionalPath, '/') : '';
-//             $path           = "packages/{$contentType}s/{$packageName}/{$themeResourceType}s/{$cleanSubPath}";
-//             $ddmPath        = "packages/{$contentType}s/{$packageName}/ddm";
-//             $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-//             $ddmFilename    = "{$ddmContentName}.{$themeResourceType}.lifetech";
-
-//             LtFile::path($path)->createFile($contentName);
-//             LtFile::path($ddmPath)->createFile($ddmFilename);
-//         }
-
-//         if ($themeResourceType === 'View') {
-//             $contentRoutePath = pathinfo($contentName, PATHINFO_FILENAME);
-//             $routePath        = "/{$packageName}/{$contentRoutePath}";
-//             $pageId           = ltId();
-
-//             $pageModel = [
-//                 'ltId'               => $pageId,
-//                 'pageName'           => $contentName,
-//                 'packageName'        => $packageName,
-//                 'routePath'          => $routePath,
-//                 'pageType'           => 'theme',
-//                 'themeLayout'        => 'Default.html',
-//                 'themeLayoutPackage' => $packageName,
-//                 'createdFrom'        => $contentType,
-//                 'updatedAt'          => $this->ltNow,
-//                 'createdAt'          => $this->ltNow,
-//             ];
-
-//             if ($roleExist) {
-//                 $pageModel[$developerRoleId] = 1;
-//             }
-
-//             $pageService->store($pageModel);
-
-//             $parentMenu   = $menuService->getMenuId($packageName);
-//             $parentMenuId = is_object($parentMenu) ? ($parentMenu->ltId ?? null) : null;
-
-//             $menuModel = [
-//                 'menuName'     => $contentName,
-//                 'contentName'  => $contentName,
-//                 'packageName'  => $packageName,
-//                 'routePath'    => $routePath,
-//                 'parentMenuId' => $parentMenuId,
-//                 'target'       => '_blank',
-//                 'menuLevel'    => '2',
-//                 'isPublished'  => '1',
-//                 'publishedAt'  => $this->ltNow,
-//                 'updatedAt'    => $this->ltNow,
-//                 'createdAt'    => $this->ltNow,
-//             ];
-
-//             if ($roleExist) {
-//                 $menuModel[$developerRoleId] = 1;
-//             }
-
-//             $menuService->store($menuModel);
-
-//             $pageContent = [
-//                 'pageId'        => $pageId,
-//                 'contentId'     => $contentId,
-//                 'publishStatus' => 1,
-//                 'contentType'   => $contentType,
-//                 'packageName'   => $packageName,
-//                 'publishSource' => 'content',
-//             ];
-
-//             (new TbPageContentService())->publishPageContent($pageContent);
-
-//             if (is_object($this->contentModel->responseData)) {
-//                 $this->contentModel->responseData->routePath   = $routePath;
-//                 $this->contentModel->responseData->isPublished = 1;
-//             }
-//         }
-
-//     } elseif ($contentType === 'text' || $contentType === 'html') {
-
-//         $routePath = '/' . $contentName;
-
-//         if ($isMenu) {
-//             $menuModel = [
-//                 'menuName'    => $contentName,
-//                 'contentName' => $contentName,
-//                 'routePath'   => $routePath,
-//                 'target'      => '_blank',
-//                 'menuLevel'   => '1',
-//                 'isPublished' => '1',
-//                 'publishedAt' => $this->ltNow,
-//             ];
-
-//             if ($roleExist) {
-//                 $menuModel[$developerRoleId] = 1;
-//             }
-
-//             $menuService->store($menuModel);
-//         }
-
-//         if ($isPage) {
-//             $pageId    = ltId();
-//             $pageModel = [
-//                 'ltId'        => $pageId,
-//                 'pageName'    => $contentName,
-//                 'routePath'   => $routePath,
-//                 'pageType'    => $pageType,
-//                 'createdFrom' => 'lifecontent',
-//                 'updatedAt'   => $this->ltNow,
-//                 'createdAt'   => $this->ltNow,
-//             ];
-
-//             if ($pageType === 'theme') {
-//                 $pageModel['themeLayout']        = 'Default.html';
-//                 $pageModel['themeLayoutPackage'] = $this->getDefaultThemePackageName();
-//             }
-
-//             if ($roleExist) {
-//                 $pageModel[$developerRoleId] = 1;
-//             }
-
-//             $pageService->store($pageModel);
-
-//             $pageContent = [
-//                 'pageId'        => $pageId,
-//                 'contentId'     => $contentId,
-//                 'publishStatus' => 1,
-//                 'contentType'   => $contentType,
-//                 'publishSource' => 'content',
-//             ];
-
-//             (new TbPageContentService())->publishPageContent($pageContent);
-
-//             if (is_object($this->contentModel->responseData)) {
-//                 $this->contentModel->responseData->routePath = $routePath;
-//             }
-//         }
-//     }
-
-//     return $this->contentModel->responseJson();
-// }
-
+    
+    
 /**
  * Safely fetches the active default theme's package name (or null if none is set).
  */
@@ -732,6 +327,285 @@ class TbContentService
         return !empty($defaultTheme) ? ($defaultTheme[0]->packageName ?? null) : null;
     }
     
+    /**
+     * Helper to build package resource file paths without appending 's' to packageResourceType.
+    */
+    private function buildPackageFilePath(
+        string $contentType,
+        string $packageName,
+        string $packageResourceType,
+        string $additionalPath = ''
+    ): string {
+        $basePath = "packages/{$contentType}s/{$packageName}/{$packageResourceType}/";
+        $trimmedSub = trim(str_replace('\\', '/', $additionalPath), '/');
+
+        return ($trimmedSub !== '') ? ($basePath . $trimmedSub . '/') : $basePath;
+    }
+    
+    //  Moved from TbContentController::show(), upgraded mvcType/themeResourceType -> packageResourceType,
+    
+    public function show()
+    {
+        $contentModel = new TbContent();
+        $pageModel = new TbPage();
+        $contentModel->processRequest();
+        $contentType = $contentModel->contentType;
+        $packageName = $contentModel->packageName;
+        $contentArr = [];
+
+        $contentModel->select();
+
+        if (!empty($contentType)) {
+            if ($contentType == 'text') {
+                $contentModel->where('contentType', '=', 'text')->orWhere('contentType', '=', 'html');
+            } else {
+                $contentModel->where('contentType', '=', $contentType);
+            }
+        }
+
+        if (!empty($packageName)) {
+            if (!empty($contentType)) {
+                $contentModel->andWhere('packageName', '=', $packageName);
+            } else {
+                $contentModel->where('packageName', '=', $packageName);
+            }
+        }
+
+        $contentModel->orderBy('sort_order')->get();
+
+        if (is_array($contentModel->responseData)) {
+            foreach ($contentModel->responseData as $data) {
+                // Load file content if contentType is 'html' or 'text'
+                if ($data->contentType === 'html' || $data->contentType === 'text') {
+                    $filePath = "includes/lifecontents/" . $data->contentName;
+                    if (file_exists($filePath)) {
+                        $data->contentBody = file_get_contents($filePath);
+                    }
+                }
+
+                if (($data->packageResourceType ?? '') === 'Views') {
+                    if ($data->packageName !== null) {
+                        $pageRows = $pageModel->select('route_path, theme_layout, theme_layout_package')
+                            ->where('packageName', '=', $data->packageName)
+                            ->andWhere('pageName', '=', $data->contentName)
+                            ->get();
+                    } else {
+                        $pageRows = $pageModel->select('route_path, theme_layout, theme_layout_package')
+                            ->where('pageName', '=', $data->contentName)
+                            ->get();
+                    }
+
+                    $pageContent = !empty($pageRows) ? $pageRows[0] : null;
+                    $contentArr[] = array_merge((array) $data, [
+                        'routePath'          => $pageContent->routePath ?? null,
+                        'themeLayout'        => $pageContent->themeLayout ?? null,
+                        'themeLayoutPackage' => $pageContent->themeLayoutPackage ?? null,
+                    ]);
+                } else {
+                    $contentArr[] = (array) $data;
+                }
+            }
+        }
+
+        $contentModel->responseData = $contentArr;
+        return $contentModel->responseJson();
+    }
+
+    // Moved from TbContentController::toggleRole().
+    public function toggleRole()
+    {
+        $sqlConnect = DbConnect::dbDriver();
+        $contentModel = new TbContent();
+        $pageModel = new TbPage();
+        $pageContentModel = new TbPageContent();
+        $roleService = new TbRoleService();
+        $contentModel->processRequest();
+
+        $ltId = trim((string) ($contentModel->ltId ?? ''));
+        $roleId = trim((string) ($contentModel->roleId ?? ''));
+
+        if ($ltId === '' || $roleId === '') {
+            return LtResponse::json('Content ID and role ID are required', '3512', '100');
+        }
+
+        if (!preg_match('/^[A-Za-z0-9_]+$/', $roleId) || !$roleService->roleExist($roleId)) {
+            return LtResponse::json('Invalid role specified', '3512', '100');
+        }
+
+        $rows = $contentModel->select('package_name, content_name, content_type, package_resource_type')
+            ->where('ltId', '=', $ltId)
+            ->get();
+
+        if (empty($rows)) {
+            return LtResponse::json('Content not found', '3506', '100');
+        }
+
+        $contents = $rows[0];
+        $publishValue = LtService::getIsValue($contentModel->publishValue);
+        $contentType = strtolower((string) ($contents->contentType ?? ''));
+        $packageName = $contents->packageName;
+        $packageResourceType = trim((string) ($contents->packageResourceType ?? ''));
+
+        if (in_array(strtolower($contentType), ['module', 'plugin', 'theme'], true) && $packageResourceType !== 'Views') {
+            return LtResponse::json('Role can only be published for type Views', '3512', '100');
+        }
+
+        // Toggle role publishing for content
+        $contentModel->updatedBy = $this->userId;
+        $contentModel->$roleId = $publishValue;
+        $contentModel->update('ltId', '=', $ltId);
+
+        if ($packageName !== null) {
+            $pageRows = $pageModel->select('lt_id, route_path')
+                ->where('packageName', '=', $packageName)
+                ->andWhere('pageName', '=', $contents->contentName)
+                ->get();
+        } else {
+            $pageRows = $pageModel->select('lt_id, route_path')
+                ->where('pageName', '=', $contents->contentName)
+                ->get();
+        }
+
+        $pageContent = !empty($pageRows) ? $pageRows[0] : null;
+
+        // Early return if contentType is text/html without a route/page record
+        if (($contentType === 'text' || $contentType === 'html') && !$pageContent) {
+            return $contentModel->responseJson();
+        }
+
+        // Toggle role publishing for menu & page (column $roleId is validated + backtick-quoted above)
+        if ($packageName !== null) {
+            $sql = "UPDATE tb_menu SET `{$roleId}` = :roleValue WHERE package_name = :pkgName AND content_name = :contentName";
+            $stmt = $sqlConnect->prepare($sql);
+            $stmt->execute([
+                ':roleValue'   => $publishValue,
+                ':pkgName'     => $packageName,
+                ':contentName' => $contents->contentName,
+            ]);
+
+            $sql = "UPDATE tb_page SET `{$roleId}` = :roleValue WHERE package_name = :pkgName AND page_name = :contentName";
+            $stmt = $sqlConnect->prepare($sql);
+            $stmt->execute([
+                ':roleValue'   => $publishValue,
+                ':pkgName'     => $packageName,
+                ':contentName' => $contents->contentName,
+            ]);
+        } else {
+            $sql = "UPDATE tb_menu SET `{$roleId}` = :roleValue WHERE content_name = :contentName AND package_name IS NULL";
+            $stmt = $sqlConnect->prepare($sql);
+            $stmt->execute([
+                ':roleValue'   => $publishValue,
+                ':contentName' => $contents->contentName,
+            ]);
+
+            $sql = "UPDATE tb_page SET `{$roleId}` = :roleValue WHERE page_name = :contentName";
+            $stmt = $sqlConnect->prepare($sql);
+            $stmt->execute([
+                ':roleValue'   => $publishValue,
+                ':contentName' => $contents->contentName,
+            ]);
+        }
+
+        if ($publishValue == 1 && $pageContent) {
+            $exist = $pageContentModel->select()
+                ->where('contentId', '=', $ltId)
+                ->andWhere('pageId', '=', $pageContent->ltId)
+                ->get();
+
+            if (empty($exist)) {
+                $pageContentModel->ltId = ltId();
+                $pageContentModel->contentId = $ltId;
+                $pageContentModel->contentType = $contentType;
+                $pageContentModel->packageName = $packageName;
+                $pageContentModel->publishSource = 'content';
+                $pageContentModel->pageId = $pageContent->ltId;
+                $pageContentModel->sortOrder = 8;
+                $pageContentModel->updatedAt = $this->ltNow;
+                $pageContentModel->createdAt = $this->ltNow;
+                $pageContentModel->insert();
+            }
+        }
+
+        return $contentModel->responseJson();
+    }
+
+    // Moved from TbContentController::moveContents().
+    public function moveContents()
+    {
+        $currentId = trim((string) ($this->request->currentId ?? ''));
+        $currentSortOrderNo = $this->request->currentSortOrderNo ?? null;
+        $packageName = trim((string) ($this->request->packageName ?? ''));
+        $newSortOrderNo = $this->request->newSortOrderNo ?? null;
+
+        if ($currentId === '' || $packageName === '' || !is_numeric($currentSortOrderNo) || !is_numeric($newSortOrderNo)) {
+            return LtResponse::json('Invalid move request parameters', '3504', '100');
+        }
+
+        $currentSortOrderNo = (int) $currentSortOrderNo;
+        $newSortOrderNo = (int) $newSortOrderNo;
+        $step = 8;
+        $currPos = $currentSortOrderNo / $step;
+        $newPos = $newSortOrderNo / $step;
+        $sqlConnect = DbConnect::dbDriver();
+
+        try {
+            $sqlConnect->beginTransaction();
+
+            if ($newPos < $currPos) { // Moving UP
+                $sql = "UPDATE tb_content
+                        SET sort_order = sort_order + :step
+                        WHERE sort_order >= :new_order
+                          AND sort_order < :current_order
+                          AND package_name = :packageName";
+
+                $stmt = $sqlConnect->prepare($sql);
+                $stmt->execute([
+                    ':new_order'     => $newSortOrderNo,
+                    ':current_order' => $currentSortOrderNo,
+                    ':step'          => $step,
+                    ':packageName'   => $packageName,
+                ]);
+
+                $sql2 = "UPDATE tb_content SET sort_order = :newOrder WHERE lt_id = :ltId";
+                $stmt2 = $sqlConnect->prepare($sql2);
+                $stmt2->execute([
+                    ':newOrder' => $newSortOrderNo,
+                    ':ltId'     => $currentId,
+                ]);
+            } elseif ($newPos > $currPos) { // Moving DOWN
+                $sql = "UPDATE tb_content
+                        SET sort_order = sort_order - :step
+                        WHERE sort_order <= :new_order
+                          AND sort_order > :current_order
+                          AND package_name = :packageName";
+
+                $stmt = $sqlConnect->prepare($sql);
+                $stmt->execute([
+                    ':new_order'     => $newSortOrderNo,
+                    ':current_order' => $currentSortOrderNo,
+                    ':step'          => $step,
+                    ':packageName'   => $packageName,
+                ]);
+
+                $sql2 = "UPDATE tb_content SET sort_order = :newOrder WHERE lt_id = :ltId";
+                $stmt2 = $sqlConnect->prepare($sql2);
+                $stmt2->execute([
+                    ':newOrder' => $newSortOrderNo,
+                    ':ltId'     => $currentId,
+                ]);
+            }
+
+            $sqlConnect->commit();
+        } catch (\Throwable $e) {
+            if ($sqlConnect->inTransaction()) {
+                $sqlConnect->rollBack();
+            }
+            return LtResponse::json('Failed to move content: ' . $e->getMessage(), '3504', '100');
+        }
+
+        return LtResponse::json('content moved successfully', '3501', '200');
+    }
+    
     
 public function update(){
     $this->contentModel->processRequest();
@@ -740,15 +614,27 @@ public function update(){
     // check if content exist
     $contentModelCheck = new TbContent();
     $checkContent = $contentModelCheck->select('lt_id, content_name')->where('ltId', '=', $this->request->ltId)->get();
-    
+    $contentName = $this->request->contentName;
     if (empty($checkContent)) {
-        $contentName = $this->request->contentName;
         return LtResponse::json("Content {$contentName} not found", 3553, 100);
     }
     $targetContent = $checkContent[0]->contentName;
     $updateSuccess = $this->contentModel->update('ltId', '=', $checkContent[0]->ltId);
 
     $newPageType = $this->request->pageType ?? null;
+    
+    // for life content with content type html or text
+    $contentType = $this->request->contentType;
+    if($contentType == 'text' || $contentType == 'html'){
+        $filePath ="includes/lifecontents";
+        $contentBody = $this->request->content;
+        $toCheckFileExit = $filePath ."/" . $contentName;
+        if (file_exists($toCheckFileExit)) {
+            LtFile::path($filePath)->writeFile($contentName, $contentBody);
+        }else{
+            LtFile::path($filePath)->createFile($contentName, $contentBody);
+        }
+    }
   
     if (!empty($newPageType)) {
         $pageModel = new TbPage();
@@ -814,15 +700,15 @@ public function update(){
         }
     
         $contentMap = [];
-    
+
         if ($createModel) {
-            $contentMap['Model'] = $baseName;
+            $contentMap['Models'] = $baseName;
         }
         if ($createController) {
-            $contentMap['Controller'] = $baseName . 'Controller';
+            $contentMap['Controllers'] = $baseName . 'Controller';
         }
         if ($createService) {
-            $contentMap['Service'] = $baseName . 'Service';
+            $contentMap['Services'] = $baseName . 'Service';
         }
     
         if (empty($contentMap)) {
@@ -831,17 +717,18 @@ public function update(){
     
         $responses = [];
 
-        foreach ($contentMap as $mvcType => $contentName) {
+        foreach ($contentMap as $packageResourceType => $contentName) {
             $storeResponse = $this->store([
-                'contentName' => $contentName,
-                'storeType'   => 'folder',
-                'mvcType'     => $mvcType,
-                'packageName' => $packageName,
-                'contentType' => $contentType,
-                'isPublished' => 1
+                'contentName'         => $contentName,
+                'storeType'           => 'folder',
+                'packageResourceType' => $packageResourceType,
+                'packageName'         => $packageName,
+                'contentType'         => $contentType,
+                'isPublished'         => 1,
+                'description'         => 'Auto Created Content',
             ], $createService);
         
-            // If store() returns JSON, decode it
+ 
             if (is_string($storeResponse)) {
                 $storeResponse = json_decode($storeResponse, true);
             }
@@ -853,7 +740,7 @@ public function update(){
 
     }
     
-    public function autoCreateTemplate(string $packageName, string $contentName, string $type, bool $isService = false, string $contentType):string {
+    public function autoCreateTemplate(string $packageName, string $contentName, string $type, bool $isService = false, string $contentType = 'module'): string {
 
     $caseConverter = new CaseConverter();
 
@@ -861,9 +748,9 @@ public function update(){
     $fileNameWithNoExt = pathinfo($contentName, PATHINFO_FILENAME);
     $contentType = ucwords($contentType).'s';
 
-    // ltImport('mdLt','TbContent.php');
-    if($extension !== 'php') return "";
-    if ($type === 'Model') {
+    if ($extension !== 'php') return "";
+
+    if ($type === 'Models') {
         return "<?php
 namespace Lt\\$contentType\\$packageName\\Models;
 
@@ -874,33 +761,33 @@ class {$fileNameWithNoExt} extends \\LtModel
 
 
 ";
-                }
+    }
     // Controller or Service template
-if (in_array($type, ['Controller', 'Service'], true)) {
-    $result = implode('_', array_slice(explode('_', $caseConverter->pascalToSnake($fileNameWithNoExt)), 0, -1));
-    $modelName = $caseConverter->snakeToPascal($result);
-    $importContent = "";
+    if (in_array($type, ['Controllers', 'Services'], true)) {
+        $result = implode('_', array_slice(explode('_', $caseConverter->pascalToSnake($fileNameWithNoExt)), 0, -1));
+        $modelName = $caseConverter->snakeToPascal($result);
+        $importContent = "";
 
-    if ($type === "Controller") {
-        if($isService){
-        $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type}s;
+        if ($type === "Controllers") {
+            if ($isService) {
+                $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type};
 
 use Lt\\{$contentType}\\{$packageName}\\Services\\{$modelName}Service;
         ";
-        }else{
-           $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type}s;
+            } else {
+                $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type};
            
-           "; 
-        }
-    } else {
-        $derivedModelName = preg_replace("/Service$/", "", $fileNameWithNoExt);
-        $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type}s;
+           ";
+            }
+        } else {
+            $derivedModelName = preg_replace("/Service$/", "", $fileNameWithNoExt);
+            $importContent = "namespace Lt\\{$contentType}\\{$packageName}\\{$type};
 
 use Lt\\{$contentType}\\{$packageName}\\Models\\{$derivedModelName};
         ";
-    }
+        }
 
-    return "<?php
+        return "<?php
 {$importContent}
 class {$fileNameWithNoExt}
 {
@@ -908,12 +795,29 @@ class {$fileNameWithNoExt}
 }
 
 ";
-}
+    }
+    
+        if ($type === 'Routes') {
+        $shortName   = preg_replace('/^(Md|Plg)/', '', $packageName);
+        $routePrefix = str_replace('_', '-', $caseConverter->pascalToSnake($shortName));
+        if ($routePrefix === '') {
+            $routePrefix = strtolower($packageName);
+        }
 
+        return "<?php
 
-            
-            
-    // return the template
+/* ===== {$packageName} Routes ===== */
+// Replace ExampleController and route paths with your own endpoints before saving/syncing.
+// LtRoute::get('/{$routePrefix}', '{$packageName}@ExampleController@index')->name('{$routePrefix}.index');
+// LtRoute::get('/{$routePrefix}/{ltId}', '{$packageName}@ExampleController@show')->name('{$routePrefix}.show');
+// LtRoute::post('/{$routePrefix}', '{$packageName}@ExampleController@store')->name('{$routePrefix}.store');
+// LtRoute::patch('/{$routePrefix}/{ltId}', '{$packageName}@ExampleController@update')->name('{$routePrefix}.update');
+// LtRoute::delete('/{$routePrefix}/{ltId}', '{$packageName}@ExampleController@destroy')->name('{$routePrefix}.delete');
+";
+    }
+
+    // Fallback return to avoid TypeError for non-MVC PHP resource types
+    return "";
     }
     
     // fetching publishing page to for content
@@ -984,59 +888,51 @@ class {$fileNameWithNoExt}
             $existing = $this->contentModel->select()->where('ltId', '=', $ltId)->get();
             $id = $ltId;
 
-            if(count($existing) < 0) return LtResponse::json('Unable to delete content, no record found', 3506, 100);
-                $pageContentService = new TbPageContentService();
-                $contentData = $existing[0]; 
-                $contentName = $contentData->contentName;
-                $contentType = $contentData->contentType;
-                $packageName = $contentData->packageName;
-                $mvcType = ucfirst($contentData->mvcType);
-                $themeResourceType = ucfirst($contentData->themeResourceType);	
-              if($mvcType == 'View' || $themeResourceType == 'View'){
-                    $pageModel = new TbPage();
-                    $pageData = $pageModel->select('lt_id')->where('pageName', '=', $contentName)->get()[0];
-                    $id = $pageData->ltId;
-                 
+            if (empty($existing)) return LtResponse::json('Unable to delete content, no record found', 3506, 100);
+            $pageContentService = new TbPageContentService();
+            $contentData = $existing[0];
+            $contentName = $contentData->contentName;
+            $contentType = strtolower((string) $contentData->contentType);
+            $packageName = $contentData->packageName;
+
+            $packageResourceType = trim((string) ($contentData->packageResourceType ?? ''));
+            $additionalPath = (string) ($contentData->additionalPath ?? '');
+
+            if ($packageResourceType === 'Views') {
+                $pageModel = new TbPage();
+                $pageRows = $pageModel->select('lt_id')->where('pageName', '=', $contentName)->andWhere('packageName', '=', $packageName)->get();
+
+                if (!empty($pageRows)) {
+                    $id = $pageRows[0]->ltId;
+                }
+
                 // deleting from Menu service
                 $menuService = new TbMenuService();
                 $paramsData = [
                     'packageName' => $packageName,
                     'contentName' => $contentName
-                    ];
+                ];
+
                 $resultMenu = $menuService->deleteMenu(params:$paramsData);
-                
-                //delete page service
+
+                // delete page service
                 $pageService = new TbPageService();
                 $result = $pageService->deletePages(params:$paramsData);
-                
-              }  
-              if($contentType == 'module'){
-                     // deleting page content service
+            }
+            if (in_array(strtolower($contentType), ['module', 'plugin', 'theme'], true)) {
                 $publishedContent = $pageContentService->deletePageContent($id);
-                    // deleting file
-                  $path="packages/".$contentType.'s/'.$packageName.'/'.$mvcType.'s/';
-                  LtFile::path($path)->deleteFile($contentName);
-                  // deleting ddm file 
-                  $ddmpath="packages/".$contentType.'s/'.$packageName.'/ddm';
-                    $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-                    $ddmFilename = $ddmContentName.'.'.$mvcType.'.lifetech';
-                    LtFile::path($ddmpath)->deleteFile($ddmFilename);
-              }elseif($contentType == 'theme'){
+                $path = $this->buildPackageFilePath($contentType, $packageName, $packageResourceType, $additionalPath);
+                LtFile::path($path)->deleteFile($contentName);
 
+                $ddmpath = "packages/{$contentType}s/{$packageName}/ddm";
+                $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
+                $ddmFilename = "{$ddmContentName}.{$packageResourceType}.lifetech";
+                LtFile::path($ddmpath)->deleteFile($ddmFilename);
+            } elseif ($contentType == 'html' || $contentType == 'text') {
                 $publishedContent = $pageContentService->deletePageContent($id);
-                  $additionalPath = $contentData->additionalPath;
-                  if(!empty($additionalPath)){
-                        $additionalPath = ltrim($additionalPath, '/');
-                    }
-                     
-                  $path = "packages/".$contentType.'s/'.$packageName.'/'.$themeResourceType.'s/'.$additionalPath;
-                //   LtFile::path($path)->deleteFile($contentName);
-                  
-                  $ddmpath="packages/".$contentType.'s/'.$packageName.'/ddm';
-                  $ddmContentName = pathinfo($contentName, PATHINFO_FILENAME);
-                  $ddmFilename = $ddmContentName.'.'.$themeResourceType.'.lifetech';
-                  LtFile::path($ddmpath)->deleteFile($ddmFilename);
-              }
+                $filePath = "includes/lifecontents";
+                LtFile::path($filePath)->deleteFile($contentName);
+            }
                 $this->contentModel->processRequest();
                 $this->contentModel->delete('ltId', '=', $ltId);
                 
@@ -1048,7 +944,7 @@ class {$fileNameWithNoExt}
     }
     
     
-    public function togglePublishedContent($packageName= null, $isPublished){
+    public function togglePublishedContent($packageName = null, $isPublished = 0){
         $publish = false;
         $this->contentModel->updatedBy = LtSession::get('ltUid');
             $this->contentModel->isPublished = $isPublished;
@@ -1069,16 +965,18 @@ class {$fileNameWithNoExt}
         $ltId = $model->ltId;
         if(empty($ltId)) return;
         
-        $content = $model->select('content_name, package_name, content_type, mvc_type')->where('ltId', '=', $ltId)->get()[0];
-        if(empty($content)) return;
-        $contentType = $content->contentType;
+        $rows = $model->select('content_name, package_name, content_type, package_resource_type, additional_path, store_type')->where('ltId', '=', $ltId)->get();
+        if (empty($rows)) return;
+        $content = $rows[0];
+        $contentType = strtolower((string) $content->contentType);
         $contentName = $content->contentName;
-        
-        if($contentType === 'module'){
-            $path="packages/".$contentType.'s/'.$content->packageName.'/'.$content->mvcType.'s/';
-        }elseif($contentType === 'theme'){
-            $path="packages/".$contentType.'s/'.$content->packageName.'/contents';
-        }
+
+        $path = $this->buildPackageFilePath(
+            $contentType,
+            $content->packageName,
+            (string) ($content->packageResourceType ?? ''),
+            (string) ($content->additionalPath ?? '')
+        );
         
         $result = LtFile::path($path)->download($contentName);
         return LtResponse::json('File downloaded successfully.', 3504, 200);
@@ -1088,16 +986,18 @@ class {$fileNameWithNoExt}
         $ltId = $model->ltId;
         if(empty($ltId)) return;
         
-        $content = $model->select('content_name, package_name, content_type, mvc_type, store_type')->where('ltId', '=', $ltId)->get()[0];
-        if(empty($content)) return;
-        $contentType = $content->contentType;
+        $rows = $model->select('content_name, package_name, content_type, package_resource_type, additional_path, store_type')->where('ltId', '=', $ltId)->get();
+        if (empty($rows)) return;
+        $content = $rows[0];
+        $contentType = strtolower((string) $content->contentType);
         $contentName = $content->contentName;
-        
-        if($contentType === 'module'){
-            $path="packages/".$contentType.'s/'.$content->packageName.'/'.$content->mvcType.'s/';
-        }elseif($contentType === 'theme'){
-            $path="packages/".$contentType.'s/'.$content->packageName.'/contents';
-        }
+
+        $path = $this->buildPackageFilePath(
+            $contentType,
+            $content->packageName,
+            (string) ($content->packageResourceType ?? ''),
+            (string) ($content->additionalPath ?? '')
+        );
         $uploadFileContentPath = $file = $_FILES['file']['tmp_name'];
         $uploadFileContent = file_get_contents($uploadFileContentPath);
         $result = LtFile::path($path)->writeFile($contentName, $uploadFileContent);
@@ -1137,8 +1037,7 @@ class {$fileNameWithNoExt}
         // 3. Extract the first folder after package name (e.g. "Views", "components", "services")
         $firstFolder = array_shift($segments) ?? '';
           
-        // Strip trailing 's' or 'S' (Views -> View, components -> component, services -> service)
-        $type = preg_replace('/s$/i', '', $firstFolder);
+        $type = $firstFolder;
     
         // 4. Pop the filename at the end if present
         if (!empty($segments)) {
@@ -1154,7 +1053,7 @@ class {$fileNameWithNoExt}
         ];
     }
     
-    public function synchronizeContent(){
+     public function synchronizeContent(){
         $packageName = $this->request->packageName;
         $packageType = strtolower((string)$this->request->packageType);
         $items       = $this->request->items;
@@ -1165,31 +1064,29 @@ class {$fileNameWithNoExt}
     
         $responses = [];
     
-        // Determine key dynamically: 'themeResourceType' vs 'mvcType'
-        $typeKey = ($packageType === 'theme') ? 'themeResourceType' : 'mvcType';
-    
         foreach ($items as $item) {
             
             $relativePath = $item['relativePath'] ?? '';
             
             // Extract type and subfolder path
             $pathDetails = $this->parsePathDetails($relativePath);
-            $isServices = $pathDetails['type'] == 'Service' ? true : false;
-            $isView = $pathDetails['type'] == 'View' ? 'theme' : null;
+
+            $isServices = ($pathDetails['type'] === 'Services');
+            $isView = ($pathDetails['type'] === 'Views') ? 'theme' : null;
             $payload = [
-                'contentName'    => $item['contentName'],
-                'storeType'      => 'folder',
-                'description'    => "Synchronized from file manager",
-                'packageName'    => $packageName,
-                'pageType'       => $isView,
-                 $typeKey        => $pathDetails['type'],           
-                'additionalPath' => $pathDetails['additionalPath'], 
-                'contentType'    => $packageType,
-                'isPublished'    => 1
+                'contentName'         => $item['contentName'],
+                'storeType'           => 'folder',
+                'description'         => "Synchronized from file manager",
+                'packageName'         => $packageName,
+                'pageType'            => $isView,
+                'packageResourceType' => $pathDetails['type'],
+                'additionalPath'      => $pathDetails['additionalPath'],
+                'contentType'         => $packageType,
+                'isPublished'         => 1
             ];
             
 
-            $storeResponse = $this->store($payload, false);
+            $storeResponse = $this->store($payload, $isServices);
     
             if (is_string($storeResponse)) {
                 $storeResponse = json_decode($storeResponse, true);
@@ -1376,9 +1273,40 @@ class {$fileNameWithNoExt}
     
         return $result;
     }
+    private function getEnabledResourceFolders(string $packageType): array
+    {
+        $packageType = strtolower(trim($packageType));
+        $defaults = [
+            'theme'  => ['Components', 'Layouts', 'Views', 'Assets'],
+            'module' => ['Models', 'Controllers', 'Services', 'Views', 'Routes'],
+            'plugin' => ['Models', 'Controllers', 'Services', 'Views', 'Routes'],
+        ];
+
+        if (!isset($defaults[$packageType])) {
+            return [];
+        }
+
+        try {
+            $sqlConnect = DbConnect::dbDriver();
+            // $packageType is strictly whitelisted above against ['theme', 'module', 'plugin']
+            $stmt = $sqlConnect->prepare(
+                "SELECT resource_type FROM tb_package_resource_type WHERE is_enabled = 1 AND `{$packageType}` = 1 ORDER BY resource_type ASC"
+            );
+            $stmt->execute();
+            $rows = $stmt->fetchAll(\PDO::FETCH_COLUMN);
+
+            if (!empty($rows)) {
+                return array_values(array_filter(array_map('trim', $rows)));
+            }
+        } catch (\Throwable $e) {
+            // Fall back to default folders below
+        }
+
+        return $defaults[$packageType];
+    }
 
     
-    public function scanContent(){
+  public function scanContent(){
          
         $packageName = $this->request->packageName;
         $packageType = strtolower((string)$this->request->packageType);
@@ -1386,14 +1314,9 @@ class {$fileNameWithNoExt}
         if (empty($packageName) || empty($packageType)) {
             return LtResponse::json('Package Name and Package Type cannot be empty', 3504, 100);
         }
-    
-        $folderMap = [
-            'theme'  => ['Components', 'Layouts', 'Views', 'Assets'],
-            'module' => ['Models', 'Controllers', 'Services', 'Views'],
-            'plugin' => ['Models', 'Controllers', 'Services', 'Views'],
-        ];
-    
-        if (!isset($folderMap[$packageType])) {
+        
+        $folders = $this->getEnabledResourceFolders($packageType);
+        if (empty($folders)) {
             return LtResponse::json('Unsupported package type', 3504, 100);
         }
     
@@ -1413,7 +1336,8 @@ class {$fileNameWithNoExt}
         $discovered = [];
         
         // 2. Scan folders recursively
-        foreach ($folderMap[$packageType] as $folder) {
+        // [REFACTOR] Was: foreach ($folderMap[$packageType] as $folder)
+        foreach ($folders as $folder) {
             $folderPath = "{$packageBasePath}/{$folder}";
             $discovered[$folder] = [];
             // $discovered[$folder] = $folderPath;
@@ -1470,13 +1394,20 @@ class {$fileNameWithNoExt}
         return LtResponse::json('Scan successful', 3500, 200, $discovered);
     }
     
-    public function getFolders(){
+     public function getFolders(){
         $resoucesType = $this->request->type; // e.g., 'View', 'Component'
         $additionalPath = $this->request->path; // e.g., '/', '/auth'
         $packageName = $this->request->packageName;
+        $packageType = strtolower(trim($this->request->packageType ?? '')); //eg 'Module', 'Plugin', 'Theme'.
        
         if(empty($resoucesType)){
             return LtResponse::json('Resources Type can\'t be empty', 3504, 100);
+        }
+        if(empty($packageType)){
+            return LtResponse::json('Package Type can\'t be empty', 3534, 100);
+        }
+        if(empty($packageName)){
+            return LtResponse::json('Package Name can\'t be empty', 3534, 100);
         }
 
         // 1. Properly format the additional path with a leading slash if it's not empty
@@ -1486,11 +1417,11 @@ class {$fileNameWithNoExt}
         }
 
         // 2. Format the resource type
-        $resoucesType = $resoucesType . 's'; 
+        $packageType = $packageType . 's';
 
         // 3. Safely build the full path
-        $folderPath = rtrim("packages/themes/" . $packageName . "/" . $resoucesType . $pathSuffix, '/');
-       
+        $folderPath = rtrim("packages/" . $packageType . "/" . $packageName . "/" . $resoucesType . $pathSuffix, '/');
+        
         $responses = [];
 
         // 4. Verify directory exists before attempting to scan it
@@ -1514,6 +1445,7 @@ class {$fileNameWithNoExt}
         return LtResponse::json('validate successfully', 3512, 200, $responses);
     }
     
+    
     public function fetchLayouts(){
         $packageName = $this->request->packageName;
     
@@ -1521,9 +1453,11 @@ class {$fileNameWithNoExt}
             return LtResponse::json('Package Name cannot be empty', 3504, 100);
         }
     
+        // [REFACTOR] Upgraded from legacy themeResourceType = 'Layout' to packageResourceType = 'Layouts'
         $layouts = $this->contentModel
             ->select('content_name, description, package_name')
-            ->where('themeResourceType', '=', 'Layout')
+            // ->where('themeResourceType', '=', 'Layout')
+            ->where('packageResourceType', '=', 'Layout')
             ->get();
     
         if (empty($layouts)) {
@@ -1564,7 +1498,7 @@ class {$fileNameWithNoExt}
         $layoutName = $data['layoutName'] ?? null;
         $contentDetails = $data['contentName'] ?? $data['contentId'];
         $layoutPackageName = $data['layoutPackageName'] ?? null;
-    
+        
         if (empty($layoutName) ||empty($contentDetails) || empty($layoutPackageName)) {
             return LtResponse::error('Please provide layout, content and package name', 3504, 100);
         }
@@ -1572,16 +1506,15 @@ class {$fileNameWithNoExt}
         /*
          * STEP 1: Find the content by ID or content name.
          */
+
         $searchById = ctype_digit((string)$contentDetails);
-        
         $sql = "
             SELECT
                 content_name AS contentName,
                 lt_id AS ltId,
                 package_name AS packageName
             FROM tb_content
-            WHERE package_name = :packageName
-              AND " . ($searchById
+              WHERE " . ($searchById
                   ? "lt_id = :contentDetails"
                   : "content_name = :contentDetails") . "
             LIMIT 1
@@ -1590,7 +1523,6 @@ class {$fileNameWithNoExt}
         $stmt = $sqlConnect->prepare($sql);
         
         $stmt->execute([
-            ':packageName' => $layoutPackageName,
             ':contentDetails' => $contentDetails
         ]);
         
@@ -1630,7 +1562,7 @@ class {$fileNameWithNoExt}
         
         $pageData = $pageModel->select('lt_id, page_name')->where('pageName', '=', $contentName)->andWhere('packageName', '=', $packageName)->get();
         
-        if(empty($pageData)) return LtResponse::json('No Page found for content $contentName', 3511, 100);
+        if (empty($pageData)) return LtResponse::json("No Page found for content {$contentName}", 3511, 100);
         
         $pageContentService = new TbPageContentService();
         $publishedContents = $pageContentService->fetchPublished($pageData[0]->ltId);

@@ -1,0 +1,12 @@
+{
+    "ltId": "179766404235918",
+    "packageName": "PlgMonacoEditor",
+    "packageType": "plugin",
+    "version": "3.1.0",
+    "dependsOn": [],
+    "isPublished": "0",
+    "readme": "Readme.md",
+    "description": "Monaco Editor",
+    "languageUsed": "css, javascript",
+    "ltVersion": "2.8.3"
+}

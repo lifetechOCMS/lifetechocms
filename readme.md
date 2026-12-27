@@ -66,7 +66,7 @@ Here's an overview: Key Features:
  
 Run the following command in your terminal:
 
-composer create-project lifetechocms/lifetechocms my-project
+        composer create-project lifetechocms/lifetechocms your-project-name
 
 ### From Portal
 

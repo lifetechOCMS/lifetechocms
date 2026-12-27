@@ -141,21 +141,25 @@ class TbRoleService
                 $roleModel = new TbRole(); 
                 
                 $roleModel->processRequest(); 
-                $ltId = $roleModel->ltId; 
-                
-                $roleModel->select()->where('ltId', $ltId)->andWhere('isProtected', '1')->get(); 
-                if($roleModel->responseCategory === '200'){
-                    return LtResponse::json("This Role cannot be deleted because it is Protected", "3203");
-                }else{
-                 
+                $ltId = trim((string) ($roleModel->ltId ?? ''));
+
+                if ($ltId === '') {
+                    return LtResponse::json("Role ID is required", "3203", "100");
+                }
+
+                $checkRole = new TbRole();
+                $protected = $checkRole->select('lt_id')->where('ltId', '=', $ltId)->andWhere('isProtected', '=', '1')->get();
+                if (!empty($protected)) {
+                    return LtResponse::json("This Role cannot be deleted because it is Protected", "3203", "100");
+                }
+
                 $roleModel->delete('ltId', '=', $ltId);
-                    
-                 $tables = ['tb_content', 'tb_page', 'tb_menu', 'bked_content_editor'];
-                 $response =  LtService::dropTableColumn($tables, $ltId);
-                    
-                      
-                  return $roleModel->responseJson();
-                } 
+                if ((string) $roleModel->responseCategory === '200') {
+                    $tables = ['tb_content', 'tb_page', 'tb_menu', 'bked_content_editor'];
+                    LtService::dropTableColumn($tables, $ltId);
+                }
+
+                return $roleModel->responseJson();
             } 
          
          /**
@@ -166,134 +170,198 @@ class TbRoleService
          *   ROLE PERMISSION
          */
          
-         public function rolePermission(){
-             $publishType = $this->request->publishType ?? null;
-             $roleId = $this->request->roleId ?? null;
-             $selected= $this->request->selected;
+        public function rolePermission(){
 
-            $sqlConnect = DbConnect::dbDriver();
+             $publishType = strtolower(trim((string) ($this->request->publishType ?? '')));
+             $publishAction = strtolower(trim((string) ($this->request->publishAction ?? '')));
+             $roleId = trim((string) ($this->request->roleId ?? ''));
+             $selected = $this->request->selected ?? [];
+
+             //Validate $roleId before interpolating into SQL column names
+             if ($roleId === '' || !preg_match('/^[A-Za-z0-9_]+$/', $roleId) || !$this->roleExist($roleId)) {
+                 return LtResponse::json("Invalid role specified.", 3205, 100);
+             }
+
+             if (!in_array($publishType, ['all', 'router', 'package', 'content'], true)) {
+                 return LtResponse::json("Invalid publish type specified. Use 'all', 'router', 'package', or 'content'.", 3205, 100);
+             }
+
+             if ($publishAction === 'revoke') {
+                 $roleValue = 0;
+             } elseif ($publishAction === 'grant') {
+                 $roleValue = 1;
+             } else {
+                 return LtResponse::json("Invalid publish action specified. Use 'grant' or 'revoke'.", 3205, 100);
+             }
+
+             $sqlConnect = DbConnect::dbDriver();
             
-                try {
-                    $sqlConnect->beginTransaction();
+             try {
+                 $sqlConnect->beginTransaction();
                 
-                /// UPDATE ALL CONTENT WHEN PUBLISH TYPE IS "GRANT"
-                
-                if($publishType == 'grant' || $publishType == 'revoke'){
-                    $type = $publishType == 'grant' ? 1 : 0;
-                    // update all content where content type is theme and mvc type is view
-                    $sql = "UPDATE tb_content SET `$roleId` = :roleValue WHERE content_type=:contentType AND mvc_type=:mvcType";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => $type,
-                        ':contentType' => 'module',
-                        ':mvcType' => 'view'
-                        ]);
-                        
-                    // update all pages
-                    $sql = "UPDATE tb_page SET `$roleId` = :roleValue";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => $type,
-                        ]);
-                    
-                    // update all menu
-                    $sql = "UPDATE tb_menu SET `$roleId` = :roleValue";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => $type,
-                        ]);
 
-                }else if($publishType == 'router'){
-                    $routerId = [];
-                    foreach($selected as $route){
-                        $routerId[] = $route['id'];
-                    }
-                      // update all page router
-                    $inClause = implode(',', $routerId);
-                    $sql = "UPDATE tb_page SET `$roleId` = :roleValue WHERE lt_id IN ($inClause)";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => 1,
-                        ]);                 
-                }else if($publishType == 'package'){
-                    $pkgNameArr = [];
-                    foreach($selected as $pkg){
+                 if ($publishType === 'all') {
+  
+                     $sql = "UPDATE tb_content SET `{$roleId}` = :roleValue WHERE content_type IN ('module', 'plugin', 'theme') AND package_resource_type = :resourceType";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute([
+                         ':roleValue'    => $roleValue,
+                         ':resourceType' => 'Views',
+                     ]);
                         
-                        $pkgNameArr[] = "'". addslashes($pkg['packageName']) ."'";
-                    }
+                     // update all pages
+                     $sql = "UPDATE tb_page SET `{$roleId}` = :roleValue";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute([
+                         ':roleValue' => $roleValue,
+                     ]);
                     
-                    $inClause = implode(',', $pkgNameArr);
-                    //updating page table
-                    $sql = "UPDATE tb_page SET `$roleId` = :roleValue WHERE package_name IN ($inClause)";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => 1,
-                        ]);  
-                    // // //updating menu table
-                    $sql = "UPDATE tb_menu SET `$roleId` = :roleValue WHERE package_name IN ($inClause)";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => 1,
-                        ]); 
-                    /// updating content
-                    $sql = "UPDATE tb_content SET `$roleId` = :roleValue WHERE mvc_type='view' AND package_name IN ($inClause)";
-                    $stmt = $sqlConnect->prepare($sql);
-                    $stmt->execute([
-                        ':roleValue' => 1,
-                    ]);  
-                    
-                }else if($publishType == 'content'){
-                      $contentNameArr = [];
-                      $pkgNameArr = [];
-                      
-                      foreach($selected as $content){
-                        $contentNameArr[] = $content['contentName'];
-                        $pkgNameArr[] = $content['packageName'];
-                      }
+                     // update all menu
+                     $sql = "UPDATE tb_menu SET `{$roleId}` = :roleValue";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute([
+                         ':roleValue' => $roleValue,
+                     ]);
+
+                 } elseif ($publishType === 'router') {
+
+                     if (empty($selected) || !is_array($selected)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No routes selected.", 3205, 100);
+                     }
+
+                     $placeholders = [];
+
+                     $params = [':roleValue' => $roleValue];
+                     foreach (array_values($selected) as $i => $route) {
+                         $routeArr = (array) $route;
+                         $id = trim((string) ($routeArr['id'] ?? ''));
+                         if ($id !== '') {
+                             $key = ":router_{$i}";
+                             $placeholders[] = $key;
+                             $params[$key] = $id;
+                         }
+                     }
+
+                     if (empty($placeholders)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No valid route IDs found.", 3205, 100);
+                     }
+
+                     $inClause = implode(',', $placeholders);
+                     $sql = "UPDATE tb_page SET `{$roleId}` = :roleValue WHERE lt_id IN ({$inClause})";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute($params);
+
+                 } elseif ($publishType === 'package') {
+
+                     if (empty($selected) || !is_array($selected)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No packages selected.", 3205, 100);
+                     }
+
+                     $placeholders = [];
+
+                     $params = [':roleValue' => $roleValue];
+                     foreach (array_values($selected) as $i => $pkg) {
+                         $pkgArr = (array) $pkg;
+                         $pkgName = trim((string) ($pkgArr['packageName'] ?? ''));
+                         if ($pkgName !== '') {
+                             $key = ":pkg_{$i}";
+                             $placeholders[] = $key;
+                             $params[$key] = $pkgName;
+                         }
+                     }
+
+                     if (empty($placeholders)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No valid package names found.", 3205, 100);
+                     }
+
+                     $inClause = implode(',', $placeholders);
+
+                     // updating page table
+                     $sql = "UPDATE tb_page SET `{$roleId}` = :roleValue WHERE package_name IN ({$inClause})";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute($params);
+
+                     // updating menu table
+                     $sql = "UPDATE tb_menu SET `{$roleId}` = :roleValue WHERE package_name IN ({$inClause})";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute($params);
+
+                     // updating content table
+                     $sql = "UPDATE tb_content SET `{$roleId}` = :roleValue WHERE package_resource_type = :resourceType AND package_name IN ({$inClause})";
+                     $stmt = $sqlConnect->prepare($sql);
+                     $stmt->execute(array_merge($params, [':resourceType' => 'Views']));
+
+                 } elseif ($publishType === 'content') {
+                     // Guard against empty $selected / empty placeholders
+                     if (empty($selected) || !is_array($selected)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No content selected.", 3205, 100);
+                     }
 
                      $contentPlaceholders = [];
                      $pkgPlaceholders = [];
-                     $params  = [':roleValue' => 1];
-                    foreach($contentNameArr as $i => $name){
-                        $key = ":content_$i";
-                        $contentPlaceholders[] = $key;
-                        $params[$key] = $name;
-                    }
-                    foreach($pkgNameArr as $i => $name){
-                        $key = ":pkg_$i";
-                        $pkgPlaceholders[] = $key;
-                        $params[$key] = $name;
-                    }
-                    
-                    $tables = ['tb_page' => 'page_name', 'tb_menu' => 'content_name', 'tb_content'=> 'content_name'];
-                    foreach($tables as $table => $column){
-                        $sql = "UPDATE $table SET `$roleId` = :roleValue WHERE $column IN (". implode(',', $contentPlaceholders) .") AND package_name IN (". implode(',', $pkgPlaceholders) .")";
-                        $stmt = $sqlConnect->prepare($sql);
-                        $stmt->execute($params);
-                    }
-                    
-                }
-            
-                $sqlConnect->commit();
-                return LtResponse::json("Role successfully published for the selected", 3204, 200);
-        
-            } catch (PDOException $e) {
-                $sqlConnect->rollBack();
-                return LtResponse::error("failed: " . $e->getMessage(), 3205, 100, 'Role failed to published for the selected.');
-            } 
 
-        }
+                     $params = [':roleValue' => $roleValue];
+
+                     foreach (array_values($selected) as $i => $content) {
+                         $contentArr = (array) $content;
+                         $cName = trim((string) ($contentArr['contentName'] ?? ''));
+                         $pName = trim((string) ($contentArr['packageName'] ?? ''));
+                         if ($cName !== '') {
+                             $cKey = ":content_{$i}";
+                             $contentPlaceholders[] = $cKey;
+                             $params[$cKey] = $cName;
+                         }
+                         if ($pName !== '') {
+                             $pKey = ":pkg_{$i}";
+                             $pkgPlaceholders[] = $pKey;
+                             $params[$pKey] = $pName;
+                         }
+                     }
+
+                     if (empty($contentPlaceholders) || empty($pkgPlaceholders)) {
+                         $sqlConnect->rollBack();
+                         return LtResponse::json("No valid content records found.", 3205, 100);
+                     }
+
+                     $tables = ['tb_page' => 'page_name', 'tb_menu' => 'content_name', 'tb_content' => 'content_name'];
+                     foreach ($tables as $table => $column) {
+                         $sql = "UPDATE {$table} SET `{$roleId}` = :roleValue WHERE {$column} IN (" . implode(',', $contentPlaceholders) . ") AND package_name IN (" . implode(',', $pkgPlaceholders) . ")";
+                         $stmt = $sqlConnect->prepare($sql);
+                         $stmt->execute($params);
+                     }
+                 }
+            
+                 $sqlConnect->commit();
+                 //Reflect actual action (granted/revoked) in success message
+                 $actionLabel = $roleValue === 1 ? 'granted' : 'revoked';
+                 return LtResponse::json("Role permission successfully {$actionLabel} for the selected", 3204, 200);
+             } catch (\Throwable $e) {
+                 if ($sqlConnect->inTransaction()) {
+                     $sqlConnect->rollBack();
+                 }
+                 return LtResponse::error("failed: " . $e->getMessage(), 3205, 100, 'Role failed to published for the selected.');
+             } 
+
+         }
          
         /**
          *     ROLE PERMISSION
          */
          
         public function roleUserPermissionStatus($roles=[]){
-            //$roles = "c81e728d9d4c2f, accbc87e4b5ce2, ri3wqzb4sc1v, 03c2q7lkutvo";
-            $rolesArr = array_map('trim', explode(',', $roles));
+ 
+            $rolesArr = is_array($roles) ? $roles : explode(',', (string) $roles);
+            $rolesArr = array_values(array_filter(array_map('trim', $rolesArr)));
             $newRole = [];
             $sqlConnect = DbConnect::dbDriver();
-            if(empty($rolesArr)) return;
+            if (empty($rolesArr)) {
+                return LtResponse::json('The role has been deactivated.', 3206, 100);
+            }
             $placeholders = implode(',', array_fill(0, count($rolesArr), '?'));
             $sql = "SELECT lt_id FROM tb_role WHERE lt_id IN ($placeholders)  AND is_enabled = 1";
             $stmt = $sqlConnect->prepare($sql);
@@ -305,7 +373,7 @@ class TbRoleService
             }
             
             if(empty($newRole)){
-                return LtResponse::json('The role has been deactivated.', 3206, 100);
+                return LtResponse::json('None of the specified roles are currently enabled.', 3206, 100);
             }else{
                 return LtResponse::json('At least one role is enabled.', 3207, 200, $newRole);
             }
@@ -324,16 +392,17 @@ class TbRoleService
          *     ROLE EXIST
          */
          
-         public function roleExist(String $role){
+        public function roleExist(String $role){
             $developerRoleId = $role;
             $roleExist = false;
-            $exist = $this->roleModel->select()->where('ltId', '=', $developerRoleId)->get();
+            $checkRole = new TbRole();
+            $exist = $checkRole->select('lt_id')->where('ltId', '=', $developerRoleId)->get();
             if(count($exist) > 0){
                 $roleExist = true;
             }
             
             return $roleExist;
-         }
+        }
          
          
         /**

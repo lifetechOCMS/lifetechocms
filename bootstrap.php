@@ -56,7 +56,7 @@
     } 
     
     //preparing the current version of the framework
-    $GLOBALS['appcoreVersion'] = '2.8.1';
+    $GLOBALS['appcoreVersion'] = '2.8.2';
     if (!function_exists('getAppcoreVersion')) {
         function getAppcoreVersion(): string
         {

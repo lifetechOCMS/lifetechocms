@@ -1,0 +1,25 @@
+[
+    {
+        "ltId": "179766404293664",
+        "packageName": "PlgMonacoEditor",
+        "pageType": null,
+        "useLiferazor": 0,
+        "storeType": "folder",
+        "packageResourceType": "Services",
+        "isThemeDefault": 0,
+        "contentType": "plugin",
+        "contentSource": "plugin",
+        "contentName": "PlgMonacoEditorRoutes.php",
+        "contentCategory": null,
+        "contentBody": null,
+        "ccurrent": null,
+        "ccname": null,
+        "sortOrder": 8,
+        "description": "Auto Generated Content",
+        "additionalPath": null,
+        "updatedAt": "2026-12-25 04:15:53",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
+    }
+]

@@ -7,6 +7,7 @@ use Lt\Modules\MdLt\Services\LtRequest;
 use Lt\Modules\MdLt\Services\LtSession;
 use Lt\Modules\MdLt\Services\LtAuth;
 use Lt\Plugins\PlgMail\Services\PlgMailService;
+use Lt\Plugins\PlgMail\Services\TbMailQueueService;
 use LtDdm;
 
 /**
@@ -54,6 +55,34 @@ class TbUserService
             $model->updatedAt = $this->ltNow;
             
             $model->insert();
+            
+            //  send welcome email if the user insert succeeded
+            if ($model->responseCategory != 100 && !empty($email)) {
+                $firstName = trim($model->firstName ?? $username);
+        
+                try {
+                    $mailQueue = new TbMailQueueService();
+                    $mailQueue->sendFromTemplate(
+                        'welcome_registration',
+                        $email,
+                        $firstName,
+                        [
+                            'site_name'     => 'LifeTech OCMS',
+                            'first_name'    => $firstName,
+                            'username'      => $username,
+                            'login_url'     => ltSiteUrl() . '/login',
+                            // 'support_email' => 'support@lifetech.host',
+                            'support_email' => 'lifetechocms2016@gmail.com',
+                            'year'          => date('Y'),
+                        ],
+                        null,
+                        true // Sends immediately & logs into tb_mail_queue
+                    );
+                } catch (\Throwable $e) {
+                    // Do not block registration if SMTP is unconfigured or offline
+                }
+            }
+        
             return $model->responseJson();
         }
         
@@ -72,106 +101,65 @@ class TbUserService
             $result = ['active' => count($active), 'notActive' => count($notActive), 'totalUsers' => count($users)];
             return $result;
         }
+        
 
-                 public function requestPasswordReset() {
-            $mail = new PlgMailService();
-            $email = $this->request->email;
-            
-            // 1. Fetch user
-            $user = $this->userModel->select()->where('email', '=', $email)->get()[0];
-            
+        public function requestPasswordReset()
+        {
+            $email = trim($this->request->email ?? '');
+        
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                return LtResponse::json('Please provide a valid email address.', '3002', '100');
+            }
+        
+            // 1. Safely fetch user (avoids undefined index [0] warning)
+            $users = $this->userModel->select()->where('email', '=', $email)->get();
+            $user  = $users[0] ?? null;
+        
             // 2. Anti-Enumeration: Always return success even if user doesn't exist
             if (!$user) {
-                return LtResponse::json("If an account is associated with: {$email}, You will receive a 6-digit code", "3015", "200");
+                return LtResponse::json(
+                    "If an account is associated with: {$email}, You will receive a 6-digit code",
+                    "3015",
+                    "200"
+                );
             }
-            
-            $username = $user->username;
-            $token = $this->generateRandomToken(6); // Your 6-digit function
-            
-            // 3. Set expiration (10 minutes)
-            $expirationTime = time() + (10 * 60); 
-            $authTokenExpiry = date('Y-m-d H:i:s', $expirationTime);
-            
-            // 4. Send Email
-            $htmlBody = '
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>OTP Verification</title>
-</head>
-<body style="margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, sans-serif;">
-
-    <table width="100%" cellpadding="0" cellspacing="0" style="padding:20px 0; background-color:#f4f6f8;">
-        <tr>
-            <td align="center">
-
-                <table width="500" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; padding:30px;">
-
-                    <tr>
-                        <td style="color:#333; font-size:15px;">
-
-                            <p style="margin:0 0 15px;">
-                                <strong>Dear ' . htmlspecialchars($username) . ',</strong>
-                            </p>
-
-                            <p style="margin:0 0 20px;">
-                                Your One-Time Password (OTP) is:
-                            </p>
-
-                            <p style="margin:0 0 25px; text-align:center;">
-                                <span style="display:inline-block; font-size:24px; letter-spacing:4px; font-weight:bold; color:#059669; background:#ecfdf5; padding:12px 20px; border-radius:6px;">
-                                    ' . htmlspecialchars($token) . '
-                                </span>
-                            </p>
-
-                            <p style="margin:0 0 15px;">
-                                This code is valid for the next <strong>10 minutes</strong>. Use it to complete your password reset.
-                            </p>
-
-                            <p style="margin:0 0 20px;">
-                                If you did not request this, please ignore this email or contact support immediately.
-                            </p>
-
-                            <hr style="border:none; border-top:1px solid #eee; margin:25px 0;">
-
-                            <p style="font-size:12px; color:#777; margin:0 0 10px;">
-                                This is an automated message. Replies are not monitored.
-                            </p>
-
-                            <p style="font-size:12px; color:#777; margin:0;">
-                                © Lifetech Community ' . date("Y") . '
-                            </p>
-
-                        </td>
-                    </tr>
-
-                </table>
-
-            </td>
-        </tr>
-    </table>
-
-</body>
-</html>
-';
-            $template = [
-                "subject" => 'Your One-Time Password (OTP) from Lifetech',
-                'bodyText' => $htmlBody
-                ];
-            $receiver = [
-                'toEmail' => $email
-                ];
-            $sender = [];
         
-            $mail->send($sender,$template, $receiver);
-            
-            // 5. Update Database (Using SHA-256 instead of MD5)
-            $this->userModel->authToken = hash('sha256', $token);
+            $username      = $user->username;
+            $expiryMinutes = 10;
+            $token         = $this->generateRandomToken(6);
+        
+            // 3. Persist hashed token in DB first so it is immediately valid when the email arrives
+            $authTokenExpiry = date('Y-m-d H:i:s', time() + ($expiryMinutes * 60));
+            $this->userModel->authToken       = hash('sha256', $token);
             $this->userModel->authTokenExpiry = $authTokenExpiry;
             $this->userModel->update('email', '=', $email);
-            
-            return LtResponse::json("If an account is associated with: {$email}, You will receive a 6-digit code", "3015", "200");
+        
+            // 4. Render template 'otp_password_reset', dispatch via configured sender, and log to tb_mail_queue
+            try {
+                $mailQueue = new TbMailQueueService();
+                $mailQueue->sendFromTemplate(
+                    'otp_password_reset',
+                    $email,
+                    $username,
+                    [
+                        'site_name'      => 'LifeTech OCMS',
+                        'username'       => $username,
+                        'token'          => $token,
+                        'expiry_minutes' => $expiryMinutes,
+                        'year'           => date('Y'),
+                    ],
+                    null,
+                    true // Sends immediately & records audit entry in tb_mail_queue
+                );
+            } catch (\Throwable $e) {
+                // Keep anti-enumeration response intact even if SMTP fails; error is logged in tb_mail_queue
+            }
+        
+            return LtResponse::json(
+                "If an account is associated with: {$email}, You will receive a 6-digit code",
+                "3015",
+                "200"
+            );
         }
         
         public function generateRandomToken($length = 6) {
@@ -218,112 +206,71 @@ class TbUserService
                  return LtResponse::json('Token Verifed', "201", "200",  ['validationToken' => $verifiedToken, 'email'=> $email]);
         }
         
-        public function reset(){
-            $mail = new PlgMailService();
+
+        public function reset()
+        {
             $model = $this->userModel;
             $model->processRequest();
-            $email = $model->email;
-            $token = $model->token;
-            $password = $model->password;
-            
+        
+            $email    = trim($model->email ?? '');
+            $token    = trim($model->token ?? '');
+            $password = $model->password ?? '';
+        
+            if (empty($email) || empty($token) || empty($password)) {
+                return LtResponse::json("Email, token, and new password are required.", "3001", "100");
+            }
+        
             $hashToken = hash('sha256', $token);
-            
-            $exist = $model->select()->where('authToken', '=' , $hashToken)->andWhere('email', '=' , $email)->get();
-            
-            if(count($exist) < 1) {
-               return LtResponse::json("Incorrect Token", "30019", "100");
+        
+            $exist = $model->select()
+                ->where('authToken', '=', $hashToken)
+                ->andWhere('email', '=', $email)
+                ->get();
+        
+            if (count($exist) < 1) {
+                return LtResponse::json("Incorrect Token", "3019", "100");
             }
-            
+        
             $expirationTime = strtotime($exist[0]->authTokenExpiry);
-            
-            if(time() > $expirationTime){
-                
-                return LtResponse::json("Token Expired. Please Generate another Token","30017","100");
+            if (time() > $expirationTime) {
+                return LtResponse::json("Token Expired. Please Generate another Token", "30017", "100");
             }
-            
-            $model->ltId = $exist[0]->ltId;
-            $username = $exist[0]->username;
-            $model->authToken = null;
+        
+            $model->ltId            = $exist[0]->ltId;
+            $username               = $exist[0]->username;
+            $model->authToken       = null;
             $model->authTokenExpiry = null;
-            
+        
             $response = $this->resetPassword($model, $password);
-            $dateNow = date('l, F j, Y g:i A'); // "Monday, May 4, 2026 7:36 AM"
-            // if($response->responseCategory == '200'){
-                $htmlBody = '
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <meta charset="UTF-8">
-                    <title>Your Password Has Been Reset Successfully</title>
-                </head>
-                <body style="margin:0; padding:0; font-family: Arial, sans-serif; background-color:#f4f6f8;">
-                    
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f8; padding:20px 0;">
-                        <tr>
-                            <td align="center">
-                                
-                                <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; padding:30px;">
-                                    
-                                    <tr>
-                                        <td style="font-size:16px; color:#333;">
-                                            <p style="margin:0 0 15px;"><strong>Dear ' . htmlspecialchars($username) . ',</strong></p>
-                
-                                            <p style="margin:0 0 15px;">
-                                                This is to inform you that your account password was successfully updated on 
-                                                <strong>' . htmlspecialchars($dateNow) . '</strong>.
-                                            </p>
-                
-                                            <p style="margin:0 0 15px;">
-                                                If you made this change, no further action is required. However, if you did not initiate this update,
-                                                please contact our support team immediately to secure your account.
-                                            </p>
-                
-                                            <p style="margin:0 0 15px;">
-                                                For your security, never share your password with anyone and ensure it meets strong password standards.
-                                            </p>
-                
-                                            <p style="margin:0 0 20px;">
-                                                If you suspect any unauthorized activity, report it promptly so we can assist you.
-                                            </p>
-                
-                                            <p style="margin:20px 0 5px;">Best regards,</p>
-                                            <p style="margin:0 0 20px;"><strong>LifetechOCMS Team</strong></p>
-                
-                                            <hr style="border:none; border-top:1px solid #eee; margin:20px 0;">
-                
-                                            <p style="font-size:12px; color:#777; margin:0 0 10px;">
-                                                Note: This is an automated message. Replies to this email are not monitored.
-                                            </p>
-                
-                                            <p style="font-size:12px; color:#777; margin:0;">
-                                                © Lifetech Community ' . date("Y") . '
-                                            </p>
-                                        </td>
-                                    </tr>
-                
-                                </table>
-                
-                            </td>
-                        </tr>
-                    </table>
-                
-                </body>
-                </html>
-            ';
-            
-            $template = [
-                "subject" => 'Security Alert: Your Password Has Been Updated',
-                'bodyText' => $htmlBody
-                ];
-            $receiver = [
-                'toEmail' => $email
-                ];
-            $sender = [];
+            $decoded  = is_string($response) ? json_decode($response) : $response;
         
-            $mail->send($sender,$template, $receiver);
-            
+            // Only send security alert if the password reset succeeded
+            if (($decoded->responseCategory ?? '200') == '200') {
+                $dateNow = date('l, F j, Y g:i A');
+        
+                try {
+                    $mailQueue = new TbMailQueueService();
+                    $mailQueue->sendFromTemplate(
+                        'password_updated_alert',
+                        $email,
+                        $username,
+                        [
+                            'site_name'     => 'LifeTech OCMS',
+                            'username'      => $username,
+                            'updated_at'    => $dateNow,
+                            // 'support_email' => 'support@lifetech.host',
+                            'support_email' => 'lifetechocms2016@gmail.com',
+                            'year'          => date('Y'),
+                        ],
+                        null,
+                        true // Sends immediately & records audit entry in tb_mail_queue
+                    );
+                } catch (\Throwable $e) {
+                    // Password is already updated; any SMTP failure is captured in tb_mail_queue
+                }
+            }
+        
             return $response;
-        
         }
         
         public function resetPassword($model, $newPassword){

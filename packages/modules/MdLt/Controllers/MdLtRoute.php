@@ -179,4 +179,24 @@ namespace Lt\Modules\MdLt\Controllers;
      LtRoute::delete ('/tables/{tableName}/drop',   'MdLt@tableManagementController@drop')->name('admin-tables.drop');
      LtRoute::delete ('/tables/delete-record',      'MdLt@tableManagementController@deleteRecord')->name('admin-tables.delete-record');
      LtRoute::POST ('/tables/sql/execute',      'MdLt@tableManagementController@sqlExecute')->name('admin-tables.sql-execute');
+     
+     /* ===== MdMonacoEditor Web IDE CMD Routes ===== */
+    LtRoute::post('/ide/cmd', 'MdLt@IdeCmdController@execute')->name('ide.cmd.execute');
+    LtRoute::get('/ide/cmd/commands', 'MdLt@IdeCmdController@commands')->name('ide.cmd.commands');
+    LtRoute::post('/ide/cmd/complete', 'MdLt@IdeCmdController@complete')->name('ide.cmd.complete');
+    
+    /* ===== MdMonacoEditor Hybrid AI Routes ===== */
+    LtRoute::post('/ide/ai/status', 'MdLt@IdeAiController@status')->name('ide.ai.status');
+    LtRoute::post('/ide/ai/edit', 'MdLt@IdeAiController@edit')->name('ide.ai.edit');
+    LtRoute::post('/ide/ai/chat', 'MdLt@IdeAiController@chat')->name('ide.ai.chat');
+    LtRoute::post('/ide/ai/chat/stream', 'MdLt@IdeAiController@chatStream')->name('ide.ai.chat.stream');
+
+    /* ===== MdPackageResourceType Routes (tb_package_resource_type) ===== */
+    LtRoute::get('/package-resource-types', 'MdLt@TbPackageResourceTypeController@index')->name('package-resource-type.index');
+    LtRoute::get('/package-resource-types/package/{packageType}', 'MdLt@TbPackageResourceTypeController@byPackageType')->name('package-resource-type.package');
+    LtRoute::post('/package-resource-types', 'MdLt@TbPackageResourceTypeController@store')->name('package-resource-type.store');
+    LtRoute::patch('/package-resource-types/{ltId}', 'MdLt@TbPackageResourceTypeController@update')->name('package-resource-type.update');
+    LtRoute::patch('/package-resource-types/{ltId}/toggle', 'MdLt@TbPackageResourceTypeController@toggle')->name('package-resource-type.toggle');
+    LtRoute::delete('/package-resource-types/{ltId}', 'MdLt@TbPackageResourceTypeController@destroy')->name('package-resource-type.delete');
+
 

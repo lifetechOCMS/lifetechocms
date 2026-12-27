@@ -1,41 +1,5 @@
 [
     {
-        "ltId": "176039490585625",
-        "packageName": "MdLt",
-        "pageName": "CarolynBowen",
-        "pageType": "theme",
-        "routeContent": "",
-        "routeFileName": "",
-        "routeHandler": "",
-        "routeMethod": "",
-        "routePath": "\/CarolynBowen\/new",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 0,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "Quis nihil consectet",
-        "updatedAt": "2026-11-11 09:08:04"
-    },
-    {
-        "ltId": "176039491743094",
-        "packageName": "MdLt",
-        "pageName": "FerdinandHouston",
-        "pageType": "theme",
-        "routeContent": "Placeat sed aut dol",
-        "routeFileName": "Courtney Flores",
-        "routeHandler": "Eiusmod in fugiat q",
-        "routeMethod": "DELETE",
-        "routePath": "\/FerdinandHouston",
-        "routePayload": "Repellendus Culpa",
-        "routeResponse": "Velit adipisci totam",
-        "routeUpdateStatus": 0,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "Ullam ut ab amet in",
-        "updatedAt": "2026-11-11 09:08:04"
-    },
-    {
         "ltId": "176065187811459",
         "packageName": "MdLt",
         "pageName": "Admin-contents.destroy",
@@ -51,7 +15,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:28:10"
+        "updatedAt": "2026-04-27 15:28:10",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187812299",
@@ -69,7 +36,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:21:55"
+        "updatedAt": "2026-04-27 15:21:55",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187819719",
@@ -87,7 +57,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 19:00:25"
+        "updatedAt": "2026-02-16 19:00:25",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187820767",
@@ -105,7 +78,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 09:23:28"
+        "updatedAt": "2026-11-08 09:23:28",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187826385",
@@ -123,7 +99,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:24:49"
+        "updatedAt": "2026-04-27 15:24:49",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187828790",
@@ -141,7 +120,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:19:29"
+        "updatedAt": "2026-04-27 15:19:29",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187830828",
@@ -159,7 +141,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:38:13"
+        "updatedAt": "2026-02-17 01:38:13",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187835249",
@@ -177,7 +162,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 12:59:34"
+        "updatedAt": "2026-02-16 12:59:34",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187837677",
@@ -195,7 +183,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:25:03"
+        "updatedAt": "2026-04-27 15:25:03",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187842043",
@@ -213,7 +204,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 09:14:07"
+        "updatedAt": "2026-04-26 09:14:07",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187845360",
@@ -231,7 +225,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:22:16"
+        "updatedAt": "2026-04-27 15:22:16",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187846084",
@@ -249,7 +246,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:25:18"
+        "updatedAt": "2026-04-27 15:25:18",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187855940",
@@ -267,7 +267,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 10:42:53"
+        "updatedAt": "2026-11-08 10:42:53",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187857927",
@@ -285,7 +288,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 10:29:06"
+        "updatedAt": "2026-02-16 10:29:06",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187859777",
@@ -303,7 +309,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 10:41:47"
+        "updatedAt": "2026-02-16 10:41:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187864868",
@@ -321,7 +330,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 19:02:02"
+        "updatedAt": "2026-02-16 19:02:02",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187869154",
@@ -339,7 +351,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:22:35"
+        "updatedAt": "2026-04-27 15:22:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187871135",
@@ -357,7 +372,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:21:14"
+        "updatedAt": "2026-02-16 15:21:14",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187874466",
@@ -375,7 +393,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:22:53"
+        "updatedAt": "2026-04-27 15:22:53",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187876162",
@@ -393,7 +414,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:20:14"
+        "updatedAt": "2026-04-27 15:20:14",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187876856",
@@ -411,7 +435,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:31:44"
+        "updatedAt": "2026-04-26 10:31:44",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187877570",
@@ -429,7 +456,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 12:59:22"
+        "updatedAt": "2026-02-16 12:59:22",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187879638",
@@ -447,7 +477,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:28:20"
+        "updatedAt": "2026-04-27 15:28:20",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187880318",
@@ -465,7 +498,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:33:32"
+        "updatedAt": "2026-04-26 10:33:32",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187891833",
@@ -483,7 +519,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:20:29"
+        "updatedAt": "2026-04-27 15:20:29",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187892041",
@@ -501,7 +540,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:18:01"
+        "updatedAt": "2026-02-17 01:18:01",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187895662",
@@ -519,7 +561,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:28:38"
+        "updatedAt": "2026-04-27 15:28:38",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187896340",
@@ -537,7 +582,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:46:52"
+        "updatedAt": "2026-04-26 10:46:52",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176065187896815",
@@ -555,7 +603,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-08-20 09:05:36"
+        "updatedAt": "2026-08-20 09:05:36",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425423533",
@@ -573,7 +624,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:14:14"
+        "updatedAt": "2026-04-27 15:14:14",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425429789",
@@ -591,7 +645,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:15:33"
+        "updatedAt": "2026-04-27 15:15:33",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425459974",
@@ -609,7 +666,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 12:39:50"
+        "updatedAt": "2026-02-16 12:39:50",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425461059",
@@ -627,7 +687,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:01:57"
+        "updatedAt": "2026-04-27 15:01:57",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425463094",
@@ -645,7 +708,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 12:26:12"
+        "updatedAt": "2026-02-16 12:26:12",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425468579",
@@ -663,7 +729,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:16:12"
+        "updatedAt": "2026-04-27 15:16:12",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425477157",
@@ -681,7 +750,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:16:26"
+        "updatedAt": "2026-04-27 15:16:26",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425492520",
@@ -699,7 +771,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:12:18"
+        "updatedAt": "2026-02-17 01:12:18",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425493861",
@@ -717,7 +792,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-25 12:36:14"
+        "updatedAt": "2026-04-25 12:36:14",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176098425499872",
@@ -735,7 +813,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 12:52:21"
+        "updatedAt": "2026-02-16 12:52:21",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176175674482881",
@@ -753,7 +834,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:50:39"
+        "updatedAt": "2026-02-16 15:50:39",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176225451642950",
@@ -771,7 +855,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:52:19"
+        "updatedAt": "2026-02-16 15:52:19",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176227434214568",
@@ -789,7 +876,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:53:35"
+        "updatedAt": "2026-02-16 15:53:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176232603865077",
@@ -807,7 +897,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:01:36"
+        "updatedAt": "2026-02-16 16:01:36",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176238092138559",
@@ -825,25 +918,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 13:19:50"
-    },
-    {
-        "ltId": "176261919127371",
-        "packageName": "MdLt",
-        "pageName": "Admin-packages.export-tables",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "MdLt@TbPackageController@exportTables",
-        "routeMethod": "get",
-        "routePath": "\/packages\/export-tables",
-        "routePayload": "{}",
-        "routeResponse": "{\n    &quot;responseResult&quot;: &quot;Table data retrieved successfully for export.&quot;,\n    &quot;responseCode&quot;: &quot;3309&quot;,\n    &quot;responseCategory&quot;: &quot;200&quot;,\n    &quot;responseData&quot;: [\n        {\n            &quot;tableName&quot;: &quot;tb_api_route&quot;\n        },\n        {\n            &quot;tableName&quot;: &quot;tb_book&quot;\n        },\n    ]\n}",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-10-27 05:00:31"
+        "updatedAt": "2026-02-16 13:19:50",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176264049996790",
@@ -861,7 +939,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:29:15"
+        "updatedAt": "2026-02-16 15:29:15",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176277436370078",
@@ -879,7 +960,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:22:51"
+        "updatedAt": "2026-02-17 01:22:51",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176277507751444",
@@ -897,7 +981,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:26:51"
+        "updatedAt": "2026-02-17 01:26:51",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176293262411141",
@@ -915,7 +1002,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:20:46"
+        "updatedAt": "2026-04-27 15:20:46",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176301721386955",
@@ -933,7 +1023,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 21:23:41"
+        "updatedAt": "2026-02-16 21:23:41",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176315384160543",
@@ -951,7 +1044,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:00:47"
+        "updatedAt": "2026-02-16 16:00:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176315876269289",
@@ -969,7 +1065,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:29:47"
+        "updatedAt": "2026-04-27 15:29:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176322578414063",
@@ -987,7 +1086,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:03:46"
+        "updatedAt": "2026-02-16 16:03:46",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176324110822598",
@@ -1005,7 +1107,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:04:47"
+        "updatedAt": "2026-02-16 16:04:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176345348078842",
@@ -1023,7 +1128,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 15:37:28"
+        "updatedAt": "2026-02-16 15:37:28",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176365749180958",
@@ -1041,7 +1149,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:51:59"
+        "updatedAt": "2026-04-26 10:51:59",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176365846433930",
@@ -1059,7 +1170,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:10:10"
+        "updatedAt": "2026-02-16 16:10:10",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176366034753394",
@@ -1077,7 +1191,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:38:41"
+        "updatedAt": "2026-04-26 10:38:41",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176366809531113",
@@ -1095,7 +1212,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:32:17"
+        "updatedAt": "2026-04-26 10:32:17",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176366862436397",
@@ -1113,7 +1233,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:15:02"
+        "updatedAt": "2026-02-16 16:15:02",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176372615319892",
@@ -1131,7 +1254,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 13:25:04"
+        "updatedAt": "2026-02-16 13:25:04",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176372664743946",
@@ -1149,7 +1275,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 09:28:42"
+        "updatedAt": "2026-11-08 09:28:42",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176382247799526",
@@ -1167,7 +1296,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:30:43"
+        "updatedAt": "2026-02-17 01:30:43",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176382365312581",
@@ -1185,7 +1317,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 21:32:14"
+        "updatedAt": "2026-02-16 21:32:14",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176397260349034",
@@ -1203,7 +1338,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:56:22"
+        "updatedAt": "2026-02-17 01:56:22",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176408041453952",
@@ -1221,7 +1359,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 21:32:36"
+        "updatedAt": "2026-02-16 21:32:36",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176427295797341",
@@ -1239,25 +1380,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 21:35:08"
-    },
-    {
-        "ltId": "176518582615912",
-        "packageName": "MdLt",
-        "pageName": "Admin-pages.publish-to-region",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "MdLt@TbPageController@publishToRegion",
-        "routeMethod": "post",
-        "routePath": "\/pages\/published\/region",
-        "routePayload": "{\n    &quot;themeId&quot;: &quot;176544232338318&quot;,\n    &quot;selected&quot;: [\n        {\n            &quot;id&quot;: &quot;176039490585625&quot;,\n            &quot;pageType&quot;: &quot;theme&quot;,\n            &quot;packageName&quot;: &quot;mdLt&quot;,\n            &quot;type&quot;: &quot;page&quot;\n        }\n    ],\n    &quot;publishSource&quot;: &quot;region&quot;,\n    &quot;publishType&quot;: &quot;page\/package&quot;\n}",
-        "routeResponse": "{\n    &quot;responseResult&quot;: &quot;Page(s) successfully published for the selected theme.&quot;,\n    &quot;responseCode&quot;: 3411,\n    &quot;responseCategory&quot;: 200\n}",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-10-27 05:00:31"
+        "updatedAt": "2026-02-16 21:35:08",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176552342998772",
@@ -1275,7 +1401,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 21:34:08"
+        "updatedAt": "2026-02-16 21:34:08",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176556045799116",
@@ -1293,7 +1422,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:01:58"
+        "updatedAt": "2026-02-17 01:01:58",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176574526376980",
@@ -1311,7 +1443,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2025-12-14 14:47:43"
+        "updatedAt": "2025-12-14 14:47:43",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176575676963963",
@@ -1329,7 +1464,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-18 14:33:45"
+        "updatedAt": "2026-02-18 14:33:45",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176597720311312",
@@ -1347,7 +1485,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 02:03:37"
+        "updatedAt": "2026-02-17 02:03:37",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176623964237771",
@@ -1365,7 +1506,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:45:29"
+        "updatedAt": "2026-02-16 18:45:29",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176624834151344",
@@ -1383,7 +1527,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:46:11"
+        "updatedAt": "2026-02-16 18:46:11",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176625236511190",
@@ -1401,7 +1548,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-01-01 11:03:03"
+        "updatedAt": "2026-01-01 11:03:03",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176626437416538",
@@ -1419,7 +1569,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:47:18"
+        "updatedAt": "2026-02-16 18:47:18",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176626578447776",
@@ -1437,7 +1590,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:50:47"
+        "updatedAt": "2026-02-16 18:50:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176629806357435",
@@ -1455,7 +1611,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:51:11"
+        "updatedAt": "2026-02-16 18:51:11",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176638274047196",
@@ -1473,7 +1632,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-05-30 18:04:59"
+        "updatedAt": "2026-05-30 18:04:59",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 1
     },
     {
         "ltId": "176644108346918",
@@ -1491,7 +1653,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2025-12-22 16:04:43"
+        "updatedAt": "2025-12-22 16:04:43",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176649808268292",
@@ -1509,7 +1674,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:39:11"
+        "updatedAt": "2026-04-26 10:39:11",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176652274885564",
@@ -1527,7 +1695,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-27 15:27:20"
+        "updatedAt": "2026-04-27 15:27:20",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176657336231254",
@@ -1545,7 +1716,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:31:37"
+        "updatedAt": "2026-02-17 01:31:37",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176657679375076",
@@ -1563,7 +1737,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:33:28"
+        "updatedAt": "2026-02-17 01:33:28",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176688056838986",
@@ -1581,7 +1758,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:39:25"
+        "updatedAt": "2026-04-26 10:39:25",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176688056891591",
@@ -1599,7 +1779,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:39:44"
+        "updatedAt": "2026-04-26 10:39:44",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176691136635775",
@@ -1617,7 +1800,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:42:16"
+        "updatedAt": "2026-04-26 10:42:16",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176691404749692",
@@ -1635,7 +1821,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:42:25"
+        "updatedAt": "2026-04-26 10:42:25",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176694443850816",
@@ -1653,7 +1842,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:42:37"
+        "updatedAt": "2026-04-26 10:42:37",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176700327179068",
@@ -1671,7 +1863,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:42:48"
+        "updatedAt": "2026-04-26 10:42:48",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176743396211899",
@@ -1689,7 +1884,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 02:31:50"
+        "updatedAt": "2026-02-17 02:31:50",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176743816116841",
@@ -1707,7 +1905,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 02:34:26"
+        "updatedAt": "2026-02-17 02:34:26",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176968335943426",
@@ -1725,7 +1926,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 05:21:31"
+        "updatedAt": "2026-11-08 05:21:31",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176968335965832",
@@ -1743,7 +1947,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 05:21:28"
+        "updatedAt": "2026-11-08 05:21:28",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "176968509174218",
@@ -1761,7 +1968,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-05-30 17:19:15"
+        "updatedAt": "2026-05-30 17:19:15",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177012940329220",
@@ -1779,7 +1989,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-04-26 10:42:59"
+        "updatedAt": "2026-04-26 10:42:59",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177023963271373",
@@ -1797,7 +2010,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 01:36:27"
+        "updatedAt": "2026-02-17 01:36:27",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177062558772964",
@@ -1815,7 +2031,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 18:49:48"
+        "updatedAt": "2026-02-16 18:49:48",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177089928741447",
@@ -1833,7 +2052,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 02:05:47"
+        "updatedAt": "2026-02-17 02:05:47",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177089997761626",
@@ -1851,7 +2073,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-17 00:54:55"
+        "updatedAt": "2026-02-17 00:54:55",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177125381470871",
@@ -1869,61 +2094,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-02-16 16:01:06"
-    },
-    {
-        "ltId": "177765330718395",
-        "packageName": "MdLt",
-        "pageName": "Admin-users.request-password-reset",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "mdLt@TbUserController@requestPasswordReset",
-        "routeMethod": "post",
-        "routePath": "\/users\/request-password-reset",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-05-28 13:42:55"
-    },
-    {
-        "ltId": "177767066159140",
-        "packageName": "MdLt",
-        "pageName": "Admin-users.verify-otp",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "mdLt@TbUserController@verifyOtp",
-        "routeMethod": "post",
-        "routePath": "\/users\/verify-otp",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-05-28 13:42:55"
-    },
-    {
-        "ltId": "177782569348115",
-        "packageName": "MdLt",
-        "pageName": "Admin-reset.password-token",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "mdLt@TbUserController@reset",
-        "routeMethod": "post",
-        "routePath": "\/users\/reset-password",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-05-28 13:42:55"
+        "updatedAt": "2026-02-16 16:01:06",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177833751230017",
@@ -1941,43 +2115,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-05-09 15:43:31"
-    },
-    {
-        "ltId": "177833755530097",
-        "packageName": "MdLt",
-        "pageName": "Admin-software-update.update",
-        "pageType": "router",
-        "routeContent": "",
-        "routeFileName": "MdLtRoute.php",
-        "routeHandler": "mdLt@TbSoftwareUpdateController@update",
-        "routeMethod": "patch",
-        "routePath": "\/software\/{contentName}\/update",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 1,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-05-28 13:42:55"
-    },
-    {
-        "ltId": "177927424798189",
-        "packageName": "MdLt",
-        "pageName": "Dashboard.html",
-        "pageType": "theme",
-        "routeContent": "",
-        "routeFileName": "",
-        "routeHandler": "",
-        "routeMethod": "",
-        "routePath": "\/user-dashboard",
-        "routePayload": "",
-        "routeResponse": "",
-        "routeUpdateStatus": 0,
-        "apiToAllowRouters": "",
-        "createdFrom": "module",
-        "description": "",
-        "updatedAt": "2026-11-11 09:08:04"
+        "updatedAt": "2026-05-09 15:43:31",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178254077984911",
@@ -1995,7 +2136,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-06-27 07:13:54"
+        "updatedAt": "2026-06-27 07:13:54",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178359125185251",
@@ -2013,7 +2157,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-07-09 11:13:15"
+        "updatedAt": "2026-07-09 11:13:15",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178663125365174",
@@ -2031,7 +2178,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-08-13 15:28:03"
+        "updatedAt": "2026-08-13 15:28:03",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178705095749189",
@@ -2049,7 +2199,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-08-18 12:03:01"
+        "updatedAt": "2026-08-18 12:03:01",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178731433038595",
@@ -2067,7 +2220,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-08-21 13:12:24"
+        "updatedAt": "2026-08-21 13:12:24",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178733145534375",
@@ -2085,7 +2241,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-08-21 17:57:59"
+        "updatedAt": "2026-08-21 17:57:59",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178940582159456",
@@ -2103,7 +2262,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-09-14 18:10:43"
+        "updatedAt": "2026-09-14 18:10:43",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178955324276120",
@@ -2121,7 +2283,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-09-16 11:07:33"
+        "updatedAt": "2026-09-16 11:07:33",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "178966768497625",
@@ -2139,7 +2304,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-09-17 18:54:56"
+        "updatedAt": "2026-09-17 18:54:56",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179011277920217",
@@ -2157,7 +2325,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-09-22 22:33:40"
+        "updatedAt": "2026-09-22 22:33:40",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179011764851761",
@@ -2175,7 +2346,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-09-22 23:54:26"
+        "updatedAt": "2026-09-22 23:54:26",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179130186120699",
@@ -2193,7 +2367,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-10-06 17:12:53"
+        "updatedAt": "2026-10-06 17:12:53",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179187922845012",
@@ -2211,7 +2388,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-10-13 09:15:18"
+        "updatedAt": "2026-10-13 09:15:18",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242067025511",
@@ -2229,7 +2409,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 11:00:14"
+        "updatedAt": "2026-11-08 11:00:14",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242067041488",
@@ -2247,7 +2430,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 11:00:32"
+        "updatedAt": "2026-11-08 11:00:32",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242067066234",
@@ -2265,7 +2451,10 @@
         "apiToAllowRouters": "",
         "createdFrom": "module",
         "description": "",
-        "updatedAt": "2026-11-08 11:00:41"
+        "updatedAt": "2026-11-08 11:00:41",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179309860532983",
@@ -2283,7 +2472,10 @@
         "apiToAllowRouters": null,
         "createdFrom": "module",
         "description": null,
-        "updatedAt": "2026-10-27 11:57:15"
+        "updatedAt": "2026-10-27 11:57:15",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179321709152198",
@@ -2301,7 +2493,10 @@
         "apiToAllowRouters": null,
         "createdFrom": "module",
         "description": null,
-        "updatedAt": "2026-10-28 20:57:46"
+        "updatedAt": "2026-10-28 20:57:46",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179378554585366",
@@ -2319,7 +2514,10 @@
         "apiToAllowRouters": null,
         "createdFrom": "lifepage",
         "description": null,
-        "updatedAt": "2026-11-04 11:54:24"
+        "updatedAt": "2026-11-04 11:54:24",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179378707489028",
@@ -2337,6 +2535,282 @@
         "apiToAllowRouters": null,
         "createdFrom": "lifepage",
         "description": null,
-        "updatedAt": "2026-11-04 11:13:07"
+        "updatedAt": "2026-11-04 11:13:07",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506131738",
+        "packageName": "MdLt",
+        "pageName": "Ide.cmd.commands",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeCmdController@commands",
+        "routeMethod": "get",
+        "routePath": "\/ide\/cmd\/commands",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:06",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506131947",
+        "packageName": "MdLt",
+        "pageName": "Ide.ai.chat.stream",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeAiController@chatStream",
+        "routeMethod": "post",
+        "routePath": "\/ide\/ai\/chat\/stream",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:06",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506150718",
+        "packageName": "MdLt",
+        "pageName": "Ide.ai.edit",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeAiController@edit",
+        "routeMethod": "post",
+        "routePath": "\/ide\/ai\/edit",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:07",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506177952",
+        "packageName": "MdLt",
+        "pageName": "Ide.cmd.execute",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeCmdController@execute",
+        "routeMethod": "post",
+        "routePath": "\/ide\/cmd",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:07",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506191572",
+        "packageName": "MdLt",
+        "pageName": "Ide.ai.chat",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeAiController@chat",
+        "routeMethod": "post",
+        "routePath": "\/ide\/ai\/chat",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:08",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506196842",
+        "packageName": "MdLt",
+        "pageName": "Ide.cmd.complete",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeCmdController@complete",
+        "routeMethod": "post",
+        "routePath": "\/ide\/cmd\/complete",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:09",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179804506196917",
+        "packageName": "MdLt",
+        "pageName": "Ide.ai.status",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@IdeAiController@status",
+        "routeMethod": "post",
+        "routePath": "\/ide\/ai\/status",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-23 17:58:12",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513134252",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.store",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@store",
+        "routeMethod": "post",
+        "routePath": "\/package-resource-types",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:37",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513137549",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.index",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@index",
+        "routeMethod": "get",
+        "routePath": "\/package-resource-types",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:38",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513150223",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.package",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@byPackageType",
+        "routeMethod": "get",
+        "routePath": "\/package-resource-types\/package\/{packageType}",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:40",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513152840",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.update",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@update",
+        "routeMethod": "patch",
+        "routePath": "\/package-resource-types\/{ltId}",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:41",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513159118",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.toggle",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@toggle",
+        "routeMethod": "patch",
+        "routePath": "\/package-resource-types\/{ltId}\/toggle",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:42",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179836513192533",
+        "packageName": "MdLt",
+        "pageName": "Package-resource-type.delete",
+        "pageType": "router",
+        "routeContent": null,
+        "routeFileName": "MdLtRoute.php",
+        "routeHandler": "MdLt@TbPackageResourceTypeController@destroy",
+        "routeMethod": "delete",
+        "routePath": "\/package-resource-types\/{ltId}",
+        "routePayload": null,
+        "routeResponse": null,
+        "routeUpdateStatus": 1,
+        "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
+        "description": null,
+        "updatedAt": "2026-12-27 10:54:43",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     }
 ]

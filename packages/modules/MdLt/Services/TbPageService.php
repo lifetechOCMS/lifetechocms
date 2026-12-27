@@ -25,6 +25,7 @@ class TbPageService
         protected $request;
         protected $ltId;
         protected $userId;
+        protected $ltNow;
         
         public function __construct(){
             $this->pageModel = new TbPage();
@@ -42,6 +43,14 @@ class TbPageService
         
                 foreach ($model as $key => $newPage) {
                     $this->pageModel->$key = $newPage;
+                }
+
+                // Prevent storing multiple pages with the same routePath (method-aware for 'router' pages)
+                $branchRoutePath   = trim((string) ($this->pageModel->routePath ?? ''));
+                $branchPageType    = trim((string) ($this->pageModel->pageType ?? ''));
+                $branchRouteMethod = trim((string) ($this->pageModel->routeMethod ?? ''));
+                if ($branchRoutePath !== '' && $this->routePathExists($branchRoutePath, $branchPageType, $branchRouteMethod)) {
+                    return LtResponse::json("Route path '{$branchRoutePath}' already exists for another page.", 3403, 100);
                 }
         
                 if (empty($this->pageModel->ltId)) {
@@ -69,18 +78,23 @@ class TbPageService
             }
         
             // 2. Direct TbPage model creation (from Page UI)
-            $pageName  = trim($model->pageName ?? '');
-            $routePath = trim($model->routePath ?? '');
-            $pageType  = trim($model->pageType ?? '');
+            $pageName    = trim((string) ($model->pageName ?? ''));
+            $routePath   = trim((string) ($model->routePath ?? ''));
+            $pageType    = trim((string) ($model->pageType ?? ''));
+            $routeMethod = trim((string) ($model->routeMethod ?? ''));
         
-            $checkPage = new TbPage();
-            $existing  = $checkPage->select()
-                                  ->where('pageName', '=', $pageName)
-                                  ->andWhere('routePath', '=', $routePath)
-                                  ->get();
-        
-            if (!empty($existing)) {
-                return LtResponse::json("Page '{$pageName}' already exists.", 3403, 100);
+            // Check routePath uniqueness across ALL pages (not just matching pageName + routePath).
+            if ($routePath !== '' && $this->routePathExists($routePath, $pageType, $routeMethod)) {
+                return LtResponse::json("Route path '{$routePath}' already exists for another page.", 3403, 100);
+            }
+            if ($routePath === '' && $pageName !== '') {
+                $checkPage = new TbPage();
+                $existing  = $checkPage->select('lt_id')
+                                       ->where('pageName', '=', $pageName)
+                                       ->get();
+                if (!empty($existing)) {
+                    return LtResponse::json("Page '{$pageName}' already exists.", 3403, 100);
+                }
             }
         
             // 3. Assign Default.html layout ONLY for 'theme' pages (never 'api', 'router', 'report')
@@ -104,6 +118,26 @@ class TbPageService
             return $model->responseJson();
         }
         
+        /**
+         * Checks whether a routePath already exists on tb_page.
+         * For 'router' pages with a specified routeMethod, checks routePath + routeMethod
+         * so distinct HTTP methods (e.g. GET /items and POST /items) remain allowed.
+         */
+        private function routePathExists(string $routePath, string $pageType = '', string $routeMethod = ''): bool {
+            if ($routePath === '') {
+                return false;
+            }
+
+            $checkPage = new TbPage();
+            $checkPage->select('lt_id')->where('routePath', '=', $routePath);
+
+            if (strtolower($pageType) === 'router' && $routeMethod !== '') {
+                $checkPage->andWhere('routeMethod', '=', $routeMethod);
+            }
+
+            return !empty($checkPage->get());
+        }
+        
         private function getActiveDefaultThemeLayout(): ?array {
             $sqlConnect = DbConnect::dbDriver();
             $sql = "
@@ -114,7 +148,7 @@ class TbPageService
                 INNER JOIN tb_content c 
                     ON c.package_name = p.package_name
                   AND c.content_name = 'Default.html'
-                  AND c.theme_resource_type = 'Layout'
+                  AND c.package_resource_type = 'Layouts'
                 WHERE p.package_type = 'theme'
                   AND p.is_theme_default = 1
                 LIMIT 1
@@ -123,12 +157,17 @@ class TbPageService
             $stmt = $sqlConnect->prepare($sql);
             $stmt->execute();
             $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+            
+            if (!$row) {
+                return null;
+            }
         
             return [
                 'packageName' => $row['package_name'],
                 'layoutName'  => $row['content_name'],
             ];
         }
+        
         
         public function publishedContent($model){
             $ltId = $model->ltId;
@@ -165,8 +204,8 @@ class TbPageService
                     return $publishedCompare;
                 }
             
-                // Then sort by sortOrder descending
-                return $a->sortOrder <=> $b->sortOrder;
+                // Then sort by sortOrder ascending
+                return ($a->sortOrder ?? 0) <=> ($b->sortOrder ?? 0);
             });
             
             $contentArr = array_values(array_filter($contentArr, function($value){
@@ -186,13 +225,17 @@ class TbPageService
         }
         
         //  to fetch default theme region for publish and upublish
-        public function publishedRegion($model){
+         public function publishedRegion($model){
             $ltId = $model->ltId;
             $contentArr = [];
             $publishContentArr = [];
             
-            $packageModel = new Tbpackage();
-            $isDefaultTheme = $packageModel->select('package_name')->where('isThemeDefault', '=', 1)->get()[0];
+            $packageModel = new TbPackage();
+            $defaultThemes = $packageModel->select('package_name')->where('isThemeDefault', '=', 1)->get();
+            if (empty($defaultThemes)) {
+                return LtResponse::json('No default theme found.', 3407, 100);
+            }
+            $isDefaultTheme = $defaultThemes[0];
             
             $contentService = new TbContent();
             $result = $contentService->select('lt_id, content_name, content_type, package_name, sort_order, description, is_theme_default')->where('packageName', '=', $isDefaultTheme->packageName)->orderBy('sort_order')->get();
@@ -222,8 +265,8 @@ class TbPageService
                     return $publishedCompare;
                 }
             
-                // Then sort by sortOrder descending
-                return $a->sortOrder <=> $b->sortOrder;
+                // Then sort by sortOrder ascending
+                return ($a->sortOrder ?? 0) <=> ($b->sortOrder ?? 0);
             });
             
             
@@ -247,8 +290,7 @@ class TbPageService
             /**
              * Select page with page type router
              */
-            
-            $pageRouteContent = $this->pageModel->select('lt_id, page_name, route_path, route_method')->where('pageType', '=', 'router')->andWhere('isPUblished', '=', 1)->get(); 
+            $pageRouteContent = $this->pageModel->select('lt_id, page_name, route_path, route_method')->where('pageType', '=', 'router')->andWhere('isPublished', '=', 1)->get(); 
 
             /**
              *  FETCHING PUBLISHED RECORD FROM tb_api_route
@@ -276,8 +318,8 @@ class TbPageService
                     return $publishedCompare;
                 }
             
-                // Then sort by sortOrder descending
-                return $a->sortOrder <=> $b->sortOrder;
+                // Then sort by sortOrder ascending
+                return ($a->sortOrder ?? 0) <=> ($b->sortOrder ?? 0);
             });
             
             
@@ -302,7 +344,8 @@ class TbPageService
                     if($apiRouteModel->responseCategory == '200'){
                         return  LtResponse::json('Unpublish Successfully', 804, 200, ['pageId' => $pageId, 'routeId' => $routeId]);
                     }else{
-                        return $this->pageContentModel->responseJson();
+    
+                        return $apiRouteModel->responseJson();
                     }
             }else{
                 
@@ -334,7 +377,7 @@ class TbPageService
             
         }
         
-        public function deletePages($ltId = null, $params = null){
+           public function deletePages($ltId = null, $params = null){
 
             if($params !== null){
                 if(is_string($params)){
@@ -348,12 +391,13 @@ class TbPageService
                 $pageCheck = new TbPage();
                 $pageExist = $pageCheck->select()->where('ltId', '=', $ltId)->get();
         
-                if(empty($pageExist)) return LtResponse()::json("Invalid Page Id", "3302");
+                if(empty($pageExist)) return LtResponse::json("Invalid Page Id", "3302");
             
                 $isProtected = $pageExist[0]->isProtected;
                 
                 if($isProtected == '1'){
-                     return LtResponse()::json("Page cannot be deleted because it is Protected", "3302");
+                    // return LtResponse()::json("Page cannot be deleted because it is Protected", "3302");
+                    return LtResponse::json("Page cannot be deleted because it is Protected", "3302");
                 }
                 
                 $this->pageModel->delete('ltId', '=', $ltId);
@@ -362,7 +406,7 @@ class TbPageService
  
         }
         
-        public function publishedToDefault() {
+          public function publishedToDefault() {
             $packageModel = new TbPackage();
             $contentModel = new TbContent();
         
@@ -401,7 +445,7 @@ class TbPageService
             $defaultLayout = $contentModel->select('lt_id, content_name')
                                           ->where('packageName', '=', $packageName)
                                           ->andWhere('contentName', '=', 'Default.html')
-                                          ->andWhere('themeResourceType', '=', 'Layout')
+                                          ->andWhere('packageResourceType', '=', 'Layouts')
                                           ->get();
         
             if (empty($defaultLayout)) {
@@ -422,8 +466,8 @@ class TbPageService
             foreach (array_values($selected) as $i => $item) {
                 $itemArr = (array) $item;
                 $val     = ($publishType === 'package')
-                    ? trim($itemArr['packageName'] ?? '')
-                    : trim($itemArr['id']);
+                    ? trim((string) ($itemArr['packageName'] ?? ''))
+                    : trim((string) ($itemArr['id'] ?? ''));
         
                 if ($val !== '') {
                     $key            = ":item_{$i}";
@@ -476,7 +520,7 @@ class TbPageService
             }
         }
         
-        public function togglePublished($packageName= null, $isPublished){
+        public function togglePublished($packageName= null, $isPublished = 0){
             
             $publish = false;
             $this->pageModel->updatedBy = LtSession::get('ltUid');

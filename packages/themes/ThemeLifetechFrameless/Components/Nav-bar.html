@@ -1,0 +1,175 @@
+<!-- Components/Nav-bar.html -->
+<header
+  class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#070B14]/80 backdrop-blur-xl transition-colors"
+>
+  <div
+    class="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
+  >
+    <!-- Brand -->
+    <a href="<?= htmlspecialchars((string) ltSiteHostAddress(), ENT_QUOTES, 'UTF-8') ?>/" class="flex items-center gap-3 group shrink-0">
+      <img
+        src="<?= htmlspecialchars((string) ltSiteHostAddress() . '/storage/media/' . (string) ltSiteLogo(), ENT_QUOTES, 'UTF-8') ?>"
+        alt="<?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech OCMS'), ENT_QUOTES, 'UTF-8') ?> Logo"
+        onerror="
+          this.style.display = 'none';
+          this.nextElementSibling.style.display = 'flex';
+        "
+        class="h-9 w-auto rounded-lg object-contain"
+      />
+      <div
+        style="display: none"
+        class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-600 items-center justify-center text-[#070B14] font-display font-bold text-lg shadow-lg shadow-cyan-500/20"
+      >
+        LT
+      </div>
+      <div class="flex items-center">
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white whitespace-nowrap"
+          ><?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech'), ENT_QUOTES, 'UTF-8') ?></span
+        >
+        <span
+          class="ml-2 text-[11px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20"
+          >HUB</span
+        >
+      </div>
+    </a>
+
+    <!-- Role-Aware Desktop Navigation (Populated via /menus/is-navigation) -->
+    <div class="hidden md:flex flex-1 min-w-0 items-center relative">
+      <button
+        id="nav-scroll-left"
+        type="button"
+        aria-label="Scroll menu left"
+        class="hidden shrink-0 w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 items-center justify-center mr-1 transition"
+      >
+        <i class="fa-solid fa-chevron-left text-[10px]"></i>
+      </button>
+
+      <nav
+        id="desktop-nav-menu"
+        class="flex flex-1 min-w-0 items-center justify-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap px-2 scroll-smooth"
+        aria-label="Primary Navigation"
+      >
+
+      </nav>
+
+      <button
+        id="nav-scroll-right"
+        type="button"
+        aria-label="Scroll menu right"
+        class="hidden shrink-0 w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 items-center justify-center ml-1 transition"
+      >
+        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+      </button>
+    </div>
+
+    <!-- Desktop Actions -->
+    <div class="hidden md:flex items-center gap-3 shrink-0">
+      <button
+        type="button"
+        data-lt-theme-toggle
+        aria-label="Toggle dark or light theme"
+        class="w-9 h-9 rounded-lg border border-slate-300/60 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-300 hover:border-cyan-500/40 flex items-center justify-center transition"
+      >
+        <i class="fa-solid fa-sun lt-show-dark text-sm text-amber-300"></i>
+        <i class="fa-solid fa-moon lt-show-light text-sm text-indigo-600"></i>
+      </button>
+      <a
+        href="https://github.com/lifetechOCMS"
+        target="_blank"
+        rel="noopener"
+        class="px-3 py-2 text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/10 rounded-lg hover:border-slate-400 dark:hover:border-white/25 transition"
+      >
+        <i class="fa-brands fa-github mr-1.5"></i>GitHub
+      </a>
+      <a
+        href="https://www.lifetech.host/hubs/docs"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 text-xs font-semibold rounded-lg bg-cyan-500 dark:bg-cyan-400 text-white dark:text-[#070B14] hover:bg-cyan-600 dark:hover:bg-cyan-300 transition shadow-lg shadow-cyan-500/20"
+      >
+        Documentation
+      </a>
+    </div>
+
+    <!-- Mobile Actions (Theme Toggle + Hamburger) -->
+    <div class="md:hidden flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        data-lt-theme-toggle
+        aria-label="Toggle dark or light theme"
+        class="w-10 h-10 rounded-lg border border-slate-300/60 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
+      >
+        <i class="fa-solid fa-sun lt-show-dark text-sm text-amber-300"></i>
+        <i class="fa-solid fa-moon lt-show-light text-sm text-indigo-600"></i>
+      </button>
+      <button
+        id="mobile-menu-btn"
+        aria-label="Open menu"
+        class="w-11 h-11 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 shrink-0"
+      >
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="h-[3px] w-full bg-white/10">
+    <div id="lt-scroll-progress" style="width: 0%"
+      class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 shadow-[0_0_10px_rgba(34,211,238,0.85)]"
+    ></div>
+  </div>
+</header>
+
+<!-- Mobile Slide-Over Drawer (Placed outside <header> so backdrop-blur does not trap fixed positioning) -->
+<div id="mobile-drawer" class="fixed inset-0 z-[70] hidden">
+  <div
+    id="mobile-backdrop"
+    class="fixed inset-0 bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-200"
+  ></div>
+  <div
+    id="mobile-panel"
+    class="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-[#0D1322] border-l border-white/10 p-6 flex flex-col justify-between translate-x-full transition-transform duration-300 shadow-2xl"
+  >
+    <div class="min-h-0 flex-1 flex flex-col">
+      <div
+        class="flex items-center justify-between pb-5 border-b border-white/10 shrink-0"
+      >
+        <span class="font-display font-bold text-white truncate"
+          ><?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech Hub'), ENT_QUOTES, 'UTF-8') ?></span
+        >
+        <button
+          id="mobile-close-btn"
+          aria-label="Close menu"
+          class="w-11 h-11 rounded-lg border border-white/10 flex items-center justify-center text-slate-300 shrink-0"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <nav
+        id="mobile-nav-menu"
+        class="mt-5 flex-1 flex flex-col gap-1.5 text-sm font-medium overflow-y-auto pr-1"
+      >
+
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-2.5 pt-5 border-t border-white/10 shrink-0">
+      <a
+        href="https://www.lifetech.host/hubs/docs"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full py-3 text-center rounded-lg bg-cyan-400 text-[#070B14] font-semibold text-sm"
+      >
+        Documentation
+      </a>
+      <a
+        href="https://github.com/lifetechOCMS"
+        target="_blank"
+        rel="noopener"
+        class="w-full py-3 text-center rounded-lg border border-white/15 text-slate-200 font-mono text-xs"
+      >
+        <i class="fa-brands fa-github mr-1.5"></i>lifetechOCMS
+      </a>
+    </div>
+  </div>
+</div>

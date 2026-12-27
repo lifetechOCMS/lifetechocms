@@ -1,0 +1,177 @@
+<!-- Views/Lfth-forum.html -->
+<section
+  id="forum"
+  class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5"
+>
+  <div
+    class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-block"
+  >
+    <div>
+      <span class="text-xs font-mono uppercase tracking-widest text-cyan-400"
+        >Community Discussions</span
+      >
+      <h2 class="mt-2 font-display font-bold text-3xl text-white">
+        Developer Forum &amp; Threads
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-400">
+        Share theme patterns, API integrations, and performance benchmarks with
+        LifeTech builders.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href="https://github.com/lifetechOCMS/lifetechocms/discussions"
+        target="_blank"
+        rel="noopener"
+        class="px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-xs font-mono text-slate-200 transition inline-flex items-center gap-2"
+      >
+        <i class="fa-brands fa-github"></i> View All Threads
+      </a>
+      <a
+        href="https://github.com/lifetechOCMS/lifetechocms/discussions/new"
+        target="_blank"
+        rel="noopener"
+        class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#070B14] text-xs font-semibold transition shadow-lg shadow-cyan-500/20 inline-flex items-center gap-2"
+      >
+        <i class="fa-solid fa-plus"></i> Start Discussion
+      </a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- Thread 1 -->
+    <article
+      class="reveal-block spotlight-card rounded-2xl p-6 flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 text-cyan-300 flex items-center justify-center font-display font-bold text-sm"
+            >
+              AC
+            </div>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Alex Chen</h3>
+              <span class="text-[11px] font-mono text-slate-500"
+                >2 hours ago</span
+              >
+            </div>
+          </div>
+          <span
+            class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"
+            >Themes</span
+          >
+        </div>
+
+        <h4 class="font-display font-bold text-lg text-white">
+          Getting Started with Custom Themes
+        </h4>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+          Structuring <code class="font-mono text-xs text-cyan-300">Layouts/Default.html</code>
+          and modular views with Tailwind CSS without touching core files.
+        </p>
+      </div>
+
+      <div
+        class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400"
+      >
+        <span class="text-slate-500">Level: Beginner</span>
+        <div class="flex items-center gap-4">
+          <span><i class="fa-regular fa-comment mr-1 text-cyan-400"></i>12</span>
+          <span><i class="fa-regular fa-heart mr-1 text-rose-400"></i>8</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 2 -->
+    <article
+      class="reveal-block spotlight-card rounded-2xl p-6 flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 flex items-center justify-center font-display font-bold text-sm"
+            >
+              MG
+            </div>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Maria Garcia</h3>
+              <span class="text-[11px] font-mono text-slate-500"
+                >5 hours ago</span
+              >
+            </div>
+          </div>
+          <span
+            class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20"
+            >API</span
+          >
+        </div>
+
+        <h4 class="font-display font-bold text-lg text-white">
+          CSRF + Bearer Auto-Token Patterns
+        </h4>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+          Best practices for pairing <code class="font-mono text-xs text-emerald-300">X-CSRF-TOKEN</code>
+          with automatic Bearer token refresh across React islands and vanilla JS.
+        </p>
+      </div>
+
+      <div
+        class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400"
+      >
+        <span class="text-slate-500">Level: Advanced</span>
+        <div class="flex items-center gap-4">
+          <span><i class="fa-regular fa-comment mr-1 text-cyan-400"></i>24</span>
+          <span><i class="fa-regular fa-heart mr-1 text-rose-400"></i>15</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Thread 3 -->
+    <article
+      class="reveal-block spotlight-card rounded-2xl p-6 flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-indigo-300 flex items-center justify-center font-display font-bold text-sm"
+            >
+              DK
+            </div>
+            <div>
+              <h3 class="font-semibold text-sm text-white">David Kim</h3>
+              <span class="text-[11px] font-mono text-slate-500"
+                >1 day ago</span
+              >
+            </div>
+          </div>
+          <span
+            class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20"
+            >Performance</span
+          >
+        </div>
+
+        <h4 class="font-display font-bold text-lg text-white">
+          Layout-Driven Asset Optimization
+        </h4>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+          Trimming unused scripts and using IntersectionObserver on canvas
+          backgrounds cut initial paint times by 60% on mobile devices.
+        </p>
+      </div>
+
+      <div
+        class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400"
+      >
+        <span class="text-slate-500">Level: Intermediate</span>
+        <div class="flex items-center gap-4">
+          <span><i class="fa-regular fa-comment mr-1 text-cyan-400"></i>18</span>
+          <span><i class="fa-regular fa-heart mr-1 text-rose-400"></i>22</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

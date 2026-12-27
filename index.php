@@ -2,8 +2,7 @@
 error_reporting(0);
 include_once("includes/app.identity.php"); 
 include("bootstrap.php");
-session_start(); 
-
+session_start();  
 
 // Remote file url s
 $rFile = 'includes/setup.php';
@@ -108,7 +107,9 @@ $urlAccessInfo = substr($_SERVER['PATH_INFO'],1);
                 //$current_file_name2 = trim($current_file_name); 
                 //session_start(); 
                 include("includes/controller.php");
-            }
+            }else {                
+                require_once 'includes/error_pages/Error_404.html';
+            }  
     
         } else{
              $urlAccessInfo = '/'.$urlAccessInfo;

@@ -1,12 +1,6 @@
 <?php
 namespace Lt\Modules\MdLt\Services; 
 
-
-
-use Lt\Modules\MdLt\Models\TbPage;
-use Lt\Modules\MdLt\Models\TbContent;
-use Lt\Modules\MdLt\Models\TbMenu;
-use Lt\Modules\MdLt\Models\TbPageContent;
 use Lt\Modules\MdLt\Models\TbPackage;
 use Lt\Modules\MdLt\Services\LtRequest;
 use Lt\Modules\MdLt\Services\LtResponse;
@@ -15,13 +9,11 @@ use Lt\Modules\MdLt\Services\TbMenuService;
 use Lt\Modules\MdLt\Services\TbPageService;
 use Lt\Modules\MdLt\Services\LtFile;
 use Lt\Modules\MdLt\Services\TbContentService;
-use Lt\Modules\MdLt\Services\CaseConverter;
+// use Lt\Modules\MdLt\Services\CaseConverter;
 use Lt\Modules\MdLt\Services\TbRoleService;
 
 use DbConnect; 
 use ZipArchive;
-use RecursiveIteratorIterator;
-use RecursiveDirectoryIterator;
 
 // import package class
 ob_end_clean();
@@ -91,7 +83,9 @@ class TbPackageService
     
             // Execute query
             $this->packageModel->get();
-            ob_end_clean();
+            if (ob_get_level() > 0) {
+                ob_end_clean();
+            }
             
             // Assuming $packages is your array of returned objects/arrays from the query
             $packages = $this->packageModel->responseData;
@@ -121,9 +115,9 @@ class TbPackageService
                 // // Attach status and details to the package
                     $package->dependencyStatus = $dependencyStatus;       // 'pass' or 'failed'
             }
-            // unset($package); // Break reference
+            unset($package); // Break reference
             
-            return LtResponse()::json('success', 3301, 200, $packages);
+            return LtResponse::json('success', 3301, 200, $packages);
             
         }
         
@@ -192,7 +186,7 @@ class TbPackageService
                 'packageType'  => $packageType,
                 'version'      => $model->version,
                 'dependsOn'    => $dependsOnArray,
-                'isPublished'  => $model->isPublished ?? '0',
+                'isPublished'  => $model->isPublished ?? '1',
                 'readme'       => $model->readme,
                 'description'  => $model->description,
                 'languageUsed' => $model->languageUsed,
@@ -227,14 +221,14 @@ class TbPackageService
                 'sortOrder'     => '8',
                 'description'   => 'Auto Generated Content',
             ];
-        
+            // to create initial file
             if ($packageType === 'theme') {
-                $serviceContentModel['contentName']       = 'Default.html';
-                $serviceContentModel['themeResourceType'] = 'Layout';
-                $serviceContentModel['isThemeDefault']    = 0;
+                $serviceContentModel['contentName']         = 'Default.html';
+                $serviceContentModel['packageResourceType'] = 'Layouts';
+                $serviceContentModel['isThemeDefault']      = 0;
             } else {
-                $serviceContentModel['contentName'] = ucfirst($packageName) . 'Routes.php';
-                $serviceContentModel['mvcType']     = 'Service';
+                $serviceContentModel['contentName']         = ucfirst($packageName) . 'Routes.php';
+                $serviceContentModel['packageResourceType'] = 'Routes';
             }
         
             if ($roleExist) {
@@ -250,18 +244,18 @@ class TbPackageService
         /**
          * Creates the directory tree and boilerplate files with valid initial JSON arrays.
          */
-        private function scaffoldPackageFiles(string $packageType, string $packageName, string $jsonData, string $licenseContent): void {
+             private function scaffoldPackageFiles(string $packageType, string $packageName, string $jsonData, string $licenseContent): void {
             $typeRoot = "packages/{$packageType}s/";
             $pkgRoot  = "{$typeRoot}{$packageName}/";
             
             LtFile::path($typeRoot)->createFolder($packageName);
-        
-            $commonFolders = ['Export', 'ddm', 'Views', 'Storage'];
-            $typeFolders   = $packageType === 'theme'
-                ? ['Components', 'Assets', 'Layouts']
-                : ['Controllers', 'Media', 'Models', 'Services'];
-        
-            foreach (array_merge($commonFolders, $typeFolders) as $folder) {
+
+            $systemFolders   = $packageType === 'theme'
+                ? ['Export', 'ddm', 'Storage']
+                : ['Export', 'ddm', 'Storage', 'Media'];
+            $resourceFolders = $this->getEnabledResourceFolders($packageType);
+
+            foreach (array_unique(array_merge($systemFolders, $resourceFolders)) as $folder) {
                 LtFile::path($pkgRoot)->createFolder($folder);
             }
         
@@ -282,6 +276,36 @@ class TbPackageService
             LtFile::path($storagePath)->createFolder('Layouts');
             LtFile::path($storageLayoutPath)->createFile('AppliedLayouts.json', '[]');
             LtFile::path($storageLayoutPath)->createFile('PendingLayouts.json', '[]');
+        }
+        
+        private function getEnabledResourceFolders(string $packageType): array {
+            $packageType = strtolower(trim($packageType));
+            $defaults = [
+                'theme'  => ['Components', 'Assets', 'Layouts', 'Views'],
+                'module' => ['Controllers', 'Models', 'Services', 'Views', 'Routes'],
+                'plugin' => ['Controllers', 'Models', 'Services', 'Views', 'Routes'],
+            ];
+
+            if (!isset($defaults[$packageType])) {
+                return [];
+            }
+
+            try {
+                // $packageType is strictly whitelisted above against ['theme', 'module', 'plugin']
+                $stmt = $this->sqlConnect->prepare(
+                    "SELECT resource_type FROM tb_package_resource_type WHERE is_enabled = 1 AND `{$packageType}` = 1 ORDER BY resource_type ASC"
+                );
+                $stmt->execute();
+                $rows = $stmt->fetchAll(\PDO::FETCH_COLUMN);
+
+                if (!empty($rows)) {
+                    return array_values(array_filter(array_map('trim', $rows)));
+                }
+            } catch (\Throwable $e) {
+                // Fall back to default folders below
+            }
+
+            return $defaults[$packageType];
         }
 
 /**
@@ -316,7 +340,7 @@ LICENSE;
         
 
 
-        public function updatePackage($model){
+     public function updatePackage($model){
             
             $packageName = $this->request->packageName;
             $packageType = $this->request->packageType;
@@ -327,13 +351,30 @@ LICENSE;
                 $path="packages/".$packageType.'s/'.$packageName.'/';
                 $packageJsonPath = $path . 'package.json';
     
+                if (!is_file($packageJsonPath)) {
+                    return LtResponse::json("Failed to read package json file ", "3308");
+                }
                 $packageJsonContent = file_get_contents($packageJsonPath);
-                if($packageJsonContent === false){
+                if ($packageJsonContent === false) {
                     return LtResponse::json("Failed to read package json file ", "3308");
                 }
                 $data = json_decode($packageJsonContent, true);
+                if (!is_array($data)) {
+                    $data = [];
+                }
+                if (is_string($dependsOn)) {
+                    $dependsOnArray = json_decode($dependsOn, true);
+                    $dependsOnArray = is_array($dependsOnArray) ? $dependsOnArray : [];
+                } elseif (is_array($dependsOn)) {
+                    $dependsOnArray = $dependsOn;
+                } else {
+                    $dependsOnArray = [];
+                }
+                $dependsOnJson = json_encode($dependsOnArray);
+
                 $data["version"] = $model->version;
-                $data["dependsOn"] = json_decode($dependsOn, true);
+                // $data["dependsOn"] = json_decode($dependsOn, true);
+                $data["dependsOn"] = $dependsOnArray;
                 $data["isPublished"] = $model->isPublished;
                 $data["readme"] = $model->readme;
                 $data["description"] = $model->description;
@@ -342,7 +383,7 @@ LICENSE;
                 $jsonData = json_encode($data, JSON_PRETTY_PRINT);
                 LtFile::path($path)->writeFile('package.json', $jsonData);
 
-            $model->dependsOn = $dependsOn;
+            $model->dependsOn = $dependsOnJson;
             $model->ltVersion = $ltVersion;
             $model->update('ltId', '=', $model->ltId);
             return $model->responseJson(); 
@@ -457,7 +498,6 @@ LICENSE;
                 }
             }
             
-            // return $newR;
             // checking if number of dependency is equal to number of all required array
            if(count($dependencies) === count($allRequiredMeet)){
                 return LtResponse::json("Requirements satisfy", '3319', '200', $dependencyResult);
@@ -498,7 +538,7 @@ LICENSE;
             $curlResponse = curl_exec($ch);
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
-        
+            
             if ($curlResponse !== false && $httpCode === 200) {
                 $decodedData = json_decode($curlResponse, true);
         
@@ -524,7 +564,6 @@ LICENSE;
         
             $marketplaceResults = [];
             
-            // return json_encode($remotePackages);
             // 3. Compare Remote vs Local
             foreach ($remotePackages as $remotePkg) {
                 $name = $remotePkg['packageName'];
@@ -541,6 +580,15 @@ LICENSE;
                     }
                 }
         
+                $rawDep = $remotePkg['dependency'] ?? null;
+                if (is_array($rawDep)) {
+                    $decodedDep = $rawDep;
+                } elseif (is_string($rawDep) && $rawDep !== '') {
+                    $decodedDep = json_decode($rawDep, true) ?? [];
+                } else {
+                    $decodedDep = [];
+                }
+
                 $marketplaceResults[] = [
                     'packageName'       => $name,
                     'description'       => $remotePkg['description'] ?? 'No description provided.',
@@ -549,11 +597,10 @@ LICENSE;
                     'payment'           => $remotePkg['paymentCategory'] ?? 'free',
                     'downloadCount'     => $remotePkg['totalDownload'] ?? 0,
                     'price'             => $remotePkg['productPrice'] ?? 0, // depends on if payment is free or paid if is paid it will display the price tag else free
-                    'dependency'        => json_decode($remotePkg['dependency']) ?? [], // depends on array with e.g [packageName => 'name', version => '1.12.3']
+                    'dependency'        => $decodedDep, // depends on array with e.g [packageName => 'name', version => '1.12.3']
                     'latestVersion'     => $remoteVersion,
                     'localVersion'      => $localVersion,
                     'isInstalled'       => $isInstalled,
-                    // 'isUpdated'         => false
                     'isUpdated'         => $isUpdated
                 ];
             }
@@ -786,86 +833,6 @@ LICENSE;
  
         }
         
-        
-        // public function zipFolder($folderPath, $zipFilePath){
-        //         if (!extension_loaded('zip')) {
-        //             return [
-        //                 "status" => false,
-        //                 "message" => "PHP ZipArchive extension is not enabled"
-        //             ];
-        //         }
-            
-        //         if (!is_dir($folderPath)) {
-        //             return [
-        //                 "status" => false,
-        //                 "message" => "Folder does not exist"
-        //             ];
-        //         }
-            
-        //         $zip = new ZipArchive();
-            
-        //         if ($zip->open($zipFilePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-        //             return json_encode([
-        //                 "responseCategory" => 100,
-        //                 "responseResult" => "Could not create zip file"
-        //             ]);
-        //         }
-            
-        //         $folderPath = realpath($folderPath);
-            
-        //         $files = new RecursiveIteratorIterator(
-        //             new RecursiveDirectoryIterator($folderPath, RecursiveDirectoryIterator::SKIP_DOTS),
-        //             RecursiveIteratorIterator::SELF_FIRST
-        //         );
-            
-        //         foreach ($files as $file) {
-        //             $filePath = $file->getRealPath();
-            
-        //             // Path inside zip
-        //             $relativePath = substr($filePath, strlen($folderPath) + 1);
-            
-        //             if ($file->isDir()) {
-        //                 $zip->addEmptyDir($relativePath);
-        //             } else {
-        //                 $zip->addFile($filePath, $relativePath);
-        //             }
-        //         }
-            
-        //         $zip->close();
-                
-        //         if (!file_exists($zipFilePath)) {
-        //             header("Content-Type: application/json");
-                
-        //             return json_encode([
-        //                 "responseCategory" => 100,
-        //                 "responseResult" => "Zip file was not created"
-        //             ]);
-                
-        //             exit;
-        //         }
-                
-        //         // Clean previous output to prevent corrupt zip
-        //         if (ob_get_length()) {
-        //             ob_clean();
-        //         }
-                
-        //         header("Content-Type: application/zip");
-        //         header("Content-Disposition: attachment; filename=\"" . basename($zipName) . "\"");
-        //         header("Content-Length: " . filesize($zipFilePath));
-        //         header("Cache-Control: no-cache");
-        //         header("Pragma: no-cache");
-        //         header("Expires: 0");
-                
-        //         readfile($zipFilePath);
-                
-        //         // Delete temporary zip after download
-        //         unlink($zipFilePath);
-                
-        //         exit;
-            
-                
-        //     }
-        
         public function importPackage() {
             $installWithRoles = $this->request->installWithRoles ?? null; // user permission state
             $path = "storage/tmp/import/";
@@ -902,9 +869,7 @@ LICENSE;
             return $result;
         } 
 
-        
         public function togglePublish($model) {
-            $sqlConnect = DbConnect::dbDriver();
             $ltId = $this->request->ltId;
             $isPublished = (int) $this->request->isPublished; // Cast to int for safety
             $packageName = $this->request->packageName;
@@ -912,8 +877,8 @@ LICENSE;
             $model->updatedBy = LtSession::get('ltUid');
             $updatePublish = false;
             
-            // Check if package exists. 
-            $dbResult = $model->select('depends_on')->where('packageName', '=', $packageName)->get();
+            $checkModel = new TbPackage();
+            $dbResult = $checkModel->select('depends_on')->where('packageName', '=', $packageName)->get();
             
             if (empty($dbResult)) {
                 return LtResponse::json("Failed to publish; package is not found", '3319', '100');
@@ -931,23 +896,18 @@ LICENSE;
                 // Run the dependency check
                 $result = $this->checkDependencyRequirement($dependencies);
                 $check = json_decode($result, true);
-                $returnDependencies = $check['responseData'];
+                $returnDependencies = $check['responseData'] ?? [];
 
                 if ($check['responseCategory'] == 100) {
                     $failedDependency = [];
                     foreach($returnDependencies as $dependency){
+                        $depName = $dependency['packageName'] ?? '';
                         if(!$dependency['isInstalled']){
-                            $packageName = $dependency['packageName'];
-                             $failedDependency[] = "please check [$packageName] if this dependency is installed";
-                             
+                            $failedDependency[] = "please check [$depName] if this dependency is installed";
                         }elseif(!$dependency['isPublished']){
-                            $packageName = $dependency['packageName'];
-                             $failedDependency[] = "please check [$packageName] if this dependency is published";
-                             
+                            $failedDependency[] = "please check [$depName] if this dependency is published";
                         }elseif(!$dependency['isUpdated']){
-                            $packageName = $dependency['packageName'];
-                             $failedDependency[] = "please check [$packageName] if this dependency is updated";
-                             
+                            $failedDependency[] = "please check [$depName] if this dependency is updated";
                         }
                         
                     }
@@ -1029,13 +989,14 @@ LICENSE;
                     FROM tb_content 
                     WHERE package_name = :packageName 
                       AND content_name = :contentName 
-                      AND theme_resource_type = :resourceType
+                      -- AND theme_resource_type = :resourceType
+                      AND package_resource_type = :resourceType
                     LIMIT 1
                 ");
                 $stmtLayout->execute([
                     ':packageName'  => $packageName,
                     ':contentName'  => 'Default.html',
-                    ':resourceType' => 'Layout'
+                    ':resourceType' => 'Layouts'
                 ]);
                 $defaultLayout = $stmtLayout->fetch(\PDO::FETCH_OBJ);
         
@@ -1122,7 +1083,7 @@ LICENSE;
         public function dashboardAnalysis(){
             $packages = $this->packageModel->select()->get();
             
-            $theme = $module = [];
+            $theme = $module = $plugin = [];
             foreach($packages as $package){
                 if($package->packageType === 'theme'){
                     $theme[] = $package;
@@ -1130,8 +1091,12 @@ LICENSE;
                 if($package->packageType === 'module'){
                     $module[] = $package;
                 }
+                if($package->packageType === 'plugin'){
+                    $plugin[] = $package;
+                }
             }
-            $result = ['theme' => count($theme), 'module' => count($module), 'totalPackages' => count($packages)];
+
+            $result = ['theme' => count($theme), 'module' => count($module), 'plugin' => count($plugin), 'totalPackages' => count($packages)];
             return $result;
         }
         

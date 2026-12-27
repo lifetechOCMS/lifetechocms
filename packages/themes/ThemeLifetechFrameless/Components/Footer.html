@@ -1,0 +1,140 @@
+<!-- Components/Footer.html -->
+<footer class="border-t border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1322]/70 py-12 mt-12 transition-colors">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10"
+    >
+      <div>
+        <div class="flex items-center gap-2.5">
+          <img
+            src="<?= htmlspecialchars((string) ltSiteHostAddress() . '/storage/media/' . (string) ltSiteLogo(), ENT_QUOTES, 'UTF-8') ?>"
+            alt="<?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech OCMS'), ENT_QUOTES, 'UTF-8') ?> Logo"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+            class="h-8 w-auto rounded-lg object-contain"
+          />
+          <div
+            style="display: none"
+            class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-600 items-center justify-center text-[#070B14] font-display font-bold text-sm"
+          >
+            LT
+          </div>
+          <span class="font-display font-bold text-white text-lg"
+            ><?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech OCMS'), ENT_QUOTES, 'UTF-8') ?></span
+          >
+        </div>
+        <p
+          class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm"
+        >
+          Modular PHP/MySQL content management &amp; web engineering framework
+          built around portable Modules, Themes, and Plugins.
+        </p>
+      </div>
+
+      <div>
+        <h3
+          class="font-mono text-xs uppercase tracking-wider text-slate-300 mb-3"
+        >
+          Platform
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li>
+            <a href="#why-us" class="hover:text-cyan-300 transition"
+              >Architecture &amp; Packages</a
+            >
+          </li>
+          <li>
+            <a href="#services-pulse" class="hover:text-cyan-300 transition"
+              >Releases &amp; Services</a
+            >
+          </li>
+          <li>
+            <a href="#api-workbench" class="hover:text-cyan-300 transition"
+              >REST API Workbench</a
+            >
+          </li>
+          <li>
+            <a
+              href="{! ltSiteHostAddress() !}/login"
+              class="hover:text-cyan-300 transition"
+              >Developer Sign In</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3
+          class="font-mono text-xs uppercase tracking-wider text-slate-300 mb-3"
+        >
+          Community &amp; Source
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-400 font-mono">
+          <li>
+            <a
+              href="https://github.com/lifetechOCMS"
+              target="_blank"
+              rel="noopener"
+              class="hover:text-cyan-300 transition"
+            >
+              <i class="fa-brands fa-github mr-1.5"></i>github.com/lifetechOCMS
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone mr-1.5 text-cyan-400"></i>+44 7448645394
+          </li>
+          <li class="text-emerald-400 pt-1">● All Systems Operational</li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
+    >
+      <span
+        >Lifetech OCMS | 2026 &copy; Abolore Ajayi. All rights reserved.</span
+      >
+      <div class="flex items-center gap-5 font-mono">
+        <a href="{! ltSiteHostAddress() !}/privacy" class="hover:text-cyan-300"
+          >Privacy Policy</a
+        >
+        <a href="{! ltSiteHostAddress() !}/terms" class="hover:text-cyan-300"
+          >Terms of Service</a
+        >
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Bottom Quick-Action Dock (< 768px) -->
+<nav
+  aria-label="Mobile quick navigation"
+  class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#0D1322]/95 border border-white/15 backdrop-blur-xl px-2 py-1.5 grid grid-cols-4 gap-1 shadow-2xl"
+>
+  <a
+    href="#top"
+    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-cyan-300 font-medium"
+  >
+    <i class="fa-solid fa-house text-sm mb-0.5"></i>Hub
+  </a>
+  <a
+    href="#why-us"
+    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
+  >
+    <i class="fa-solid fa-cubes text-sm mb-0.5"></i>Packages
+  </a>
+  <a
+    href="#api-workbench"
+    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
+  >
+    <i class="fa-solid fa-code text-sm mb-0.5"></i>API
+  </a>
+  <a
+    href="#services-pulse"
+    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
+  >
+    <i class="fa-solid fa-bolt text-sm mb-0.5"></i>Feed
+  </a>
+</nav>

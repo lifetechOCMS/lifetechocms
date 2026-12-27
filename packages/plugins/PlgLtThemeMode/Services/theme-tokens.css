@@ -1,0 +1,17 @@
+/* PlgLtThemeMode/Services/theme-tokens.css */
+:root {
+  --lt-bg: #f8fafc;
+  --lt-surface: #ffffff;
+  --lt-text: #0f172a;
+  --lt-muted: #475569;
+  --lt-border: rgba(15, 23, 42, 0.1);
+}
+
+:root.dark,
+[data-theme="dark"] {
+  --lt-bg: #070b14;
+  --lt-surface: #0d1322;
+  --lt-text: #f1f5f9;
+  --lt-muted: #94a3b8;
+  --lt-border: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,55 @@
+<!-- Views/Lfth-services.html -->
+<section
+  id="services-pulse"
+  class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5"
+>
+  <div
+    class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-block"
+  >
+    <div>
+      <span class="text-xs font-mono uppercase tracking-widest text-emerald-400"
+        >Core Packages &amp; Services</span
+      >
+      <h2 class="mt-2 font-display font-bold text-3xl text-white">
+        Ecosystem Releases &amp; Hub Services
+      </h2>
+    </div>
+    <span
+      id="feed-status-badge"
+      class="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-300"
+    >
+      <i class="fa-solid fa-rotate animate-spin text-cyan-400"></i> Syncing with
+      CSRF + Bearer...
+    </span>
+  </div>
+
+  <!-- React Mount / Progressive Vanilla JS Container (Never displays raw fetch errors) -->
+  <div
+    id="lt-react-services-feed"
+    data-lt-react-component="ServicesFeed"
+    class="grid grid-cols-1 md:grid-cols-3 gap-6"
+  >
+    <!-- Initial Shimmer Skeletons -->
+    <div
+      class="rounded-2xl bg-[#0D1322] border border-white/10 p-6 space-y-4 skeleton-shimmer"
+    >
+      <div class="h-4 w-28 bg-white/10 rounded"></div>
+      <div class="h-6 w-3/4 bg-white/10 rounded"></div>
+      <div class="h-16 w-full bg-white/5 rounded"></div>
+    </div>
+    <div
+      class="rounded-2xl bg-[#0D1322] border border-white/10 p-6 space-y-4 skeleton-shimmer"
+    >
+      <div class="h-4 w-28 bg-white/10 rounded"></div>
+      <div class="h-6 w-3/4 bg-white/10 rounded"></div>
+      <div class="h-16 w-full bg-white/5 rounded"></div>
+    </div>
+    <div
+      class="rounded-2xl bg-[#0D1322] border border-white/10 p-6 space-y-4 skeleton-shimmer"
+    >
+      <div class="h-4 w-28 bg-white/10 rounded"></div>
+      <div class="h-6 w-3/4 bg-white/10 rounded"></div>
+      <div class="h-16 w-full bg-white/5 rounded"></div>
+    </div>
+  </div>
+</section>
