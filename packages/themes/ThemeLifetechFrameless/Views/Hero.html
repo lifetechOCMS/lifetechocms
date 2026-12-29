@@ -1,0 +1,324 @@
+﻿<!-- Views/Hero.html -->
+<section
+  id="lt-hero-section"
+  class="relative isolate pt-12 pb-28 lg:pt-20 lg:pb-40 container mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden"
+>
+  <!-- Lightweight Subtle 3D Perspective Wireframe Canvas -->
+  <canvas
+    id="lt-3d-canvas"
+    aria-hidden="true"
+    class="absolute inset-0 z-0 w-full h-full pointer-events-none opacity-85"
+  ></canvas>
+
+  <div class="relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- Left Column: Typewriter Headline + Dual CTAs -->
+    <div class="lg:col-span-6 min-w-0 space-y-6">
+      <div
+        class="hero-anim inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-cyan-300"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+          ></span>
+          <span
+            class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"
+          ></span>
+        </span>
+        <span>LIFETECHOCMS v2.8+ :: FRAMELESS</span>
+        <span class="text-slate-500">|</span>
+        <span class="text-amber-300">li-li AI: Pending</span>
+      </div>
+
+      <h1
+        class="hero-anim font-display font-bold tracking-tight text-white leading-[1.08]"
+        style="font-size: clamp(2.2rem, 4.5vw, 3.7rem)"
+      >
+        A Framework<br />
+        <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400"
+        >
+          <span
+            id="hero-typewriter"
+            data-typewriter-words='["Without Boundaries.", "Built for Modules.", "Built for Themes.", "Built for Plugins.", "Built for REST APIs."]'
+            >Without Boundaries.</span
+          ><span
+            class="inline-block w-[3px] h-[0.9em] bg-cyan-400 ml-1 align-middle animate-pulse"
+          ></span>
+        </span>
+      </h1>
+
+      <p
+        class="hero-anim text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl"
+      >
+        Build secure, scalable, and extensible web applications with a unified
+        ecosystem of <strong class="text-white">Modules</strong>,
+        <strong class="text-white">Themes</strong>,
+        <strong class="text-white">Plugins</strong>, and
+        <strong class="text-white">RESTful APIs</strong>.
+      </p>
+
+      <!-- Dual CTAs -->
+      <div class="hero-anim flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href="#why-us"
+          class="magnetic-btn px-6 py-3.5 rounded-xl bg-cyan-400 text-[#070B14] font-semibold text-sm hover:bg-cyan-300 transition shadow-lg shadow-cyan-500/20 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-rocket"></i> Get Started
+        </a>
+        <a
+          href="https://www.lifetech.host/hubs/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-white font-medium text-sm transition flex items-center gap-2"
+        >
+          <i class="fa-solid fa-book-open"></i> Explore Documentation
+        </a>
+      </div>
+
+      <!-- Quick Clone CLI -->
+      <div class="hero-anim pt-2">
+        <div
+          class="inline-flex items-center justify-between gap-4 px-4 py-2.5 rounded-xl bg-[#0D1322]/90 border border-white/10 font-mono text-xs text-slate-300 max-w-full"
+        >
+          <span class="truncate"
+            ><span class="text-cyan-400">$</span> git clone
+            https://github.com/lifetechOCMS/ThemeLifeTech.git</span
+          >
+          <button
+            data-copy="git clone https://github.com/lifetechOCMS/ThemeLifeTech.git"
+            class="copy-btn shrink-0 text-slate-400 hover:text-cyan-300 transition px-2 py-1 rounded bg-white/5"
+            aria-label="Copy git command"
+          >
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: @lifetechocms/react Mount + Interactive Workstation -->
+    <div class="lg:col-span-6 min-w-0 hero-anim">
+      <div
+        id="lt-react-hub-stage"
+        data-lt-react-component="HubWorkstation"
+        class="rounded-2xl bg-[#0D1322]/90 border border-white/10 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl overflow-hidden"
+      >
+        <div
+          class="px-4 py-3 border-b border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-2"
+        >
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400"
+              >lifetech://packages</span
+            >
+          </div>
+
+          <div
+            class="flex items-center gap-1 bg-[#070B14]/80 p-1 rounded-lg border border-white/10 text-xs font-mono"
+          >
+            <button
+              data-stage-tab="packages"
+              class="stage-tab px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 transition"
+            >
+              Packages
+            </button>
+            <button
+              data-stage-tab="security"
+              class="stage-tab px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition"
+            >
+              CSRF + Bearer
+            </button>
+            <button
+              data-stage-tab="lili"
+              class="stage-tab px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition"
+            >
+              li-li (Pending)
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 min-h-[290px] flex flex-col justify-between">
+          <!-- Tab 1: Major Packages -->
+          <div id="stage-packages" class="stage-panel space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-cyan-300"
+                ><i class="fa-solid fa-boxes-stacked mr-1.5"></i>Major OCMS
+                Package Ecosystem</span
+              >
+              <span class="text-emerald-400">Production Ready</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div
+                class="p-3 rounded-xl bg-[#070B14] border border-white/10 flex items-center justify-between"
+              >
+                <div>
+                  <div class="font-semibold text-white">
+                    1. Modules (<code class="text-cyan-300 font-mono">Md*</code
+                    >)
+                  </div>
+                  <div class="text-slate-400 mt-0.5">
+                    Self-contained business logic, models, controllers &amp; SQL
+                    tables
+                  </div>
+                </div>
+                <span
+                  class="px-2 py-1 rounded bg-cyan-500/10 text-cyan-300 font-mono"
+                  >Core</span
+                >
+              </div>
+              <div
+                class="p-3 rounded-xl bg-[#070B14] border border-white/10 flex items-center justify-between"
+              >
+                <div>
+                  <div class="font-semibold text-white">
+                    2. Themes (<code class="text-indigo-300 font-mono"
+                      >Theme*</code
+                    >)
+                  </div>
+                  <div class="text-slate-400 mt-0.5">
+                    Layouts (<code class="font-mono">Default.html</code>),
+                    views, &amp; responsive UI regions
+                  </div>
+                </div>
+                <span
+                  class="px-2 py-1 rounded bg-indigo-500/10 text-indigo-300 font-mono"
+                  >UI Layer</span
+                >
+              </div>
+              <div
+                class="p-3 rounded-xl bg-[#070B14] border border-white/10 flex items-center justify-between"
+              >
+                <div>
+                  <div class="font-semibold text-white">
+                    3. Plugins (<code class="text-emerald-300 font-mono"
+                      >Plg*</code
+                    >)
+                  </div>
+                  <div class="text-slate-400 mt-0.5">
+                    Shared libraries including Tailwind, FontAwesome &amp;
+                    <code class="font-mono">@lifetechocms/react</code>
+                  </div>
+                </div>
+                <span
+                  class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-300 font-mono"
+                  >Runtime</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: CSRF + Bearer Auto-Token -->
+          <div id="stage-security" class="stage-panel hidden space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-emerald-400"
+                ><i class="fa-solid fa-shield-halved mr-1.5"></i>Dual-Layer
+                Session &amp; API Guard</span
+              >
+              <span class="text-slate-400">Active</span>
+            </div>
+            <div
+              class="p-3.5 rounded-xl bg-[#070B14] border border-white/10 font-mono text-xs space-y-2"
+            >
+              <div class="flex justify-between">
+                <span class="text-slate-400">X-CSRF-TOKEN Header</span>
+                <span class="text-emerald-400">ATTACHED [OK]</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Bearer Auto-Token Refresh</span>
+                <span class="text-emerald-400">SYNCHRONIZED</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400"
+                  >Anti-Hijack / Blocklist Shield</span
+                >
+                <span class="text-cyan-300">ENFORCED</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Every browser request pairs your active CSRF token with an
+              auto-managed Bearer access token for authenticated endpoints.
+            </p>
+          </div>
+
+          <!-- Tab 3: li-li AI (Pending) -->
+          <div id="stage-lili" class="stage-panel hidden space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-amber-300"
+                ><i class="fa-solid fa-hourglass-half mr-1.5"></i>li-li AI
+                Assistant</span
+              >
+              <span
+                class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                >Pending Release</span
+              >
+            </div>
+            <div
+              class="p-3.5 rounded-xl bg-[#070B14] border border-amber-500/20 font-mono text-xs space-y-2 text-slate-300"
+            >
+              <div class="text-amber-300">
+                // Status: In Active R&amp;D (Pending)
+              </div>
+              <div>
+                Target: Generate 70% completion scaffolds for LifeTech Modules,
+                Views, and SQL definitions.
+              </div>
+              <div class="text-slate-500">
+                Current workflow: Build directly with Modules, Themes &amp;
+                Plugins.
+              </div>
+            </div>
+          </div>
+
+          <!-- Context-Aware CLI Typing Bar -->
+          <div
+            class="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 font-mono text-[11px] text-slate-300"
+          >
+            <span class="text-cyan-400">$</span>
+            <span id="stage-cli-line" class="truncate">lt package:list --type=all --verified</span>
+            <span class="inline-block w-1.5 h-3.5 bg-cyan-400 animate-pulse shrink-0"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Developer Telemetry Strip -->
+  <div
+    class="relative z-10 mt-12 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 hero-anim"
+  >
+    <div class="rounded-xl bg-[#0D1322]/75 border border-white/10 px-4 py-3.5">
+      <div class="text-2xl font-display font-bold text-white">
+        <span data-count-to="3">3</span>
+      </div>
+      <div class="text-[11px] font-mono text-cyan-300 mt-0.5">
+        Core Package Layers
+      </div>
+    </div>
+    <div class="rounded-xl bg-[#0D1322]/75 border border-white/10 px-4 py-3.5">
+      <div class="text-2xl font-display font-bold text-white">
+        <span data-count-to="1000" data-count-suffix="/hr">1000/hr</span>
+      </div>
+      <div class="text-[11px] font-mono text-emerald-400 mt-0.5">
+        API Rate Limit
+      </div>
+    </div>
+    <div class="rounded-xl bg-[#0D1322]/75 border border-white/10 px-4 py-3.5">
+      <div class="text-2xl font-display font-bold text-white">
+        <span data-count-to="70" data-count-suffix="%">70%</span>
+      </div>
+      <div class="text-[11px] font-mono text-amber-300 mt-0.5">
+        li-li AI Scaffold Target
+      </div>
+    </div>
+    <div class="rounded-xl bg-[#0D1322]/75 border border-white/10 px-4 py-3.5">
+      <div class="text-2xl font-display font-bold text-white">
+        <span data-count-to="2016">2016</span>
+      </div>
+      <div class="text-[11px] font-mono text-indigo-300 mt-0.5">
+        Anti-Hijack Research Est.
+      </div>
+    </div>
+  </div>
+</section>
+<?php ltImport('ThemeLifetechFrameless', 'Announcement.html') ?>

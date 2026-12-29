@@ -13,9 +13,7 @@
         "updatedAt": "2026-05-04 08:00:50",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177801602740586",
@@ -31,9 +29,7 @@
         "updatedAt": "2026-11-08 05:30:35",
         "c81e728d9d4c2f": 1,
         "accbc87e4b5ce2": 1,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177788166514437",
@@ -44,14 +40,12 @@
         "parentMenuId": "177763191189791",
         "routePath": "\/sign-in",
         "slug": null,
-        "target": "_blank",
+        "target": "_self",
         "sortOrder": null,
-        "updatedAt": "2026-05-04 12:21:17",
+        "updatedAt": "2026-12-04 13:39:33",
         "c81e728d9d4c2f": 1,
         "accbc87e4b5ce2": 0,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 1
     },
     {
         "ltId": "177788172660811",
@@ -62,14 +56,12 @@
         "parentMenuId": "177763191189791",
         "routePath": "\/sign-up",
         "slug": null,
-        "target": "_blank",
+        "target": "_self",
         "sortOrder": null,
-        "updatedAt": "2026-05-04 12:21:18",
+        "updatedAt": "2026-12-04 13:39:41",
         "c81e728d9d4c2f": 1,
         "accbc87e4b5ce2": 1,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "177788220117642",
@@ -78,16 +70,46 @@
         "menuName": "Logout",
         "contentName": "Logout.html",
         "parentMenuId": "177763191189791",
-        "routePath": "\/logout",
+        "routePath": "\/user\/logout",
+        "slug": null,
+        "target": "_self",
+        "sortOrder": null,
+        "updatedAt": "2026-12-06 08:48:33",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 1
+    },
+    {
+        "ltId": "179101477812268",
+        "packageName": "MdUserLogin",
+        "menuLevel": 2,
+        "menuName": "Change Password",
+        "contentName": "ChangePassword.html",
+        "parentMenuId": "177763191189791",
+        "routePath": "\/MdUserLogin\/ChangePassword",
         "slug": null,
         "target": "_blank",
         "sortOrder": null,
-        "updatedAt": "2026-09-08 01:34:50",
+        "updatedAt": "2026-12-04 12:12:58",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 1,
-        "ri3wqzb4sc1v": 1,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "179413560038259",
+        "packageName": "MdUserLogin",
+        "menuLevel": 2,
+        "menuName": "Dashboard",
+        "contentName": "UserDashboard.html",
+        "parentMenuId": "177763191189791",
+        "routePath": "\/MdUserLogin\/UserDashboard",
+        "slug": null,
+        "target": "_self",
+        "sortOrder": null,
+        "updatedAt": "2026-12-04 12:12:23",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 1
     },
     {
         "ltId": "177788187318772",
@@ -103,26 +125,22 @@
         "updatedAt": "2026-05-04 09:21:07",
         "c81e728d9d4c2f": 1,
         "accbc87e4b5ce2": 0,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
     },
     {
-        "ltId": "179413560038259",
+        "ltId": "179554012032263",
         "packageName": "MdUserLogin",
         "menuLevel": 2,
-        "menuName": "UserDashboard.html",
-        "contentName": "UserDashboard.html",
+        "menuName": "Software_users_audit.html",
+        "contentName": "Software_users_audit.html",
         "parentMenuId": "177787805076525",
-        "routePath": "\/MdUserLogin\/UserDashboard",
+        "routePath": "\/MdUserLogin\/Software_users_audit",
         "slug": null,
         "target": "_blank",
         "sortOrder": null,
-        "updatedAt": "2026-11-08 12:00:00",
+        "updatedAt": "2026-11-24 18:08:40",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 1,
-        "ri3wqzb4sc1v": 0,
-        "w0srn68uzbap": 0,
-        "20dou7ay4gfp": 0
+        "ri3wqzb4sc1v": 0
     }
 ]

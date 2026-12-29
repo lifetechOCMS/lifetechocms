@@ -1,357 +1,270 @@
-<script src="<?= ltPluginPath() ?>/PlgMyTailwind/Services/tailwind_4_cdn.js"></script> 
-<link rel="stylesheet" href="<?= ltPluginPath() ?>/PlgMyFontAwesome/Services/font-awesome.css"  />
+<?php use Lt\Modules\MdLt\Services\LtCsrf; ?>
+<!-- MdUserLogin/Views/Register.html (ThemeLifeTechNew + PlgLtThemeMode Case Study) -->
+<style>
+  #lt-register-root { color-scheme: light; }
+  [data-theme="dark"] #lt-register-root,
+  :root.dark #lt-register-root { color-scheme: dark; }
 
-<div id="snackbar" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-lg text-white text-sm font-medium transition-all duration-300 flex items-center hidden"></div>
-<div class="mx-6 max-w-5xl md:mx-auto bg-white/95 rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[600px] my-14">
-   
-  <div class="lg:w-1/2 bg-gradient-to-br from-emerald-500 to-teal-700 p-12 flex flex-col justify-center items-center text-white relative">
-    <div class="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-2xl"></div>
-    
-    <div class="relative z-10 text-center">
-      <svg class="w-48 h-48 mx-auto mb-8 drop-shadow-2xl" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
-      </svg>
-      
-      <h2 class="text-4xl font-bold mb-4">Join the Ecosystem</h2>
-      <p class="text-emerald-50 max-w-sm mx-auto leading-relaxed">
-        Get access to professional-grade tools, secure data management, and community forums.
-      </p>
-    </div>
-    
-    <div class="mt-12 flex space-x-6 text-sm text-emerald-100">
-      <div class="flex items-center"><i class="fas fa-check-circle mr-2"></i> Free Tier</div>
-      <div class="flex items-center"><i class="fas fa-check-circle mr-2"></i> Cloud Sync</div>
-    </div>
-  </div>
+  #lt-register-root input:not([type="checkbox"]) {
+    border: 1px solid rgba(6, 182, 212, 0.55);
+  }
+  [data-theme="dark"] #lt-register-root input:not([type="checkbox"]),
+  :root.dark #lt-register-root input:not([type="checkbox"]) {
+    border: 1px solid rgba(34, 211, 238, 0.45);
+  }
+  #lt-register-root input:not([type="checkbox"]):focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    outline: none;
+  }
 
-  <div class="lg:w-1/2 p-8 lg:p-12 bg-white">
-    <div class="mb-8">
-      <h3 class="text-3xl font-bold text-gray-800">Create Account</h3>
-      <p class="text-gray-500 mt-2">Start your journey with Lifetech today.</p>
+  #lt-register-root input:autofill,
+  #lt-register-root input:-webkit-autofill,
+  #lt-register-root input:-webkit-autofill:hover,
+  #lt-register-root input:-webkit-autofill:focus,
+  #lt-register-root input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
+    box-shadow: 0 0 0 1000px #f8fafc inset !important;
+    -webkit-text-fill-color: #0f172a !important;
+    caret-color: #0f172a !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+  [data-theme="dark"] #lt-register-root input:autofill,
+  [data-theme="dark"] #lt-register-root input:-webkit-autofill,
+  [data-theme="dark"] #lt-register-root input:-webkit-autofill:hover,
+  [data-theme="dark"] #lt-register-root input:-webkit-autofill:focus,
+  [data-theme="dark"] #lt-register-root input:-webkit-autofill:active,
+  :root.dark #lt-register-root input:autofill,
+  :root.dark #lt-register-root input:-webkit-autofill,
+  :root.dark #lt-register-root input:-webkit-autofill:hover,
+  :root.dark #lt-register-root input:-webkit-autofill:focus,
+  :root.dark #lt-register-root input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+    box-shadow: 0 0 0 1000px #0f172a inset !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+  #lt-register-root input::selection,
+  #lt-register-root textarea::selection {
+    background-color: rgba(6, 182, 212, 0.25);
+    color: #0f172a;
+  }
+  [data-theme="dark"] #lt-register-root input::selection,
+  [data-theme="dark"] #lt-register-root textarea::selection,
+  :root.dark #lt-register-root input::selection,
+  :root.dark #lt-register-root textarea::selection {
+    background-color: rgba(34, 211, 238, 0.35);
+    color: #ffffff;
+  }
+</style>
+<section id="lt-register-root" class="relative min-h-[calc(100vh-8rem)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+  <div
+    id="snackbar"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center hidden"
+  ></div>
+
+  <div class="w-full max-w-5xl rounded-2xl bg-white/95 dark:bg-[#1E293B]/90 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden grid lg:grid-cols-12 backdrop-blur-xl transition-colors">
+    <!-- Left Ecosystem Panel -->
+    <div class="lg:col-span-4 bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-100 dark:from-[#0B1426] dark:via-[#0E1930] dark:to-[#111B33] p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10">
+      <div>
+        <span class="inline-flex items-center gap-2 text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+          JOIN THE ECOSYSTEM
+        </span>
+        <h2 class="mt-4 font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+          Create Builder Account
+        </h2>
+        <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Publish Modules, Themes, Plugins, and Solutions to LifeTech MarketHub.
+        </p>
+      </div>
+
+      <div class="mt-8 space-y-2.5 text-xs font-mono text-slate-600 dark:text-slate-300">
+        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Free Developer Tier</div>
+        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-500"></i> MarketHub Contributor Profile</div>
+        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500"></i> Adaptive Dark &amp; Light UI</div>
+      </div>
     </div>
 
-    <form id="signUpForm" class="space-y-4">
-      <div class="grid grid-cols-2 gap-4">
+    <!-- Right Compact 2-Column Form -->
+    <div class="lg:col-span-8 p-6 sm:p-10">
+      <form id="signUpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <?php
+          if (class_exists(LtCsrf::class)) {
+            echo LtCsrf::input();
+          }
+        ?>
+
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+          <label for="firstname" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">First Name</label>
+          <input type="text" id="firstname" name="firstName" required placeholder="John"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div>
+          <label for="surname" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Last Name</label>
+          <input type="text" id="surname" name="surname" required placeholder="Doe"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div>
+          <label for="username" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Username</label>
+          <input type="text" id="username" name="username" required minlength="6" placeholder="Minimum 6 characters"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div>
+          <label for="email" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="builder@lifetech.host"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div>
+          <label for="passwordInput" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
           <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i class="fas fa-user text-gray-400"></i>
-                </div>
-          <input type="text" id="firstname" name="firstName" class="w-full border border-gray-300 px-4 py-2 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none pr-4" placeholder="John" required>
+            <input type="password" name="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters"
+              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-500 text-xs">
+              <i class="fa-regular fa-eye"></i>
+            </button>
           </div>
         </div>
+
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-           <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i class="fas fa-user-tag text-gray-400"></i>
-              </div>
-              <input type="text" id="surname" name="surname" class="w-full border border-gray-300 px-4 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Doe" required>
-           </div>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i class="fas fa-at text-gray-400"></i>
-                </div>
-                <input type="username" id="username" name="username" class="w-full border border-gray-300 px-4 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="john@example.com" required>
-            </div>
-        </div>
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i class="fas fa-envelope text-gray-400"></i>
-                </div>
-                <input type="email" id="email" name="email" class="w-full border border-gray-300 px-4 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="john@example.com" required>
-            </div>
-      </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-key text-gray-400"></i>
-                    </div>
-                    <input type="password" name="password" id="passwordInput" class="w-full border border-gray-300 px-4 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="••••••••" required>
-                    <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
-                        <i class="fas fa-eye"></i>
-                    </button>
-                </div>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1"> Confirm Password</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-key text-gray-400"></i>
-                    </div>
-                    <input type="password" name="confirm" id="confirmInput" class="w-full border border-gray-300 px-4 py-2 pl-10 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="••••••••" required>
-                    <button type="button" id="toggleConfirm" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
-                        <i class="fas fa-eye"></i>
-                    </button>
-                </div>
+          <label for="confirmInput" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
+          <div class="relative">
+            <input type="password" name="confirm" id="confirmInput" required minlength="6" placeholder="Re-enter password"
+              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            <button type="button" id="toggleConfirm" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-500 text-xs">
+              <i class="fa-regular fa-eye"></i>
+            </button>
           </div>
         </div>
 
-      <div class="flex items-start py-2">
-        <input type="checkbox" id="terms" class="mt-1 h-4 w-4 text-emerald-600 border-gray-300 rounded" required>
-        <label for="terms" class="ml-2 text-sm text-gray-500">
-          I agree to the <a href="#" class="text-emerald-600 underline">Terms of Service</a> and <a href="#" class="text-emerald-600 underline">Privacy Policy</a>.
-        </label>
+        <div class="sm:col-span-2 flex items-center gap-2 py-1">
+          <input type="checkbox" id="terms" required class="rounded bg-slate-50 dark:bg-[#0F172A] border-slate-300 dark:border-white/20 text-cyan-500 focus:ring-cyan-400" />
+          <label for="terms" class="text-xs text-slate-600 dark:text-slate-400">
+            I agree to the <a href="#" class="text-cyan-600 dark:text-cyan-300 underline">Terms of Service</a> and <a href="#" class="text-cyan-600 dark:text-cyan-300 underline">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="sm:col-span-2 w-full py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-[#070B14] font-semibold text-sm transition shadow-lg shadow-cyan-500/20 disabled:opacity-70">
+          Create My Account
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-white/10 text-center text-xs text-slate-500 dark:text-slate-400">
+        Already have an account?
+        <a href="<?= ltSiteUrl() ?>/sign-in" class="text-cyan-600 dark:text-cyan-300 font-semibold hover:underline ml-1">Sign In</a>
       </div>
-
-      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow-lg transform transition active:scale-95" id="submitBtn">
-        Create My Account
-      </button>
-    </form>
-
-    <div class="mt-8 text-center">
-      <p class="text-gray-500 text-sm">
-        Already have an account? 
-        <a href="<?= ltSiteUrl() ?>/sign-in" class="text-emerald-600 font-bold hover:underline">Sign In</a>
-      </p>
     </div>
   </div>
-</div>
+</section>
 
-<?php ltImport('ThemeLifeTech', 'Script.js') ?>
- <script>
-  
-  
-    // State management
-    const state = {
-      form: {
-        username: '',
-        password: '',
-      },
-      loading: false,
-      showPassword: false,
-      showConfirm: false
+<script>
+(function () {
+  const getLtRegCfg = () => {
+    const cfg = window.LIFETECH_CONFIG || window.LT_CONFIG || {};
+    return {
+      baseUrl: (window.LT_CONFIG?.baseUrl || cfg.baseUrl || `${window.location.origin}/api/v1/v2`).replace(/\/$/, ""),
+      siteHost: (window.LT_CONFIG?.siteHostAddress || cfg.siteHostAddress || "").replace(/\/$/, ""),
+      csrfToken: window.LIFETECH_CONFIG?.csrfToken || "",
     };
+  };
 
-    // DOM elements
-    const elements = {};
-    
-    let inputElements = ['signUpForm', 'username', 'email', 'firstname', 'surname', 'togglePassword', 'toggleConfirm', 'passwordInput', 'confirmInput', 'submitBtn', 'snackbar'
-    ]
-    
-    for(const value of inputElements){
-        elements[value] = document.getElementById(value);
-    }
-  
-  elements.togglePassword.addEventListener('click', function(e){
-      state.showPassword = !state.showPassword;
-      let el = e.target;
-       if (state.showPassword) {
-        elements.passwordInput.type = 'text';
-        el.classList.replace('fa-eye', 'fa-eye-slash');
-        el.setAttribute('aria-label', `Hide Password`);
-      } else {
-        elements.passwordInput.type = 'password';
-        el.classList.replace('fa-eye-slash', 'fa-eye');
-        el.setAttribute('aria-label', `Show Password`);
+  const elements = {
+    signUpForm: document.getElementById("signUpForm"),
+    passwordInput: document.getElementById("passwordInput"),
+    confirmInput: document.getElementById("confirmInput"),
+    togglePassword: document.getElementById("togglePassword"),
+    toggleConfirm: document.getElementById("toggleConfirm"),
+    submitBtn: document.getElementById("submitBtn"),
+    snackbar: document.getElementById("snackbar"),
+  };
+
+  function showSnackbar(message, color = "green") {
+    if (!elements.snackbar) return;
+    const bg = color === "green" ? "bg-emerald-600" : color === "yellow" ? "bg-amber-600" : "bg-rose-600";
+    elements.snackbar.textContent = message;
+    elements.snackbar.className = `fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center gap-2 ${bg}`;
+    const icon = document.createElement("i");
+    icon.className = `fa-solid ${color === "green" ? "fa-circle-check" : "fa-circle-exclamation"}`;
+    elements.snackbar.prepend(icon);
+    setTimeout(() => elements.snackbar.classList.add("hidden"), color === "green" ? 2000 : 3200);
+  }
+
+  function bindToggle(btn, input) {
+    btn?.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("fa-eye", !show);
+        icon.classList.toggle("fa-eye-slash", show);
       }
+    });
+  }
+  bindToggle(elements.togglePassword, elements.passwordInput);
+  bindToggle(elements.toggleConfirm, elements.confirmInput);
 
-  })
-  elements.toggleConfirm.addEventListener('click', function(e){
-      state.showConfirm = !state.showConfirm;
-      let el = e.target;
-       if (state.showConfirm) {
-        elements.confirmInput.type = 'text';
-        el.classList.replace('fa-eye', 'fa-eye-slash');
-        el.setAttribute('aria-label', `Hide Password`);
-      } else {
-        elements.confirmInput.type = 'password';
-        el.classList.replace('fa-eye-slash', 'fa-eye');
-        el.setAttribute('aria-label', `Show Password`);
-      }
+  elements.signUpForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = Object.fromEntries(new FormData(elements.signUpForm).entries());
+    const confirmPassword = formData.confirm || "";
 
-  })
-
-    
-    // Initialize the application
-    function init() {
-    //   // Add event listeners
-      elements.signUpForm.addEventListener('submit', handleSubmit);
+    if (!formData.username || formData.username.trim().length < 6) {
+      showSnackbar("Username must be at least 6 characters", "yellow");
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email || !emailRegex.test(formData.email.trim())) {
+      showSnackbar("Please enter a valid email address", "yellow");
+      return;
+    }
+    if (!formData.password || formData.password.length < 6) {
+      showSnackbar("Password must be at least 6 characters", "yellow");
+      return;
+    }
+    if (formData.password !== confirmPassword) {
+      showSnackbar("Passwords do not match", "yellow");
+      return;
     }
 
-    // Event handlers
-    function handleInputChange(e) {
-      const { name, value } = e.target;
-      state.form[name] = value;
-    }
+    const { baseUrl, siteHost, csrfToken } = getLtRegCfg();
+    formData._csrf_token = csrfToken || formData._csrf_token || "";
+    formData.formName = "UserRegForm";
 
+    elements.submitBtn.disabled = true;
+    elements.submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...';
 
-    function showSnackbar(message, color = 'green') {
-      elements.snackbar.textContent = message;
-      elements.snackbar.className = `fixed top-6 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-lg text-white text-sm font-medium transition-all duration-300 flex items-center ${color === 'green' ? 'bg-green-600' : color === 'yellow' ? 'bg-yellow-600':'bg-red-600'}`;
-      
-      const icon = document.createElement('i');
-      icon.className = `fas ${color === 'green' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2`;
-      elements.snackbar.prepend(icon);
-      
-      elements.snackbar.classList.remove('hidden');
-      
-      // Auto-hide after appropriate time
-      const hideTime = color === 'green' ? 2000 : 3000;
-      setTimeout(() => {
-        elements.snackbar.classList.add('fade-out');
+    try {
+      const res = await fetch(`${baseUrl}/users`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          ...(formData._csrf_token ? { "X-CSRF-TOKEN": formData._csrf_token } : {}),
+        },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      const { responseCategory, responseResult } = data || {};
+      if (String(responseCategory) === "200") {
+        showSnackbar("Registration Successful", "green");
         setTimeout(() => {
-          elements.snackbar.classList.add('hidden');
-          elements.snackbar.classList.remove('fade-out');
-        }, 300);
-      }, hideTime);
+          window.location.href = `${siteHost}/sign-in`;
+        }, 1000);
+      } else {
+        showSnackbar(`Failed: ${responseResult || "Invalid credentials"}`, "red");
+      }
+    } catch (err) {
+      showSnackbar(`Error: ${err.message || "Something went wrong"}`, "red");
+    } finally {
+      elements.submitBtn.disabled = false;
+      elements.submitBtn.textContent = "Create My Account";
     }
-    
-    async function handleSubmit(e) {
-          e.preventDefault();
-        
-          const rawFormData = new FormData(elements.signUpForm);
-          const formData = Object.fromEntries(rawFormData.entries());
-        
-          // Support both camelCase ('confirmPassword') and snake_case ('confirm_password') HTML input names
-          const confirmPassword = formData.confirm;
-        
-          // 1. Username Validation
-          if (!formData.username || !formData.username.trim()) {
-            showSnackbar('Username is required', 'yellow');
-            return;
-          }else if (formData.username.length < 6) {
-            showSnackbar('Username must be at least 6', 'yellow');
-            return;
-          }
-        
-          // 2. Email Validation (Presence & Format)
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!formData.email || !formData.email.trim()) {
-            showSnackbar('Email address is required', 'yellow');
-            return;
-          } else if (!emailRegex.test(formData.email.trim())) {
-            showSnackbar('Please enter a valid email address', 'yellow');
-            return;
-          }
-        
-          // 3. Password Validation
-          if (!formData.password) {
-            showSnackbar('Password is required', 'yellow');
-            return;
-          } else if (formData.password.length < 6) {
-            showSnackbar('Password must be at least 6 characters', 'yellow');
-            return;
-          }
-        
-          // 4. Confirm Password Match Validation
-          if (!confirmPassword) {
-            showSnackbar('Please confirm your password', 'yellow');
-            return;
-          } else if (formData.password !== confirmPassword) {
-            showSnackbar('Passwords do not match', 'yellow');
-            return;
-          }
-          
-          formData.formName = 'UserRegForm';
-        
-          // Set loading state
-          state.loading = true;
-          elements.submitBtn.disabled = true;
-          elements.submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span class="animate-pulse">Processing...</span>';
-        
-          try {
-            const options = {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify(formData)
-            };
-        
-            const res = await fetch(`${BASE_URL}/users`, options);
-            const data = await res.json();
-        
-            const { responseCategory, responseResult } = data;
-        
-            if (responseCategory === "200") {
-              showSnackbar('Registration Successful', 'green');
-        
-              setTimeout(() => {
-                window.location.href = `${siteHostAddress}/sign-in`;
-              }, 1000);
-            } else {
-              showSnackbar(`Failed: ${responseResult || 'Invalid credentials'}`, 'red');
-            }
-          } catch (err) {
-            showSnackbar(`Error: ${err.message || 'Something went wrong'}`, 'red');
-          } finally {
-            // Reset loading state safely whether submission succeeds or fails
-            state.loading = false;
-            elements.submitBtn.disabled = false;
-            elements.submitBtn.textContent = 'Sign Up';
-          }
-        }
-
-    // async function handleSubmit(e) {
-    //   e.preventDefault();
-      
-    //   let rawFormData = new FormData(elements.signUpForm);
-    //   formData = Object.fromEntries(rawFormData.entries());
-      
-    //   if (!formData.username && !formData.email) {
-    //           showSnackbar(`Email or Username field is required`, 'yellow');
-    //           return;
-    //     }
-        
-    //   if(!formData.password){
-    //         showSnackbar(`Password must not be empty`, 'yellow');
-    //         return;
-    //     }
-      
-    //   // Set loading state
-    //   state.loading = true;
-    //   elements.submitBtn.disabled = true;
-    //   elements.submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span class="animate-pulse">Processing...</span>';
-      
-  
-
-    //   try {
-    //       const options = {
-    //         method: 'POST',
-    //         headers: {
-    //           'Accept': 'application/json'
-    //         },
-    //         body: JSON.stringify(formData)
-    //       };
-        
-    //       const res = await fetch(`${BASE_URL}/users`, options);
-    //       const data = await res.json();
-          
-    //       console.log(data);
-    //       const { responseData, responseCategory, responseResult } = data;
-        
-    //       if (responseCategory === "200") {
-    //             showSnackbar('Registration Successfully', 'green');
-            
-    //             setTimeout(() => {
-    //                 window.location.href = `${siteHostAddress}/sign-in`;
-    //             }, 1000);
-    //       } else {
-    //         showSnackbar(`failed: ${responseResult || 'Invalid credentials'}`, 'red');
-    //       }
-    //     } catch (err) {
-    //       showSnackbar(`error: ${err.message || 'Something went wrong'}`, 'red');
-    //     }
-
-      
-    //   // Reset loading state
-    //   state.loading = false;
-    //   elements.submitBtn.disabled = false;
-    //   elements.submitBtn.textContent = 'Sign Up';
-    // }
-
-    // Initialize the app when DOM is loaded
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
+  });
+})();
+</script>

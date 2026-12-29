@@ -1,0 +1,65 @@
+<!-- Views/ApiDoc.html -->
+<section id="api-workbench" class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5">
+  <div class="max-w-2xl mb-10 reveal-block">
+    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">RESTful API &bull; v1</span>
+    <h2 class="mt-2 font-display font-bold text-3xl text-white">Interactive API Workbench</h2>
+    <p class="mt-2 text-sm sm:text-base text-slate-400">
+      Secured with <code class="font-mono text-emerald-300 bg-white/5 px-2 py-0.5 rounded">X-CSRF-TOKEN</code> + <code class="font-mono text-cyan-300 bg-white/5 px-2 py-0.5 rounded">Bearer Auto-Token</code> &bull; 1,000 req/hr rate limit
+    </p>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-6 rounded-2xl bg-[#0D1322]/90 border border-white/10 overflow-hidden">
+    <!-- Left Endpoint Selector -->
+    <div class="lg:col-span-4 min-w-0 border-b lg:border-b-0 lg:border-r border-white/10 p-4 flex lg:flex-col gap-2 overflow-x-auto no-scrollbar">
+      <button data-endpoint="oauth-token" class="api-ep-btn shrink-0 text-left px-3.5 py-3 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-white font-mono text-xs flex items-center justify-between gap-3">
+        <span><strong class="text-indigo-300 mr-2">POST</strong>/oauth/token</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Auto-Token</span>
+      </button>
+      <button data-endpoint="get-posts" class="api-ep-btn shrink-0 text-left px-3.5 py-3 rounded-xl border border-transparent hover:bg-white/5 text-slate-300 font-mono text-xs flex items-center justify-between gap-3">
+        <span><strong class="text-emerald-400 mr-2">GET</strong>/posts</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Paginated list</span>
+      </button>
+      <button data-endpoint="post-posts" class="api-ep-btn shrink-0 text-left px-3.5 py-3 rounded-xl border border-transparent hover:bg-white/5 text-slate-300 font-mono text-xs flex items-center justify-between gap-3">
+        <span><strong class="text-cyan-400 mr-2">POST</strong>/posts</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Create entry</span>
+      </button>
+      <button data-endpoint="get-users" class="api-ep-btn shrink-0 text-left px-3.5 py-3 rounded-xl border border-transparent hover:bg-white/5 text-slate-300 font-mono text-xs flex items-center justify-between gap-3">
+        <span><strong class="text-emerald-400 mr-2">GET</strong>/users</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Role directory</span>
+      </button>
+      <button data-endpoint="post-media" class="api-ep-btn shrink-0 text-left px-3.5 py-3 rounded-xl border border-transparent hover:bg-white/5 text-slate-300 font-mono text-xs flex items-center justify-between gap-3">
+        <span><strong class="text-amber-300 mr-2">POST</strong>/media/upload</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">Package / CDN</span>
+      </button>
+    </div>
+
+    <!-- Right Code & Live JSON Response Pane -->
+    <div class="lg:col-span-8 min-w-0 p-4 sm:p-6 flex flex-col justify-between space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-[#070B14] p-1 rounded-lg border border-white/10 font-mono text-xs">
+          <button data-lang="js" class="api-lang-btn px-3 py-1.5 rounded-md bg-white/10 text-white">JavaScript</button>
+          <button data-lang="curl" class="api-lang-btn px-3 py-1.5 rounded-md text-slate-400 hover:text-white">cURL</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="run-api-code" class="magnetic-btn px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-[#070B14] font-mono font-semibold text-xs transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-play text-[10px]"></i>Run Request
+          </button>
+          <button id="copy-api-code" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-xs text-slate-300 transition">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copy Request
+          </button>
+        </div>
+      </div>
+
+      <pre id="api-code-block" class="p-4 rounded-xl bg-[#070B14] border border-white/10 font-mono text-xs text-cyan-200 overflow-x-auto leading-relaxed"></pre>
+
+      <div>
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="text-slate-400">Sample JSON Response</span>
+          <span id="api-status-badge" class="text-emerald-400">200 OK &bull; CSRF + Bearer Verified</span>
+        </div>
+        <pre id="api-response-block" class="p-4 rounded-xl bg-[#070B14]/80 border border-white/10 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+<?php ltImport('ThemeLifetechFrameless', 'ApiWorkbench.js'); ?>

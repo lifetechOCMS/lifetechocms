@@ -2,32 +2,40 @@
     "ltId": "179629520491773",
     "packageName": "ThemeLifetechFrameless",
     "packageType": "theme",
-    "version": "2.0.0",
+    "version": "2.0.2",
     "dependsOn": [
         {
             "packageName": "MdLt",
-            "version": "1.4.6"
+            "version": "1.4.7"
         },
         {
             "packageName": "PlgMyTailwind",
-            "version": "4.0.2"
+            "version": "4.0.4"
         },
         {
             "packageName": "PlgMyFontAwesome",
-            "version": "2.0.2"
+            "version": "2.0.4"
         },
         {
             "packageName": "PlgMyGsap",
-            "version": "3.12.7"
+            "version": "3.12.9"
         },
         {
             "packageName": "PlgLtThemeMode",
-            "version": "1.0.0"
+            "version": "2.0.1"
+        },
+        {
+            "packageName": "PlgLtLoader",
+            "version": "2.0.1"
+        },
+        {
+            "packageName": "PlgMySweetalert",
+            "version": "2.0.4"
         }
     ],
-    "isPublished": "0",
+    "isPublished": null,
     "readme": "Frameless Hub Theme",
     "description": "Modern frameless Dark\/Light Developer Hub and MarketHub theme for LifeTech OCMS v2.8.2",
     "languageUsed": "html,css, javascript",
-    "ltVersion": "2.8.3"
+    "ltVersion": "2.8.2"
 }

@@ -1,0 +1,144 @@
+/* ThemeLifetechFrameless Auth Views Shared Styles (Login, Register, ForgotPassword) */
+
+#lt-login-root,
+#lt-register-root,
+#lt-forgot-root {
+  color-scheme: light;
+}
+[data-theme="dark"] #lt-login-root,
+:root.dark #lt-login-root,
+[data-theme="dark"] #lt-register-root,
+:root.dark #lt-register-root,
+[data-theme="dark"] #lt-forgot-root,
+:root.dark #lt-forgot-root {
+  color-scheme: dark;
+}
+
+#lt-login-root input:not([type="checkbox"]),
+#lt-register-root input:not([type="checkbox"]) {
+  border: 1px solid rgba(6, 182, 212, 0.55);
+}
+[data-theme="dark"] #lt-login-root input:not([type="checkbox"]),
+:root.dark #lt-login-root input:not([type="checkbox"]),
+[data-theme="dark"] #lt-register-root input:not([type="checkbox"]),
+:root.dark #lt-register-root input:not([type="checkbox"]) {
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+#lt-login-root input:not([type="checkbox"]):focus,
+#lt-register-root input:not([type="checkbox"]):focus,
+#lt-forgot-root .lt-fp-input:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  outline: none;
+}
+
+/* Browser autofill overrides */
+#lt-login-root input:autofill,
+#lt-login-root input:-webkit-autofill,
+#lt-login-root input:-webkit-autofill:hover,
+#lt-login-root input:-webkit-autofill:focus,
+#lt-login-root input:-webkit-autofill:active,
+#lt-register-root input:autofill,
+#lt-register-root input:-webkit-autofill,
+#lt-register-root input:-webkit-autofill:hover,
+#lt-register-root input:-webkit-autofill:focus,
+#lt-register-root input:-webkit-autofill:active,
+#lt-forgot-root input:-webkit-autofill,
+#lt-forgot-root input:-webkit-autofill:hover,
+#lt-forgot-root input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
+  box-shadow: 0 0 0 1000px #f8fafc inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0f172a !important;
+  transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+}
+
+[data-theme="dark"] #lt-login-root input:autofill,
+[data-theme="dark"] #lt-login-root input:-webkit-autofill,
+[data-theme="dark"] #lt-login-root input:-webkit-autofill:hover,
+[data-theme="dark"] #lt-login-root input:-webkit-autofill:focus,
+[data-theme="dark"] #lt-login-root input:-webkit-autofill:active,
+:root.dark #lt-login-root input:autofill,
+:root.dark #lt-login-root input:-webkit-autofill,
+:root.dark #lt-login-root input:-webkit-autofill:hover,
+:root.dark #lt-login-root input:-webkit-autofill:focus,
+:root.dark #lt-login-root input:-webkit-autofill:active,
+[data-theme="dark"] #lt-register-root input:autofill,
+[data-theme="dark"] #lt-register-root input:-webkit-autofill,
+[data-theme="dark"] #lt-register-root input:-webkit-autofill:hover,
+[data-theme="dark"] #lt-register-root input:-webkit-autofill:focus,
+[data-theme="dark"] #lt-register-root input:-webkit-autofill:active,
+:root.dark #lt-register-root input:autofill,
+:root.dark #lt-register-root input:-webkit-autofill,
+:root.dark #lt-register-root input:-webkit-autofill:hover,
+:root.dark #lt-register-root input:-webkit-autofill:focus,
+:root.dark #lt-register-root input:-webkit-autofill:active,
+[data-theme="dark"] #lt-forgot-root input:-webkit-autofill,
+[data-theme="dark"] #lt-forgot-root input:-webkit-autofill:hover,
+[data-theme="dark"] #lt-forgot-root input:-webkit-autofill:focus,
+:root.dark #lt-forgot-root input:-webkit-autofill,
+:root.dark #lt-forgot-root input:-webkit-autofill:hover,
+:root.dark #lt-forgot-root input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+  box-shadow: 0 0 0 1000px #0f172a inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc !important;
+  transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+}
+
+#lt-login-root input::selection,
+#lt-register-root input::selection,
+#lt-register-root textarea::selection,
+#lt-forgot-root input::selection {
+  background-color: rgba(6, 182, 212, 0.25);
+  color: #0f172a;
+}
+[data-theme="dark"] #lt-login-root input::selection,
+:root.dark #lt-login-root input::selection,
+[data-theme="dark"] #lt-register-root input::selection,
+[data-theme="dark"] #lt-register-root textarea::selection,
+:root.dark #lt-register-root input::selection,
+:root.dark #lt-register-root textarea::selection,
+[data-theme="dark"] #lt-forgot-root input::selection,
+:root.dark #lt-forgot-root input::selection {
+  background-color: rgba(34, 211, 238, 0.35);
+  color: #ffffff;
+}
+
+/* Forgot Password view theme tokens */
+#lt-forgot-root .lt-fp-heading {
+  color: #0f172a;
+}
+[data-theme="dark"] #lt-forgot-root .lt-fp-heading,
+:root.dark #lt-forgot-root .lt-fp-heading {
+  color: #f8fafc;
+}
+
+#lt-forgot-root .lt-fp-input {
+  background-color: #f8fafc;
+  border-color: rgba(6, 182, 212, 0.55);
+  color: #0f172a;
+}
+[data-theme="dark"] #lt-forgot-root .lt-fp-input,
+:root.dark #lt-forgot-root .lt-fp-input {
+  background-color: #0f172a;
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #f8fafc;
+}
+
+#lt-forgot-root .lt-fp-btn {
+  background-color: #06b6d4;
+  color: #ffffff;
+}
+#lt-forgot-root .lt-fp-btn:hover {
+  background-color: #0891b2;
+}
+[data-theme="dark"] #lt-forgot-root .lt-fp-btn,
+:root.dark #lt-forgot-root .lt-fp-btn {
+  background-color: #22d3ee;
+  color: #070b14;
+}
+[data-theme="dark"] #lt-forgot-root .lt-fp-btn:hover,
+:root.dark #lt-forgot-root .lt-fp-btn:hover {
+  background-color: #67e8f9;
+}

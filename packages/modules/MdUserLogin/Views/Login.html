@@ -1,287 +1,321 @@
-<script src="<?= ltPluginPath() ?>/PlgMyTailwind/Services/tailwind_4_cdn.js"></script> 
-<link rel="stylesheet" href="<?= ltPluginPath() ?>/PlgMyFontAwesome/Services/font-awesome.css"  />
+<?php use Lt\Modules\MdLt\Services\LtCsrf; ?>
+<!-- MdUserLogin/Views/Login.html (ThemeLifeTechNew + PlgLtThemeMode Case Study) -->
+<style>
+  #lt-login-root { color-scheme: light; }
+  [data-theme="dark"] #lt-login-root,
+  :root.dark #lt-login-root { color-scheme: dark; }
 
-  <style>
-    .snackbar {
-      transition: all 0.3s ease-in-out;
-    }
-    .fade-out {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
+  #lt-login-root input:not([type="checkbox"]) {
+    border: 1px solid rgba(6, 182, 212, 0.55);
+  }
+  [data-theme="dark"] #lt-login-root input:not([type="checkbox"]),
+  :root.dark #lt-login-root input:not([type="checkbox"]) {
+    border: 1px solid rgba(34, 211, 238, 0.45);
+  }
+  #lt-login-root input:not([type="checkbox"]):focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    outline: none;
+  }
 
-  </style>
- 
-  <div id="snackbar" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-lg text-white text-sm font-medium transition-all duration-300 flex items-center hidden"></div>
-    <div class="mx-6 max-w-5xl md:mx-auto bg-white/95 rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[600px] my-14">
-    
-    <div class="lg:w-1/2 bg-gradient-to-br from-emerald-200 to-teal-300 p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-gray-100">
-        <div class="relative mb-8">
-            <svg class="w-32 h-32 text-emerald-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-            </svg>
-            <div class="absolute inset-0 bg-emerald-400 rounded-full blur-2xl opacity-20 animate-ping"></div>
-        </div>
-        
-        <h2 class="text-4xl font-black text-gray-800 mb-4 tracking-tight">Lifetech</h2>
-        <p class="text-gray-500 text-center mb-10 max-w-xs leading-relaxed">
-            Secure digital ecosystem for your professional growth and life management.
+  #lt-login-root input:autofill,
+  #lt-login-root input:-webkit-autofill,
+  #lt-login-root input:-webkit-autofill:hover,
+  #lt-login-root input:-webkit-autofill:focus,
+  #lt-login-root input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
+    box-shadow: 0 0 0 1000px #f8fafc inset !important;
+    -webkit-text-fill-color: #0f172a !important;
+    caret-color: #0f172a !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+  [data-theme="dark"] #lt-login-root input:autofill,
+  [data-theme="dark"] #lt-login-root input:-webkit-autofill,
+  [data-theme="dark"] #lt-login-root input:-webkit-autofill:hover,
+  [data-theme="dark"] #lt-login-root input:-webkit-autofill:focus,
+  [data-theme="dark"] #lt-login-root input:-webkit-autofill:active,
+  :root.dark #lt-login-root input:autofill,
+  :root.dark #lt-login-root input:-webkit-autofill,
+  :root.dark #lt-login-root input:-webkit-autofill:hover,
+  :root.dark #lt-login-root input:-webkit-autofill:focus,
+  :root.dark #lt-login-root input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+    box-shadow: 0 0 0 1000px #0f172a inset !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+  #lt-login-root input::selection {
+    background-color: rgba(6, 182, 212, 0.25);
+    color: #0f172a;
+  }
+  [data-theme="dark"] #lt-login-root input::selection,
+  :root.dark #lt-login-root input::selection {
+    background-color: rgba(34, 211, 238, 0.35);
+    color: #ffffff;
+  }
+</style>
+<section id="lt-login-root" class="relative min-h-[calc(100vh-8rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div
+    id="snackbar"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center hidden"
+  ></div>
+
+  <div class="w-full max-w-5xl rounded-2xl bg-white/95 dark:bg-[#1E293B]/90 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden grid lg:grid-cols-12 backdrop-blur-xl transition-colors">
+    <!-- Left Brand / Security Panel -->
+    <div class="lg:col-span-5 bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-100 dark:from-[#0B1426] dark:via-[#0E1930] dark:to-[#111B33] p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10">
+      <div>
+        <span class="inline-flex items-center gap-2 text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+          <i class="fa-solid fa-shield-halved"></i> CSRF + Token Auth
+        </span>
+        <h1 class="mt-5 font-display font-bold text-3xl text-slate-900 dark:text-white tracking-tight">
+          <?= htmlspecialchars((string) (function_exists('ltSiteName') && ltSiteName() ? ltSiteName() : 'LifeTech OCMS'), ENT_QUOTES, 'UTF-8') ?>
+        </h1>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Secure developer ecosystem for managing modules, themes, plugins, and MarketHub releases.
         </p>
-        
-        <div class="flex space-x-4 text-emerald-600 font-medium text-sm">
-            <span><i class="fas fa-shield-alt mr-1"></i> Secure</span>
-            <span>•</span>
-            <span><i class="fas fa-bolt mr-1"></i> Fast</span>
-            <span>•</span>
-            <span><i class="fas fa-globe mr-1"></i> Global</span>
+      </div>
+
+      <div class="mt-8 space-y-3 font-mono text-xs">
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-[#0F172A]/80 border border-slate-200 dark:border-white/10 flex items-center justify-between">
+          <span class="text-slate-600 dark:text-slate-400">Session Guard</span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-semibold">ACTIVE</span>
         </div>
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-[#0F172A]/80 border border-slate-200 dark:border-white/10 flex items-center justify-between">
+          <span class="text-slate-600 dark:text-slate-400">Theme Mode</span>
+          <span class="text-cyan-700 dark:text-cyan-300 font-semibold">
+            <span class="hidden dark:inline">Dark Glass</span>
+            <span class="inline dark:hidden">Light Clean</span>
+          </span>
+        </div>
+      </div>
     </div>
 
-    <div class="lg:w-1/2 p-8 lg:p-12 bg-white flex flex-col justify-center">
-        <div class="flex flex-col items-center mb-8">
-            <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-4 mb-4 shadow-lg">
-                <i class="fas fa-user-lock text-white text-3xl"></i>
-            </div>
-            <h2 class="text-3xl font-bold text-gray-800">Sign in</h2>
-            <p class="text-gray-500 text-sm mt-2">Welcome back! Please enter your details.</p>
-        </div>
+    <!-- Right Sign-In Form -->
+    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+      <div class="mb-7">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+          Sign In
+        </h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Welcome back! Enter your credentials to access your dashboard.
+        </p>
+      </div>
 
-        <form id="loginForm" class="space-y-5">
-            <div>
-                <label for="username" class="block text-gray-700 mb-2 font-medium">Username or Email</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-user text-gray-400"></i>
-                    </div>
-                    <input 
-                        id="username"
-                        name="username" 
-                        class="w-full border border-gray-300 pl-10 pr-4 py-3 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-base" 
-                        placeholder="Enter your username or email"
-                        required 
-                        autofocus 
-                    />
-                </div>
-            </div>
-            
-            <div>
-                <label for="password" class="block text-gray-700 mb-2 font-medium">Password</label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-lock text-gray-400"></i>
-                    </div>
-                    <input 
-                        id="password"
-                        name="password" 
-                        type="password" 
-                        class="w-full border border-gray-300 pl-10 pr-12 py-3 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-base" 
-                        placeholder="Enter your password"
-                        required 
-                    />
-                    <button 
-                        type="button"
-                        id="togglePassword"
-                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
-                    >
-                        <i class="fas fa-eye"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="flex items-center justify-between">
-                <div class="flex items-center">
-                    <input 
-                        id="rememberMe"
-                        name="rememberMe" 
-                        type="checkbox" 
-                        class="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300 rounded"
-                    />
-                    <label for="rememberMe" class="ml-2 block text-sm text-gray-700">
-                        Remember me
-                    </label>
-                </div>
-                <a href="<?= ltSiteUrl() ?>/forgot-password" class="text-sm text-emerald-600 font-medium hover:underline">Forgot password?</a>
-            </div>
-            
-            <button 
-                type="submit" 
-                id="submitBtn"
-                class="w-full bg-gradient-to-r from-green-600 to-emerald-700 text-white py-3 rounded-lg font-semibold text-lg shadow-md hover:from-green-700 hover:to-emerald-800 transform transition active:scale-[0.98] flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed" 
-            >
-                Login
-            </button>
-        </form>
-
-        <div class="mt-8 pt-6 border-t border-gray-100 text-center">
-            <p class="text-gray-500 text-sm">Don't have an account? <a href="<?=  ltSiteUrl() ?>/sign-up" class="text-emerald-600 font-bold hover:underline">Sign up</a></p>
-        </div>
-    </div>
-</div>
-  
- <?php ltImport('ThemeLifeTech', 'Script.js') ?>
-  <script>
-  
-    // State management
-    const state = {
-      form: {
-        username: '',
-        password: '',
-        rememberMe: false
-      },
-      loading: false,
-      showPassword: false
-    };
-
-    // DOM elements
-    const elements = {
-      loginForm: document.getElementById('loginForm'),
-      username: document.getElementById('username'),
-      password: document.getElementById('password'),
-      rememberMe: document.getElementById('rememberMe'),
-      togglePassword: document.getElementById('togglePassword'),
-      submitBtn: document.getElementById('submitBtn'),
-      snackbar: document.getElementById('snackbar')
-    };
-    
-
-    // Initialize the application
-    function init() {
-      // Load remembered username if exists
-      const rememberedUsername = localStorage.getItem('lifetechRememberedUsername');
-      if (rememberedUsername) {
-        state.form.username = rememberedUsername;
-        state.form.rememberMe = true;
-        elements.username.value = rememberedUsername;
-        elements.rememberMe.checked = true;
-      }
-
-      // Add event listeners
-      elements.loginForm.addEventListener('submit', handleSubmit);
-      elements.username.addEventListener('input', handleInputChange);
-      elements.password.addEventListener('input', handleInputChange);
-      elements.rememberMe.addEventListener('change', handleCheckboxChange);
-      elements.togglePassword.addEventListener('click', togglePasswordVisibility);
-     // onLoadInfo();
-    }
-
-    // Event handlers
-    function handleInputChange(e) {
-      const { name, value } = e.target;
-      state.form[name] = value;
-    }
-
-    function handleCheckboxChange(e) {
-      const { name, checked } = e.target;
-      state.form[name] = checked;
-    }
-
-    function togglePasswordVisibility() {
-      state.showPassword = !state.showPassword;
-      const passwordField = elements.password;
-      const toggleIcon = elements.togglePassword.querySelector('i');
-      
-      if (state.showPassword) {
-        passwordField.type = 'text';
-        toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
-        elements.togglePassword.setAttribute('aria-label', 'Hide password');
-      } else {
-        passwordField.type = 'password';
-        toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
-        elements.togglePassword.setAttribute('aria-label', 'Show password');
-      }
-    }
-
-    function showSnackbar(message, color = 'green') {
-      elements.snackbar.textContent = message;
-      elements.snackbar.className = `fixed top-6 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-lg text-white text-sm font-medium transition-all duration-300 flex items-center ${color === 'green' ? 'bg-green-600' : 'bg-red-600'}`;
-      
-      const icon = document.createElement('i');
-      icon.className = `fas ${color === 'green' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2`;
-      elements.snackbar.prepend(icon);
-      
-      elements.snackbar.classList.remove('hidden');
-      
-      // Auto-hide after appropriate time
-      const hideTime = color === 'green' ? 2000 : 3000;
-      setTimeout(() => {
-        elements.snackbar.classList.add('fade-out');
-        setTimeout(() => {
-          elements.snackbar.classList.add('hidden');
-          elements.snackbar.classList.remove('fade-out');
-        }, 300);
-      }, hideTime);
-    }
-
-    async function handleSubmit(e) {
-      e.preventDefault();
-      
-      // Update state with current form values
-      state.form.username = elements.username.value;
-      state.form.password = elements.password.value;
-      state.form.rememberMe = elements.rememberMe.checked;
-      
-      // Set loading state
-      state.loading = true;
-      elements.submitBtn.disabled = true;
-      elements.submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Logging in...';
-      let formData = {
-          username:state.form.username,
-          password:state.form.password
-      }
-      try {
-          const options = {
-            method: 'POST',
-            headers: {
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(formData)
-          };
-        
-          const res = await fetch(`${BASE_URL}/users/login`, options);
-          const data = await res.json();
-          const { responseData, responseCategory, responseResult } = data;
-        
-          if (responseCategory === "200") {
-            showSnackbar('Login Successfully', 'green');
-        
-            // Store token
-            const getTokenName = "<?= ApiTokenDetails::tokenName(); ?>";
-             localStorage.setItem(`${getTokenName}`, responseData[getTokenName]);
-        
-            // Remember username if checkbox is checked
-            if (state.form.rememberMe) {
-              localStorage.setItem('lifetechRememberedUsername', state.form.username);
-            } else {
-              localStorage.removeItem('lifetechRememberedUsername');
-            }
-            localStorage.removeItem('siteInfo');
-            
-            // // Optional: Redirect after login
-            setTimeout(() => {
-                //  window.history.back();
-                window.location.href = `${siteHostAddress}//user-dashboard`;
-            }, 1000);
-          } else {
-            showSnackbar(`Login failed: ${responseResult || 'Invalid credentials'}`, 'red');
+      <form id="loginForm" class="space-y-4">
+        <?php
+          if (class_exists(LtCsrf::class)) {
+            echo LtCsrf::input();
           }
-        } catch (err) {
-          showSnackbar(`Login error: ${err.message || 'Something went wrong'}`, 'red');
-        }
+        ?>
 
-      
-      // Reset loading state
-      state.loading = false;
-      elements.submitBtn.disabled = false;
-      elements.submitBtn.innerHTML = 'Login';
-      preloadImages();
+        <div>
+          <label for="username" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">
+            Username or Email
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 dark:text-slate-500 text-xs pointer-events-none">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              required
+              autofocus
+              autocomplete="username"
+              placeholder="Enter your username or email"
+              class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="password" class="block text-xs font-mono text-slate-700 dark:text-slate-300">
+              Password
+            </label>
+            <a href="<?= ltSiteUrl() ?>/forgot-password" class="text-xs font-mono text-cyan-600 dark:text-cyan-300 hover:underline">
+              Forgot password?
+            </a>
+          </div>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 dark:text-slate-500 text-xs pointer-events-none">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••••••"
+              class="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition"
+            />
+            <button
+              type="button"
+              id="togglePassword"
+              aria-label="Show password"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 text-xs"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label for="rememberMe" class="inline-flex items-center gap-2 cursor-pointer text-slate-600 dark:text-slate-400">
+            <input
+              id="rememberMe"
+              name="rememberMe"
+              type="checkbox"
+              class="rounded bg-slate-50 dark:bg-[#0F172A] border-slate-300 dark:border-white/20 text-cyan-500 focus:ring-cyan-400"
+            />
+            <span>Remember me</span>
+          </label>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+            <i class="fa-solid fa-lock mr-1"></i>Encrypted
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 dark:bg-cyan-400 dark:hover:bg-cyan-300 text-white dark:text-[#070B14] font-semibold text-sm transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          <span>Sign In to Workspace</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <div class="mt-7 pt-5 border-t border-slate-200 dark:border-white/10 text-center text-xs text-slate-500 dark:text-slate-400">
+        Don't have an account?
+        <a href="<?= ltSiteUrl() ?>/sign-up" class="text-cyan-600 dark:text-cyan-300 font-semibold hover:underline ml-1">
+          Create Developer Account
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const getLtLoginCfg = () => {
+    const cfg = window.LIFETECH_CONFIG || window.LT_CONFIG || {};
+    return {
+      baseUrl: (window.LT_CONFIG?.baseUrl || cfg.baseUrl || `${window.location.origin}/api/v1/v2`).replace(/\/$/, ""),
+      siteHost: (window.LT_CONFIG?.siteHostAddress || cfg.siteHostAddress || "").replace(/\/$/, ""),
+      csrfToken: window.LIFETECH_CONFIG?.csrfToken || "",
+    };
+  };
+  const state = {
+    form: { username: "", password: "", rememberMe: false },
+    loading: false,
+    showPassword: false,
+  };
+
+  const elements = {
+    loginForm: document.getElementById("loginForm"),
+    username: document.getElementById("username"),
+    password: document.getElementById("password"),
+    rememberMe: document.getElementById("rememberMe"),
+    togglePassword: document.getElementById("togglePassword"),
+    submitBtn: document.getElementById("submitBtn"),
+    snackbar: document.getElementById("snackbar"),
+  };
+
+  function showSnackbar(message, color = "green") {
+    if (!elements.snackbar) return;
+    const bg = color === "green" ? "bg-emerald-600" : "bg-rose-600";
+    elements.snackbar.textContent = message;
+    elements.snackbar.className = `fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center gap-2 ${bg}`;
+    const icon = document.createElement("i");
+    icon.className = `fa-solid ${color === "green" ? "fa-circle-check" : "fa-circle-exclamation"}`;
+    elements.snackbar.prepend(icon);
+    setTimeout(() => elements.snackbar.classList.add("hidden"), color === "green" ? 2000 : 3200);
+  }
+
+  function init() {
+    const rememberedUsername = localStorage.getItem("lifetechRememberedUsername");
+    if (rememberedUsername && elements.username) {
+      state.form.username = rememberedUsername;
+      state.form.rememberMe = true;
+      elements.username.value = rememberedUsername;
+      if (elements.rememberMe) elements.rememberMe.checked = true;
     }
 
-    // Initialize the app when DOM is loaded
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
+    elements.togglePassword?.addEventListener("click", () => {
+      state.showPassword = !state.showPassword;
+      elements.password.type = state.showPassword ? "text" : "password";
+      const icon = elements.togglePassword.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("fa-eye", !state.showPassword);
+        icon.classList.toggle("fa-eye-slash", state.showPassword);
+      }
+    });
 
-      
-      
-      
-      
-      
+    elements.loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.form.username = elements.username.value.trim();
+      state.form.password = elements.password.value;
+      state.form.rememberMe = Boolean(elements.rememberMe?.checked);
+
+      elements.submitBtn.disabled = true;
+      elements.submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Logging in...';
+
+      const { baseUrl, siteHost, csrfToken } = getLtLoginCfg();
+      const csrfInput = elements.loginForm.querySelector('input[name="_csrf_token"]');
+      const payload = {
+        _csrf_token: csrfToken || csrfInput?.value || "",
+        username: state.form.username,
+        password: state.form.password,
+      };
+
+      try {
+        const res = await fetch(`${baseUrl}/users/login`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            ...(payload._csrf_token ? { "X-CSRF-TOKEN": payload._csrf_token } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        const { responseData, responseCategory, responseResult } = data || {};
+
+        if (String(responseCategory) === "200") {
+          showSnackbar("Login Successfully", "green");
+          const getTokenName = <?= json_encode(class_exists('ApiTokenDetails') && method_exists('ApiTokenDetails', 'tokenName') ? ApiTokenDetails::tokenName() : '') ?>;
+          if (getTokenName && responseData?.[getTokenName]) {
+            localStorage.setItem(getTokenName, responseData[getTokenName]);
+          }
+          if (state.form.rememberMe) {
+            localStorage.setItem("lifetechRememberedUsername", state.form.username);
+          } else {
+            localStorage.removeItem("lifetechRememberedUsername");
+          }
+          localStorage.removeItem("siteInfo");
+          setTimeout(() => {
+            window.location.href = `${siteHost}/user-dashboard`;
+          }, 1000);
+        } else {
+          showSnackbar(`Login failed: ${responseResult || "Invalid credentials"}`, "red");
+        }
+      } catch (err) {
+        showSnackbar(`Login error: ${err.message || "Something went wrong"}`, "red");
+      } finally {
+        elements.submitBtn.disabled = false;
+        elements.submitBtn.innerHTML = '<span>Sign In to Workspace</span><i class="fa-solid fa-arrow-right text-xs"></i>';
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>

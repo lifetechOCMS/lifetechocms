@@ -1,0 +1,408 @@
+
+      :root {
+        --font-sans: "Inter", sans-serif;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--lt-bg);
+        color: var(--lt-text);
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .font-display {
+        font-family: var(--font-display);
+      }
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      /* Theme Toggle Icon Visibility (immune to FontAwesome display rules) */
+      [data-theme="dark"] .lt-show-light,
+      :root:not([data-theme="light"]) .lt-show-light {
+        display: none !important;
+      }
+      [data-theme="light"] .lt-show-dark {
+        display: none !important;
+      }
+
+      /* Guaranteed Light/Dark Surface & Text Support for ThemeLifetechFrameless */
+      [data-theme="dark"] body {
+        background-color: #0f172a !important;
+        color: #f1f5f9 !important;
+      }
+      [data-theme="light"] body {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      [data-theme="light"] header {
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        border-color: rgba(15, 23, 42, 0.1) !important;
+      }
+      [data-theme="dark"] header {
+        background-color: rgba(15, 23, 42, 0.85) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+      }
+      [data-theme="dark"] header .text-slate-900 {
+        color: #ffffff !important;
+      }
+      [data-theme="dark"] header .text-slate-600 {
+        color: #cbd5e1 !important;
+      }
+      [data-theme="light"] footer {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        border-color: rgba(15, 23, 42, 0.1) !important;
+      }
+      [data-theme="light"] footer .text-white {
+        color: #0f172a !important;
+      }
+      [data-theme="light"] #lt-main-content .text-white,
+      [data-theme="light"] #lt-main-content [class*="text-white/"] {
+        color: #0f172a !important;
+      }
+      [data-theme="light"] #lt-main-content .text-slate-200,
+      [data-theme="light"] #lt-main-content .text-slate-300,
+      [data-theme="light"] #lt-main-content .text-slate-400,
+      [data-theme="light"] footer .text-slate-300,
+      [data-theme="light"] footer .text-slate-400 {
+        color: #475569 !important;
+      }
+      [data-theme="light"] #lt-main-content .text-cyan-300,
+      [data-theme="light"] #lt-main-content .text-cyan-400 {
+        color: #0891b2 !important;
+      }
+      [data-theme="light"] #lt-main-content .text-emerald-300,
+      [data-theme="light"] #lt-main-content .text-emerald-400 {
+        color: #059669 !important;
+      }
+      [data-theme="light"] #lt-main-content .text-indigo-300 {
+        color: #4f46e5 !important;
+      }
+      [data-theme="light"] #lt-main-content .text-sky-300 {
+        color: #0284c7 !important;
+      }
+      [data-theme="light"] #lt-main-content .text-purple-300 {
+        color: #7c3aed !important;
+      }
+      [data-theme="light"] #lt-main-content .text-amber-300 {
+        color: #b45309 !important;
+      }
+      [data-theme="light"] #lt-main-content .spotlight-card:not(#lt-react-hub-stage),
+      [data-theme="light"] #lt-main-content [class*="bg-[#0D1322]"]:not(#lt-react-hub-stage) {
+        background-color: rgba(255, 255, 255, 0.94) !important;
+        border-color: rgba(15, 23, 42, 0.1) !important;
+        box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+      }
+      [data-theme="light"] #lt-main-content [class*="bg-[#070B14]"],
+      [data-theme="light"] #lt-main-content [class*="bg-[#0F172A]"] {
+        background-color: #f1f5f9 !important;
+        border-color: rgba(15, 23, 42, 0.1) !important;
+        color: #0f172a !important;
+      }
+      [data-theme="light"] #nav-scroll-left,
+      [data-theme="light"] #nav-scroll-right {
+        background-color: #f1f5f9 !important;
+        border-color: rgba(15, 23, 42, 0.12) !important;
+        color: #334155 !important;
+      }
+      [data-theme="light"] #nav-scroll-left:hover,
+      [data-theme="light"] #nav-scroll-right:hover {
+        color: #0891b2 !important;
+        border-color: rgba(8, 145, 178, 0.4) !important;
+      }
+      [data-theme="light"] #lt-main-content [class*="bg-white/"] {
+        background-color: rgba(15, 23, 42, 0.04) !important;
+      }
+      [data-theme="light"] #lt-main-content [class*="border-white/"],
+      [data-theme="light"] footer [class*="border-white/"] {
+        border-color: rgba(15, 23, 42, 0.1) !important;
+      }
+      /* [START: Mobile App Tab Bar] */
+      #lt-mobile-tabbar,
+      [data-theme="dark"] #lt-mobile-tabbar {
+        background-color: rgba(11, 17, 32, 0.94) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 -8px 26px rgba(2, 6, 23, 0.45);
+      }
+      #lt-mobile-tabbar .lt-mob-tab {
+        color: #94a3b8;
+      }
+      #lt-mobile-tabbar .lt-mob-tab.is-active {
+        color: #22d3ee !important;
+        font-weight: 600;
+      }
+      #lt-mobile-tabbar .lt-mob-tab.is-active .lt-mob-tab-icon {
+        background-color: rgba(34, 211, 238, 0.14);
+      }
+      #lt-mobile-tabbar .lt-mob-tab.is-active .lt-mob-tab-bar {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+      [data-theme="light"] #lt-mobile-tabbar {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.07);
+      }
+      [data-theme="light"] #lt-mobile-tabbar .lt-mob-tab {
+        color: #64748b !important;
+      }
+      [data-theme="light"] #lt-mobile-tabbar .lt-mob-tab.is-active {
+        color: #0891b2 !important;
+        font-weight: 600;
+      }
+      [data-theme="light"] #lt-mobile-tabbar .lt-mob-tab.is-active .lt-mob-tab-icon {
+        background-color: rgba(8, 145, 178, 0.12);
+      }
+      [data-theme="light"] #mobile-panel {
+        background-color: rgba(255, 255, 255, 0.96) !important;
+        border-color: rgba(15, 23, 42, 0.12) !important;
+        color: #0f172a !important;
+      }
+      [data-theme="light"] #mobile-panel .text-white,
+      [data-theme="light"] #mobile-panel .text-slate-200 {
+        color: #334155 !important;
+      }
+      /* [END: Mobile App Tab Bar] */
+      [data-theme="light"] #lt-main-content pre#api-code-block,
+      [data-theme="light"] #lt-main-content pre#api-response-block {
+        background-color: #0f172a !important;
+        border-color: rgba(15, 23, 42, 0.2) !important;
+      }
+      [data-theme="light"] #lt-main-content pre#api-code-block {
+        color: #a5f3fc !important;
+      }
+      [data-theme="light"] #lt-main-content pre#api-response-block {
+        color: #6ee7b7 !important;
+      }
+      .lt-edge-fade-l {
+        background: linear-gradient(to right, var(--lt-bg), transparent);
+      }
+      .lt-edge-fade-r {
+        background: linear-gradient(to left, var(--lt-bg), transparent);
+      }
+      .lt-surface-fade-l {
+        background: linear-gradient(to right, var(--lt-surface), transparent);
+      }
+      .lt-surface-fade-r {
+        background: linear-gradient(to left, var(--lt-surface), transparent);
+      }
+      /* Light Mode styling for Hero Stage & code terminals */
+      [data-theme="light"] pre,
+      [data-theme="light"] #lt-main-content .bg-cyan-400,
+      [data-theme="light"] #lt-main-content .bg-cyan-500 {
+        color: revert-layer;
+      }
+      [data-theme="light"] #lt-react-hub-stage {
+        background-color: #334155 !important;
+        border-color: rgba(71, 85, 105, 0.75) !important;
+        color: #f8fafc !important;
+        box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.22) !important;
+      }
+      [data-theme="light"] #lt-react-hub-stage [class*="bg-[#070B14]"],
+      [data-theme="light"] #lt-react-hub-stage [class*="bg-[#0D1322]"] {
+        background-color: #1e293b !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        color: #f8fafc !important;
+      }
+      [data-theme="light"] #lt-react-hub-stage .text-white {
+        color: #ffffff !important;
+      }
+      [data-theme="light"] #lt-react-hub-stage .text-slate-300,
+      [data-theme="light"] #lt-react-hub-stage .text-slate-400 {
+        color: #cbd5e1 !important;
+      }
+      [data-theme="light"] #lt-react-hub-stage .text-cyan-300,
+      [data-theme="light"] #lt-react-hub-stage .text-cyan-400 {
+        color: #22d3ee !important;
+      }
+      [data-theme="light"] #lt-react-hub-stage .text-cyan-300 {
+        color: #67e8f9 !important;
+      }
+
+      /* Architectural Dot-Grid Canvas */
+      .bg-tech-grid {
+        background-image: radial-gradient(
+          rgba(56, 189, 248, 0.24) 1px,
+          transparent 1px
+        );
+        background-size: 26px 26px;
+      }
+
+      /* Cursor Spotlight Border Effect */
+      .spotlight-card {
+        position: relative;
+        background: var(--lt-surface);
+        border: 1px solid var(--lt-border);
+        transition:
+          border-color 0.3s ease,
+          transform 0.25s ease,
+          background-color 0.25s ease;
+      }
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: radial-gradient(
+          420px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+          rgba(34, 211, 238, 0.45),
+          transparent 65%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      @media (hover: hover) {
+        .spotlight-card:hover::before {
+          opacity: 1;
+        }
+        .spotlight-card:hover {
+          border-color: rgba(34, 211, 238, 0.28);
+        }
+      }
+
+      /* Skeleton Shimmer */
+      @keyframes shimmer {
+        100% {
+          transform: translateX(100%);
+        }
+      }
+      .skeleton-shimmer {
+        position: relative;
+        overflow: hidden;
+      }
+      .skeleton-shimmer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.06),
+          transparent
+        );
+        animation: shimmer 1.6s infinite;
+      }
+
+      /* Ambient Background Glow Drift */
+      @keyframes ambient-glow {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.75;
+        }
+        50% {
+          transform: translate3d(0, 14px, 0) scale(1.06);
+          opacity: 1;
+        }
+      }
+      .animate-ambient-glow {
+        animation: ambient-glow 9s ease-in-out infinite;
+      }
+      .animate-ambient-glow-delayed {
+        animation: ambient-glow 11s ease-in-out 2.5s infinite;
+      }
+
+      /* Hero Entrance Fallback (works even without GSAP CDN) */
+      @keyframes lt-hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .lt-hero-css-anim {
+        animation: lt-hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Hide scrollbar for adaptive horizontal nav */
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Subtle Ambient Grid Drift & Pulse for All Sections */
+      @keyframes lt-grid-breathe {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          opacity: 1;
+          transform: translate3d(12px, 12px, 0);
+        }
+      }
+      .bg-tech-grid {
+        animation: lt-grid-breathe 10s ease-in-out infinite;
+      }
+
+      /* Opposing Marquee Animations for Contributors */
+      @keyframes lt-marquee-rtl {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes lt-marquee-ltr {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .animate-marquee-rtl {
+        animation: lt-marquee-rtl 34s linear infinite;
+      }
+      .animate-marquee-ltr {
+        animation: lt-marquee-ltr 34s linear infinite;
+      }
+      .marquee-group:hover .animate-marquee-rtl,
+      .marquee-group:hover .animate-marquee-ltr {
+        animation-play-state: paused;
+      }
+
+      /* Ecosystem Links Marquee Animation */
+      @keyframes lt-infinite-scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      .animate-infinite-scroll {
+        animation: lt-infinite-scroll 28s linear infinite;
+      }
+      .pause-on-hover:hover .animate-infinite-scroll {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .skeleton-shimmer::after,
+        .animate-ambient-glow,
+        .animate-ambient-glow-delayed,
+        .lt-hero-css-anim,
+        .bg-tech-grid,
+        .animate-marquee-rtl,
+        .animate-marquee-ltr,
+        .animate-infinite-scroll {
+          animation: none !important;
+        }
+      }

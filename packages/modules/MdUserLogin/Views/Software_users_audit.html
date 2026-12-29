@@ -1,0 +1,184 @@
+<script src="<?= ltPluginPath() ?>/PlgMyTailwind/Services/tailwind_4_cdn.js"></script>
+
+<div class="max-w-6xl mx-auto my-8 px-4">
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-slate-50 border-b border-slate-200">
+            <div>
+                <h5 class="text-lg font-semibold text-slate-800">Software Users Audit</h5>
+                <p class="text-xs text-slate-500 mt-0.5">Active installations and update ping history</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 text-xs text-slate-600">
+                    <label for="rowsPerPage">Show</label>
+                    <select id="rowsPerPage" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <button id="btnRefreshUsers" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer">
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-slate-600" id="softwareUsersTable">
+                <thead class="text-xs uppercase bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr>
+                        <th class="px-6 py-3 font-semibold">SN</th>
+                        <th class="px-6 py-3 font-semibold">App ID</th>
+                        <th class="px-6 py-3 font-semibold">Last Updated</th>
+                        <th class="px-6 py-3 font-semibold">Created At</th>
+                    </tr>
+                </thead>
+                <tbody id="softwareUsersBody" class="divide-y divide-slate-100">
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-slate-400">Loading records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-3.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600">
+            <div id="paginationInfo">Showing 0 to 0 of 0 entries</div>
+            <div class="inline-flex items-center gap-1.5">
+                <button id="btnPrevPage" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors">
+                    Previous
+                </button>
+                <span id="pageIndicator" class="px-3 py-1.5 font-semibold text-slate-700">Page 1 of 1</span>
+                <button id="btnNextPage" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors">
+                    Next
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php ltImport('MdLt', 'LtGlobalConfig.js') ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tbody = document.getElementById('softwareUsersBody');
+    const refreshBtn = document.getElementById('btnRefreshUsers');
+    const rowsPerPageSelect = document.getElementById('rowsPerPage');
+    const paginationInfo = document.getElementById('paginationInfo');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const btnPrevPage = document.getElementById('btnPrevPage');
+    const btnNextPage = document.getElementById('btnNextPage');
+
+    const API_URL = `${window.LT_CONFIG?.baseUrl}/software-users/audit`;
+    const token = window.LT_CONFIG?.token;
+
+    let allUsers = [];
+    let currentPage = 1;
+    let rowsPerPage = parseInt(rowsPerPageSelect.value, 10);
+
+    async function fetchSoftwareUsers() {
+        tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400">Loading records...</td></tr>';
+
+        try {
+            const headers = {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            };
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
+            const response = await fetch(API_URL, {
+                method: 'GET',
+                headers
+            });
+            
+            const {responseResult, responseData, responseCategory} = await response.json();
+            if(responseCategory == '200'){
+                allUsers = Array.isArray(responseData) ? responseData : [];
+            }
+
+            currentPage = 1;
+            renderTablePage();
+
+        } catch (error) {
+            console.error('Error fetching software users:', error);
+            tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-red-500 font-medium">Failed to load software users.</td></tr>';
+            updatePaginationControls(0, 0, 0, 1);
+        }
+    }
+
+    function renderTablePage() {
+        const totalRows = allUsers.length;
+
+        if (totalRows === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400">No software users found.</td></tr>';
+            updatePaginationControls(0, 0, 0, 1);
+            return;
+        }
+
+        const totalPages = Math.ceil(totalRows / rowsPerPage);
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIndex = (currentPage - 1) * rowsPerPage;
+        const endIndex = Math.min(startIndex + rowsPerPage, totalRows);
+        const pageSlice = allUsers.slice(startIndex, endIndex);
+
+        tbody.innerHTML = pageSlice.map((user, idx) => `
+            <tr class="hover:bg-slate-50 transition-colors">
+                <td class="px-6 py-3.5 font-medium text-slate-500">${startIndex + idx + 1}</td>
+                <td class="px-6 py-3.5 font-semibold text-slate-800">${escapeHtml(user.app_id)}</td>
+                <td class="px-6 py-3.5 text-slate-600">${escapeHtml(user.last_updated)}</td>
+                <td class="px-6 py-3.5 text-slate-500">${escapeHtml(user.created_at)}</td>
+            </tr>
+        `).join('');
+
+        updatePaginationControls(startIndex + 1, endIndex, totalRows, totalPages);
+    }
+
+    function updatePaginationControls(start, end, total, totalPages) {
+        paginationInfo.textContent = total === 0
+            ? 'Showing 0 to 0 of 0 entries'
+            : `Showing ${start} to ${end} of ${total} entries`;
+
+        pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+        btnPrevPage.disabled = currentPage <= 1 || total === 0;
+        btnNextPage.disabled = currentPage >= totalPages || total === 0;
+    }
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    rowsPerPageSelect.addEventListener('change', () => {
+        rowsPerPage = parseInt(rowsPerPageSelect.value, 10);
+        currentPage = 1;
+        renderTablePage();
+    });
+
+    btnPrevPage.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            renderTablePage();
+        }
+    });
+
+    btnNextPage.addEventListener('click', () => {
+        const totalPages = Math.ceil(allUsers.length / rowsPerPage);
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderTablePage();
+        }
+    });
+
+    refreshBtn.addEventListener('click', fetchSoftwareUsers);
+    fetchSoftwareUsers();
+});
+</script>

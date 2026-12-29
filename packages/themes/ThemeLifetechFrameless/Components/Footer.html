@@ -1,3 +1,4 @@
+<?php use Lt\Modules\MdLt\Services\LtSession ?>
 <!-- Components/Footer.html -->
 <footer class="border-t border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0D1322]/70 py-12 mt-12 transition-colors">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -108,33 +109,83 @@
   </div>
 </footer>
 
-<!-- Mobile Bottom Quick-Action Dock (< 768px) -->
+<!-- [START: Mobile App Tab Bar] -->
+<?php $ltIsLoggedIn = class_exists(LtSession::class) && !empty(LtSession::get('ltUid')); ?>
+<!-- Native Mobile Bottom App Tab Bar (< 768px) -->
 <nav
+  id="lt-mobile-tabbar"
   aria-label="Mobile quick navigation"
-  class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#0D1322]/95 border border-white/15 backdrop-blur-xl px-2 py-1.5 grid grid-cols-4 gap-1 shadow-2xl"
+  style="padding-bottom: max(0.35rem, env(safe-area-inset-bottom));"
+  class="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl select-none"
 >
-  <a
-    href="#top"
-    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-cyan-300 font-medium"
-  >
-    <i class="fa-solid fa-house text-sm mb-0.5"></i>Hub
-  </a>
-  <a
-    href="#why-us"
-    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
-  >
-    <i class="fa-solid fa-cubes text-sm mb-0.5"></i>Packages
-  </a>
-  <a
-    href="#api-workbench"
-    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
-  >
-    <i class="fa-solid fa-code text-sm mb-0.5"></i>API
-  </a>
-  <a
-    href="#services-pulse"
-    class="flex flex-col items-center justify-center py-1.5 text-[11px] text-slate-300 hover:text-white"
-  >
-    <i class="fa-solid fa-bolt text-sm mb-0.5"></i>Feed
-  </a>
+  <div class="grid grid-cols-5 gap-0.5 px-1.5 pt-1">
+    <a
+      href="#"
+      data-route="/"
+      data-tab-key="home"
+      class="lt-mob-tab relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl text-[10.5px] font-medium tracking-tight active:scale-90 transition-all duration-150"
+    >
+      <span class="lt-mob-tab-bar pointer-events-none absolute top-0 w-7 h-[2.5px] rounded-b-full bg-gradient-to-r from-cyan-400 to-indigo-500 opacity-0 scale-x-50 transition-all duration-200"></span>
+      <span class="lt-mob-tab-icon relative flex items-center justify-center w-8 h-6 rounded-full transition-colors duration-200">
+        <i class="fa-solid fa-house text-[15px]"></i>
+      </span>
+      <span class="mt-0.5 leading-none truncate max-w-full px-0.5">Home</span>
+    </a>
+
+    <a
+      href="#"
+      data-route="/community/products"
+      data-tab-key="products"
+      class="lt-mob-tab relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl text-[10.5px] font-medium tracking-tight active:scale-90 transition-all duration-150"
+    >
+      <span class="lt-mob-tab-bar pointer-events-none absolute top-0 w-7 h-[2.5px] rounded-b-full bg-gradient-to-r from-cyan-400 to-indigo-500 opacity-0 scale-x-50 transition-all duration-200"></span>
+      <span class="lt-mob-tab-icon relative flex items-center justify-center w-8 h-6 rounded-full transition-colors duration-200">
+        <i class="fa-solid fa-cubes text-[15px]"></i>
+      </span>
+      <span class="mt-0.5 leading-none truncate max-w-full px-0.5">Products</span>
+    </a>
+
+    <a
+      href="#"
+      data-route="/docs"
+      data-tab-key="docs"
+      class="lt-mob-tab relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl text-[10.5px] font-medium tracking-tight active:scale-90 transition-all duration-150"
+    >
+      <span class="lt-mob-tab-bar pointer-events-none absolute top-0 w-7 h-[2.5px] rounded-b-full bg-gradient-to-r from-cyan-400 to-indigo-500 opacity-0 scale-x-50 transition-all duration-200"></span>
+      <span class="lt-mob-tab-icon relative flex items-center justify-center w-8 h-6 rounded-full transition-colors duration-200">
+        <i class="fa-solid fa-book-open text-[15px]"></i>
+      </span>
+      <span class="mt-0.5 leading-none truncate max-w-full px-0.5">Docs</span>
+    </a>
+
+    <a
+      href="#"
+      data-route="/download"
+      data-tab-key="releases"
+      class="lt-mob-tab relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl text-[10.5px] font-medium tracking-tight active:scale-90 transition-all duration-150"
+    >
+      <span class="lt-mob-tab-bar pointer-events-none absolute top-0 w-7 h-[2.5px] rounded-b-full bg-gradient-to-r from-cyan-400 to-indigo-500 opacity-0 scale-x-50 transition-all duration-200"></span>
+      <span class="lt-mob-tab-icon relative flex items-center justify-center w-8 h-6 rounded-full transition-colors duration-200">
+        <i class="fa-solid fa-cloud-arrow-down text-[15px]"></i>
+      </span>
+      <span class="mt-0.5 leading-none truncate max-w-full px-0.5">Releases</span>
+    </a>
+
+    <a
+      href="#"
+      data-route="<?= $ltIsLoggedIn ? '/user-dashboard' : '/sign-in' ?>"
+      data-tab-key="profile"
+      class="lt-mob-tab relative flex flex-col items-center justify-center min-h-[52px] py-1 rounded-xl text-[10.5px] font-medium tracking-tight active:scale-90 transition-all duration-150"
+    >
+      <span class="lt-mob-tab-bar pointer-events-none absolute top-0 w-7 h-[2.5px] rounded-b-full bg-gradient-to-r from-cyan-400 to-indigo-500 opacity-0 scale-x-50 transition-all duration-200"></span>
+      <span class="lt-mob-tab-icon relative flex items-center justify-center w-8 h-6 rounded-full transition-colors duration-200">
+        <i class="fa-solid fa-circle-user text-[15px]"></i>
+        <?php if ($ltIsLoggedIn): ?>
+          <span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#0B1120]"></span>
+        <?php endif; ?>
+      </span>
+      <span class="mt-0.5 leading-none truncate max-w-full px-0.5"><?= $ltIsLoggedIn ? 'Profile' : 'Sign In' ?></span>
+    </a>
+  </div>
 </nav>
+<!-- [END: Mobile App Tab Bar] -->

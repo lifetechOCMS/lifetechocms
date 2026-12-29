@@ -1,0 +1,47 @@
+﻿<!-- Views/Announcement.html -->
+<section
+  id="lt-announcement-banner"
+  aria-label="Release Announcement"
+  class="pb-2 sm:pb-5 container mx-auto px-4 sm:px-6 lg:px-8"
+>
+  <div
+    class="spotlight-card relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-[#0F172A]/85 dark:bg-[#1E293B]/85 px-4 py-4 sm:px-6 sm:py-5 shadow-lg shadow-cyan-500/5"
+  >
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+        <div
+          class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0"
+        >
+          <i class="fa-solid fa-bullhorn text-sm"></i>
+        </div>
+
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Upcoming Release
+            </span>
+            <span class="font-display font-bold text-sm sm:text-base text-white">
+              v2.8.x :: Frameless &rarr; A Framework Without Boundaries.
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            The next evolution of <strong class="text-cyan-400 font-semibold">LifeTechOCMS</strong> is set for release in <span class="font-mono text-amber-300">mid-January 2027</span>. Stay tuned!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0 self-end lg:self-center">
+        <a
+          href="<?= ltSiteUrl() ?>/download"
+          class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#070B14] font-semibold text-xs font-mono transition inline-flex items-center gap-1.5 shadow-sm shadow-cyan-500/20"
+        >
+          <span>View Releases</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

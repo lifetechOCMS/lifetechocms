@@ -5,8 +5,8 @@ A modern, frameless **Developer Hub & MarketHub** theme for **LifeTech OCMS**, b
 ## Key Features
 - **Frameless Hub Architecture**: Clean full-bleed layout with sticky navigation, mobile thumb dock, and responsive `container` sections.
 - **Dark & Light Mode (`PlgLtThemeMode`)**: No-FOUC theme switching with `localStorage` persistence (`lt_theme_mode`), `--lt-*` CSS tokens, and `[data-theme]` styling.
-- **MarketHub Contributors & Builder Profiles**: Live contributor showcase, searchable directory (`/contributors`), and public two-sided Builder Profile pages (`Lfth-builder`) linking directly to MarketHub product details.
-- **Developer Workbench & Auth Views**: Interactive API workbench (`Lfth-api-doc`), community forum, team/about views, and styled `Login`, `Register`, and `ForgotPassword` pages.
+- **MarketHub Contributors & Builder Profiles**: Live contributor showcase, searchable directory (`/contributors`), and public two-sided Builder Profile pages (`Builder`) linking directly to MarketHub product details.
+- **Developer Workbench & Auth Views**: Interactive API workbench (`ApiDoc`), community forum, team/about views, and styled `Login`, `Register`, and `ForgotPassword` pages.
 - **Offline-Ready Animations**: Smooth entrance and scroll reveals powered by `PlgMyGsap` (`GSAP 3.12.7` + `ScrollTrigger`) with reduced-motion support.
 
 ## Required Dependencies

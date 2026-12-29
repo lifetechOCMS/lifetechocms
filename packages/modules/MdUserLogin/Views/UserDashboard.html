@@ -1,123 +1,1991 @@
-<script src="<?= ltPluginPath() ?>/PlgMyTailwind/Services/tailwind_4_cdn.js"></script> 
-<link rel="stylesheet" href="<?= ltPluginPath() ?>/PlgMyFontAwesome/Services/font-awesome.css"  />
+<style>
+  /* ThemeLifeTechNew + PlgLtThemeMode scoped dashboard tokens */
+  [data-theme="dark"] #root {
+    background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.08), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.08), transparent 45%),
+                #0F172A;
+    color: #F8FAFC;
+  }
+  [data-theme="light"] #root {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 50%, #F1F5F9 100%);
+    color: #0F172A;
+  }
 
-<div class="w-2/3 mx-auto my-14 shadow-md" id="root">
-  
-  <!-- Welcome Banner -->
-  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-    <div>
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Welcome back, User! 👋</h1>
-      <p class="mt-2 text-gray-500">Here is what is happening with your account today.</p>
+  .lt-dash-card {
+    backdrop-filter: blur(16px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  [data-theme="dark"] .lt-dash-card {
+    background: rgba(30, 41, 59, 0.88);
+    border-color: rgba(71, 85, 105, 0.65);
+    box-shadow: 0 18px 40px -15px rgba(2, 6, 23, 0.45);
+  }
+  [data-theme="light"] .lt-dash-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(226, 232, 240, 0.9);
+    box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.08);
+  }
+
+  [data-theme="dark"] .lt-dash-heading { color: #F8FAFC; }
+  [data-theme="light"] .lt-dash-heading { color: #0F172A; }
+
+  [data-theme="dark"] .lt-dash-muted { color: #94A3B8; }
+  [data-theme="light"] .lt-dash-muted { color: #64748B; }
+
+  [data-theme="dark"] .lt-dash-divider { border-color: rgba(51, 65, 85, 0.65); }
+  [data-theme="light"] .lt-dash-divider { border-color: rgba(226, 232, 240, 0.85); }
+
+  [data-theme="dark"] .lt-dash-input {
+    background-color: #0F172A;
+    border-color: rgba(34, 211, 238, 0.45);
+    color: #F8FAFC;
+  }
+  [data-theme="dark"] .lt-dash-input::placeholder { color: #64748B; }
+  [data-theme="light"] .lt-dash-input {
+    background-color: #FFFFFF;
+    border-color: rgba(6, 182, 212, 0.55);
+    color: #0F172A;
+  }
+  .lt-dash-input:focus,
+  .lt-dash-input:focus-within {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22) !important;
+    outline: none !important;
+  }
+  [data-theme="light"] .lt-dash-input:autofill,
+  [data-theme="light"] .lt-dash-input:-webkit-autofill,
+  [data-theme="light"] .lt-dash-input:-webkit-autofill:hover,
+  [data-theme="light"] .lt-dash-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: #0F172A !important;
+    caret-color: #0F172A !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+  [data-theme="dark"] .lt-dash-input:autofill,
+  [data-theme="dark"] .lt-dash-input:-webkit-autofill,
+  [data-theme="dark"] .lt-dash-input:-webkit-autofill:hover,
+  [data-theme="dark"] .lt-dash-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #0F172A inset !important;
+    box-shadow: 0 0 0 1000px #0F172A inset !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #F8FAFC !important;
+    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
+  }
+
+  [data-theme="dark"] .lt-dash-btn-secondary {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #E2E8F0;
+  }
+  [data-theme="dark"] .lt-dash-btn-secondary:hover {
+    background-color: #334155;
+    color: #FFFFFF;
+  }
+  [data-theme="light"] .lt-dash-btn-secondary {
+    background-color: #FFFFFF;
+    border-color: #E2E8F0;
+    color: #334155;
+  }
+  [data-theme="light"] .lt-dash-btn-secondary:hover {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  [data-theme="dark"] .lt-dash-table-head {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(51, 65, 85, 0.7);
+    color: #94A3B8;
+  }
+  [data-theme="light"] .lt-dash-table-head {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+    color: #64748B;
+  }
+
+  [data-theme="dark"] #tableBody { color: #CBD5E1; }
+  [data-theme="dark"] #tableBody > tr { border-color: rgba(51, 65, 85, 0.55); }
+  [data-theme="dark"] #tableBody > tr:hover { background: rgba(30, 41, 59, 0.45); }
+  [data-theme="light"] #tableBody { color: #475569; }
+  [data-theme="light"] #tableBody > tr { border-color: #F1F5F9; }
+  [data-theme="light"] #tableBody > tr:hover { background: rgba(248, 250, 252, 0.9); }
+
+  [data-theme="dark"] .lt-dash-filterbar {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(51, 65, 85, 0.65);
+  }
+  [data-theme="light"] .lt-dash-filterbar {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+  }
+
+  [data-theme="dark"] .lt-dash-modal {
+    background: #1E293B;
+    border-color: #334155;
+    color: #F8FAFC;
+  }
+  [data-theme="light"] .lt-dash-modal {
+    background: #FFFFFF;
+    border-color: #E2E8F0;
+    color: #0F172A;
+  }
+
+  [data-theme="dark"] .lt-dash-modal-chrome {
+    background: #0F172A;
+    border-color: #1E293B;
+  }
+  [data-theme="light"] .lt-dash-modal-chrome {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+  }
+
+  [data-theme="dark"] #root,
+  [data-theme="dark"] .lt-dash-modal {
+    color-scheme: dark;
+  }
+  [data-theme="light"] #root,
+  [data-theme="light"] .lt-dash-modal {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] select.lt-dash-input option {
+    background-color: #0F172A;
+    color: #F8FAFC;
+  }
+  [data-theme="light"] select.lt-dash-input option {
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+
+  [data-theme="dark"] .lt-dash-dropdown {
+    background: #0F172A;
+    border-color: #334155;
+    color: #F8FAFC;
+  }
+  [data-theme="light"] .lt-dash-dropdown {
+    background: #FFFFFF;
+    border-color: #E2E8F0;
+    color: #0F172A;
+  }
+
+  [data-theme="dark"] .lt-dash-dropdown-option:hover {
+    background-color: rgba(30, 41, 59, 0.8);
+  }
+  [data-theme="light"] .lt-dash-dropdown-option:hover {
+    background-color: #F8FAFC;
+  }
+
+  [data-theme="dark"] .lt-dash-checkbox-box {
+    background-color: #0F172A;
+    border-color: #475569;
+  }
+  [data-theme="light"] .lt-dash-checkbox-box {
+    background-color: #FFFFFF;
+    border-color: #CBD5E1;
+  }
+
+  [data-theme="dark"] .lt-dash-chip {
+    background-color: rgba(6, 182, 212, 0.14);
+    color: #67E8F9;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  [data-theme="light"] .lt-dash-chip {
+    background-color: #ECFEFF;
+    color: #0E7490;
+    border: 1px solid #A5F3FC;
+  }
+
+  [data-theme="dark"] .swal2-popup {
+    background: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 1px solid #334155 !important;
+  }
+  [data-theme="dark"] .swal2-title,
+  [data-theme="dark"] .swal2-html-container {
+    color: #E2E8F0 !important;
+  }
+
+  /* Icon toggle visibility (overrides FontAwesome display:inline-block) */
+  [data-theme="dark"] .lt-show-light { display: none !important; }
+  [data-theme="light"] .lt-show-dark { display: none !important; }
+</style>
+
+<div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-200" id="root">
+  <div class="container mx-auto space-y-6">
+    
+    <!-- Header / Welcome Banner -->
+    <div class="lt-dash-card flex flex-col lg:flex-row lg:items-center lg:justify-between rounded-3xl border p-6 sm:p-8 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          MarketHub Workspace
+        </div>
+        <h1 class="lt-dash-heading text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Welcome back, <span class="text-cyan-500" id="username">User 👋</span>
+        </h1>
+        <p class="lt-dash-muted text-sm mt-1">Manage your modules, themes, plugins, and MarketHub contributor profile.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" data-lt-theme-toggle aria-label="Toggle color theme" title="Toggle Dark / Light Mode"
+          class="lt-dash-btn-secondary inline-flex items-center justify-center w-10 h-10 rounded-xl border text-sm transition cursor-pointer">
+          <i class="fas fa-sun lt-show-dark text-amber-400"></i>
+          <i class="fas fa-moon lt-show-light text-indigo-600"></i>
+        </button>
+        <button type="button" id="openProfileModalBtn"
+          class="lt-dash-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-medium text-sm transition cursor-pointer">
+          <i class="fas fa-user-cog text-cyan-500"></i>
+          <span>Edit Profile</span>
+        </button>
+        <button type="button" id="openPasswordModalBtn"
+          class="lt-dash-btn-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-medium text-sm transition cursor-pointer">
+          <i class="fas fa-key text-amber-500"></i>
+          <span>Change Password</span>
+        </button>
+        <button type="button" id="userLogoutBtn"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/50 font-medium text-sm transition">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Sign Out</span>
+        </button>
+        <button id="addProductBtn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:from-cyan-400 hover:to-indigo-500 transition-all duration-200 cursor-pointer">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+          Add New Product
+        </button>
+      </div>
     </div>
-    <div class="flex gap-3 w-full md:w-auto">
-      <!--<button class="w-full md:w-auto bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium py-2.5 px-5 rounded-xl transition-colors shadow-sm">-->
-      <!--  View Reports-->
-      <!--</button>-->
-      <button class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-xl transition-colors shadow-sm">
-        View Reports
+
+    <!-- Developer Profile & Contributor Tier + Engagement Strip -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Developer Profile & Tier Card -->
+      <div class="lt-dash-card lg:col-span-7 rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="flex items-start gap-4 min-w-0">
+          <div class="relative shrink-0">
+            <img id="profileAvatarImg" src="" alt="Developer avatar" class="hidden w-14 h-14 rounded-2xl object-cover border border-cyan-500/30" />
+            <div id="profileAvatarFallback" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white font-bold text-lg flex items-center justify-center shadow-md">U</div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="lt-dash-heading text-base font-bold truncate" id="profileDisplayName">Developer</h2>
+              <span id="contributorTierBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                <i class="fas fa-award text-[10px]"></i> Newcomer
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">
+              <p class="text-xs text-cyan-500 font-mono truncate" id="profileGithubHandle">@github-not-set</p>
+              <p class="lt-dash-muted text-xs truncate hidden" id="profilePhoneText"></p>
+            </div>
+            <p class="lt-dash-muted text-xs mt-1.5 line-clamp-2" id="profileBioText">Add a short developer bio and GitHub username in Edit Profile.</p>
+          </div>
+        </div>
+        <div class="sm:w-52 shrink-0">
+          <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+            <span class="lt-dash-muted">Tier Progress</span>
+            <span class="text-cyan-500" id="contributorTierHint">0 / 1 to Builder</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-700/30 overflow-hidden">
+            <div id="contributorTierProgress" class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Engagement Stats -->
+      <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+        <div class="lt-dash-card rounded-2xl border p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Views</span>
+            <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center"><i class="fas fa-eye text-xs"></i></span>
+          </div>
+          <h3 class="lt-dash-heading text-xl font-bold mt-2" id="stat-views">0</h3>
+        </div>
+        <div class="lt-dash-card rounded-2xl border p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Downloads</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fas fa-download text-xs"></i></span>
+          </div>
+          <h3 class="lt-dash-heading text-xl font-bold mt-2" id="stat-downloads">0</h3>
+        </div>
+        <div class="lt-dash-card rounded-2xl border p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">GH Stars</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center"><i class="fas fa-star text-xs"></i></span>
+          </div>
+          <h3 class="lt-dash-heading text-xl font-bold mt-2" id="stat-stars">0</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Total</p>
+          <h3 class="lt-dash-heading text-xl font-bold mt-1" id="stat-total">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+          <i class="fas fa-boxes text-lg"></i>
+        </div>
+      </div>
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Approved</p>
+          <h3 class="text-xl font-bold text-emerald-500 mt-1" id="stat-approved">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+          <i class="fas fa-check-circle text-lg"></i>
+        </div>
+      </div>
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Review</p>
+          <h3 class="text-xl font-bold text-amber-500 mt-1" id="stat-review">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+          <i class="fas fa-clock text-lg"></i>
+        </div>
+      </div>
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Design</p>
+          <h3 class="text-xl font-bold text-blue-500 mt-1" id="stat-design">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+          <i class="fas fa-paint-brush text-lg"></i>
+        </div>
+      </div>
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Completed</p>
+          <h3 class="text-xl font-bold text-purple-500 mt-1" id="stat-completed">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+          <i class="fas fa-flag-checkered text-lg"></i>
+        </div>
+      </div>
+      <div class="lt-dash-card rounded-2xl p-5 border flex items-center justify-between">
+        <div>
+          <p class="lt-dash-muted text-[11px] font-semibold uppercase tracking-wider">Rejected</p>
+          <h3 class="text-xl font-bold text-rose-500 mt-1" id="stat-rejected">0</h3>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+          <i class="fas fa-times-circle text-lg"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table Section with Controls -->
+    <div class="lt-dash-card rounded-3xl border overflow-hidden">
+      <div class="lt-dash-divider p-6 sm:p-8 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="lt-dash-heading text-xl font-bold">Your Products</h2>
+          <p class="lt-dash-muted text-sm mt-0.5">Manage modules, themes, and plugins.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative">
+            <input type="text" id="searchInput" placeholder="Search products..." class="lt-dash-input pl-10 pr-4 py-2 rounded-xl border text-sm focus:ring-2 focus:ring-cyan-500 focus:outline-none w-full sm:w-64">
+            <i class="fas fa-search absolute left-3.5 top-3 lt-dash-muted"></i>
+          </div>
+          <select id="entriesPerPageSelect" class="lt-dash-input border rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <option value="5">5 per page</option>
+            <option value="10" selected>10 per page</option>
+            <option value="25">25 per page</option>
+            <option value="50">50 per page</option>
+          </select>
+          <button id="toggleFiltersBtn" class="lt-dash-btn-secondary p-2.5 rounded-xl border transition cursor-pointer" title="Toggle Filters"><i class="fas fa-filter"></i></button>
+        </div>
+      </div>
+
+      <!-- Advanced Filters Drawer -->
+      <div id="filterBar" class="lt-dash-filterbar hidden p-6 border-b">
+         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+           <div>
+             <label for="filterType" class="lt-dash-muted block text-xs font-semibold uppercase tracking-wider mb-1.5">Product Type</label>
+             <select id="filterType" class="lt-dash-input w-full rounded-xl border px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+               <option value="all">All Types</option>
+               <option value="module">Module</option>
+               <option value="theme">Theme</option>
+               <option value="plugin">Plugin</option>
+             </select>
+           </div>
+           <div>
+             <label for="filterApproval" class="lt-dash-muted block text-xs font-semibold uppercase tracking-wider mb-1.5">Approval Status</label>
+             <select id="filterApproval" class="lt-dash-input w-full rounded-xl border px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+               <option value="all">All Statuses</option>
+               <option value="approved">Approved</option>
+               <option value="review">Under Review</option>
+               <option value="rejected">Rejected</option>
+             </select>
+           </div>
+           <div class="flex items-center">
+             <button id="clearFiltersBtn" class="px-4 py-2 text-sm font-medium text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-xl hover:bg-rose-500/20 transition cursor-pointer">Clear Filters</button>
+           </div>
+         </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="lt-dash-table-head border-b text-xs font-semibold uppercase tracking-wider">
+              <th class="py-4 px-6">SN</th>
+              <th class="py-4 px-6">Product</th>
+              <th class="py-4 px-6">Type</th>
+              <th class="py-4 px-6">Categories</th>
+              <th class="py-4 px-6">Core Ver.</th>
+              <th class="py-4 px-6">Approval</th>
+              <th class="py-4 px-6">Design Status</th>
+              <th class="py-4 px-6 text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y text-sm">
+            <tr><td colspan="8" class="py-8 text-center lt-dash-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading products...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="lt-dash-divider p-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="lt-dash-muted text-sm" id="tableInfo">Showing 0 to 0 of 0 entries</div>
+        <div class="flex items-center gap-1" id="paginationNav">
+          <!-- Dynamically inserted -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal / Drawer -->
+<div id="sectionDrawer" class="fixed inset-0 z-50 flex hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 transition-all">
+  
+  <!-- Modal Window Container -->
+  <div class="lt-dash-modal flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl shadow-2xl border animate-in fade-in zoom-in-95 duration-200">
+    
+    <!-- Clean Slate Header -->
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-b px-6 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-500 border border-cyan-500/25 shadow-sm">
+          <i class="fas fa-cube text-base"></i>
+        </div>
+        <div>
+          <h2 class="lt-dash-heading text-lg font-bold leading-tight" id="modalLabel">New Product</h2>
+          <p class="lt-dash-muted text-xs font-medium">Configure and register a module, theme, or plugin</p>
+        </div>
+      </div>
+
+      <button type="button" class="lt-dash-muted h-8 w-8 rounded-lg flex items-center justify-center hover:bg-slate-500/15 transition cursor-pointer" id="closeDrawerBtn" aria-label="Close modal">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Form Body -->
+    <form id="productForm" class="flex-1 overflow-y-auto p-6 space-y-6">
+      
+      <!-- Section 1: Basic Information -->
+      <div class="space-y-4">
+        <h3 class="lt-dash-muted text-xs font-bold uppercase tracking-wider">Basic Information</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div>
+            <label for="productName" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Product Name <span class="text-rose-500">*</span></label>
+            <input type="text" name="productName" id="productName" placeholder="e.g. MdBook" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" required />
+          </div>
+
+          <div>
+            <label for="productTitle" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Product Title <span class="text-rose-500">*</span></label>
+            <input type="text" name="productTitle" id="productTitle" placeholder="e.g. Book Management Module" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" required />
+          </div>
+
+          <div>
+            <label for="productTypeSelect" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Product Type</label>
+            <div class="relative">
+              <select name="productType" id="productTypeSelect" class="lt-dash-input w-full appearance-none rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm">
+                <option value="">-- Select Product Type --</option>
+                <option value="module">Module</option>
+                <option value="theme">Theme</option>
+                <option value="plugin">Plugin</option>
+              </select>
+              <i class="fas fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs lt-dash-muted"></i>
+            </div>
+          </div>
+
+          <div>
+            <label for="supportedCoreVersion" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Supported Core Version</label>
+            <div class="relative">
+              <select name="supportedCoreVersion" id="supportedCoreVersion" class="lt-dash-input w-full appearance-none rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm">
+                <option value="">-- Select Version --</option>
+                    <option value="2.8.1">2.8.1</option>
+                    <option value="2.8.0">2.8.0</option>
+                    <option value="2.7.9">2.7.9</option>
+                    <option value="2.7.0">2.7.0</option>
+              </select>
+              <i class="fas fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs lt-dash-muted"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Repository & Integrations -->
+      <div class="space-y-4 pt-2">
+        <h3 class="lt-dash-muted text-xs font-bold uppercase tracking-wider">Source & Demo Links</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div>
+            <label for="githubUrl" class="lt-dash-heading mb-1.5 block text-xs font-semibold">GitHub URL <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <i class="fab fa-github absolute left-3.5 top-1/2 -translate-y-1/2 lt-dash-muted text-sm"></i>
+              <input type="url" name="githubUrl" pattern="https://.*" id="githubUrl" placeholder="https://github.com/..." class="lt-dash-input w-full rounded-xl border pl-9 pr-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="demoLink" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Demo Link</label>
+            <div class="relative">
+              <i class="fas fa-arrow-up-right-from-square absolute left-3.5 top-1/2 -translate-y-1/2 lt-dash-muted text-xs"></i>
+              <input type="url" name="demoLink" pattern="https://.*" id="demoLink" placeholder="https://www.demo.com" class="lt-dash-input w-full rounded-xl border pl-9 pr-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" />
+            </div>
+          </div>
+
+          <!-- Webhook Sync Banner -->
+          <div class="lt-dash-modal-chrome col-span-1 md:col-span-2 rounded-2xl border p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="githubToken" class="lt-dash-heading text-xs font-semibold flex items-center gap-1.5">
+                <i class="fas fa-bolt text-cyan-500 text-xs"></i> Auto-Sync Personal Access Token
+                <span class="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-500">Optional</span>
+              </label>
+              <a href="https://github.com/settings/tokens/new?scopes=admin:repo_hook&description=LifeTech+Marketplace+Auto-Sync" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-cyan-500 hover:text-cyan-400 transition inline-flex items-center gap-1">
+                Generate Token <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <p class="lt-dash-muted text-xs mb-3 leading-relaxed">
+              Personal Access Token (PAT) with <code class="px-1.5 py-0.5 rounded bg-slate-500/15 text-[11px] font-mono">admin:repo_hook</code> permission. Used once to configure releases and is never stored permanently.
+            </p>
+            <input type="password" name="githubToken" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono placeholder:font-sans transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Taxonomy & Dependencies -->
+      <div class="space-y-4 pt-2">
+        <h3 class="lt-dash-muted text-xs font-bold uppercase tracking-wider">Classification & Dependencies</h3>
+        <div class="grid grid-cols-1 gap-4">
+
+          <!-- Multi-Select Category Component -->
+          <div class="relative w-full" id="multiSelectContainer">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="lt-dash-heading block text-xs font-semibold">Categories</label>
+              <span class="lt-dash-muted text-[11px] font-medium">Select multiple</span>
+            </div>
+
+            <div id="customSelectBox" class="lt-dash-input min-h-[46px] w-full rounded-xl border px-3.5 py-2 cursor-pointer flex flex-wrap gap-1.5 items-center transition shadow-sm focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-500/20">
+              <span id="selectPlaceholder" class="lt-dash-muted text-sm">Select categories...</span>
+              <div id="selectedTagsContainer" class="flex flex-wrap gap-1.5 items-center w-full empty:hidden"></div>
+            </div>
+
+            <div id="customDropdownMenu" class="lt-dash-dropdown absolute z-20 w-full mt-2 border rounded-xl shadow-xl hidden max-h-56 overflow-y-auto py-2 transition origin-top scale-95 opacity-0">
+              <div id="dropdownOptionsContainer" class="flex flex-col"></div>
+            </div>
+
+            <select name="categoryJson[]" id="categoryJson" multiple class="hidden"></select>
+          </div>
+
+          <!-- Depends On Section -->
+          <!--<div class="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4">-->
+          <!--  <details class="group">-->
+          <!--    <summary class="flex cursor-pointer list-none items-center justify-between outline-none">-->
+          <!--      <div class="flex items-center gap-2">-->
+          <!--        <span class="text-xs font-semibold text-slate-800">Dependencies</span>-->
+          <!--        <span class="rounded-full bg-slate-200/60 px-2 py-0.5 text-[10px] font-semibold text-slate-600">Optional</span>-->
+          <!--      </div>-->
+          <!--      <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-slate-400 transition group-hover:bg-slate-200/50 group-hover:text-slate-600">-->
+          <!--        <i class="fas fa-chevron-down text-xs transition-transform duration-200 group-open:-rotate-180"></i>-->
+          <!--      </span>-->
+          <!--    </summary>-->
+
+          <!--    <div class="mt-4 space-y-3 pt-2 border-t border-slate-200/60">-->
+          <!--      <input type="hidden" name="dependsOn[]" id="dependsOnData" value="[]" />-->
+
+          <!--       Add Package Controls -->
+          <!--      <div class="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-[1fr_120px_auto]">-->
+          <!--        <div>-->
+          <!--          <label for="packageSelect" class="mb-1 block text-[11px] font-medium text-slate-500">Package</label>-->
+          <!--          <select id="packageSelect" class="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 shadow-sm"></select>-->
+          <!--        </div>-->
+
+          <!--        <div>-->
+          <!--          <label for="packageVersion" class="mb-1 block text-[11px] font-medium text-slate-500">Min Version <span class="text-rose-500">*</span></label>-->
+          <!--          <input type="text" inputmode="decimal" pattern="[0-9.]*" id="packageVersion" placeholder="1.0.0"  class="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/10 shadow-sm" />-->
+          <!--        </div>-->
+
+          <!--        <button type="button" id="addPackageVersionBtn" class="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98]">-->
+          <!--          <i class="fas fa-plus text-[10px]"></i> Add-->
+          <!--        </button>-->
+          <!--      </div>-->
+
+          <!--      <div id="packagesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 empty:hidden"></div>-->
+          <!--    </div>-->
+          <!--  </details>-->
+          <!--</div>-->
+
+        </div>
+      </div>
+
+      <!-- Section 4: Details & Monetization -->
+      <div class="space-y-4 pt-2">
+        <h3 class="lt-dash-muted text-xs font-bold uppercase tracking-wider">Details & Pricing</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div>
+            <label for="productStatus" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Product Status</label>
+            <div class="relative">
+              <select name="productStatus" id="productStatus" class="lt-dash-input w-full appearance-none rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm">
+                <option value="">-- Select Status --</option>
+                <option value="completed">Completed</option>
+                <option value="under-design">Under Design</option>
+              </select>
+              <i class="fas fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs lt-dash-muted"></i>
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Publisher Support Email</label>
+            <input type="email" name="email" id="email" placeholder="publisher@domain.com" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" />
+          </div>
+
+          <div class="col-span-1 md:col-span-2">
+            <label for="shortDescription" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Short Description</label>
+            <textarea name="shortDescription" id="shortDescription" rows="3" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" placeholder="Provide a concise summary of what this product enables..."></textarea>
+          </div>
+          <div> 
+            <label for="paymentCategory" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Payment Category</label>
+            <div class="relative">
+              <select name="paymentCategory" id="paymentCategory" class="lt-dash-input w-full appearance-none rounded-xl border px-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm">
+                <option value="">-- Payment Category --</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+              </select>
+              <i class="fas fa-chevron-down pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs lt-dash-muted"></i>
+            </div>
+          </div>
+
+          <div class="hidden transition-all" id="productPriceDisplay">
+            <label for="productPrice" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Price (Naira)</label>
+            <div class="relative">
+              <span class="lt-dash-muted absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold">#</span>
+              <input type="number" min="1" step="0.01" name="productPrice" id="productPrice" placeholder="29.00" class="lt-dash-input w-full rounded-xl border pl-8 pr-3.5 py-2.5 text-sm transition focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 shadow-sm" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Modal Action Footer -->
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-t px-6 py-4">
+      <button type="button" id="cancelBtn" class="lt-dash-btn-secondary px-4 py-2.5 rounded-xl border text-xs font-semibold transition shadow-sm active:scale-[0.98] cursor-pointer">
+        Cancel
+      </button>
+
+      <!-- Hooked directly to productForm using form attribute -->
+      <button type="submit" form="productForm" id="submitBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-xs font-bold text-white shadow-sm shadow-cyan-500/20 hover:from-cyan-400 hover:to-indigo-500 transition active:scale-[0.98] inline-flex items-center gap-1.5 cursor-pointer">
+        <i class="fas fa-check"></i> Register Product
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Edit Developer Profile Modal -->
+<div id="profileModal" class="fixed inset-0 z-50 flex hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 transition-all">
+  <div class="lt-dash-modal flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl shadow-2xl border animate-in fade-in zoom-in-95 duration-200">
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-b px-6 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-500 border border-cyan-500/25">
+          <i class="fas fa-user-edit text-base"></i>
+        </div>
+        <div>
+          <h2 class="lt-dash-heading text-lg font-bold leading-tight">Edit User Profile</h2>
+          <p class="lt-dash-muted text-xs">Update your personal details, avatar (upload or URL), and MarketHub bio</p>
+        </div>
+      </div>
+      <button type="button" id="closeProfileModalBtn" class="lt-dash-muted h-8 w-8 rounded-lg flex items-center justify-center hover:bg-slate-500/15 transition cursor-pointer" aria-label="Close profile modal">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+
+    <form id="profileForm" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Avatar Upload or URL -->
+      <div class="lt-dash-modal-chrome rounded-2xl border p-4 space-y-3">
+        <div class="flex items-center gap-4">
+          <div class="shrink-0">
+            <img id="profileModalAvatarPreview" src="" alt="Avatar preview" class="hidden w-14 h-14 rounded-2xl object-cover border border-cyan-500/30" />
+            <div id="profileModalAvatarFallback" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white font-bold text-lg flex items-center justify-center">U</div>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="profileAvatarFileInput" class="lt-dash-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer">
+                <i class="fas fa-upload text-cyan-500"></i> Upload Photo
+              </label>
+              <input type="file" id="profileAvatarFileInput" accept="image/*" class="hidden" />
+              <button type="button" id="clearProfileAvatarBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-500 bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 cursor-pointer">
+                Clear
+              </button>
+              <span class="lt-dash-muted text-[11px]" id="profileAvatarFileStatus">Use either file upload or Avatar URL below</span>
+            </div>
+            <input type="url" id="profileAvatarInput" name="avatar_url" placeholder="Or paste Avatar URL (https://...)" class="lt-dash-input w-full rounded-xl border px-3.5 py-2 text-xs focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="profileFirstNameInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">First Name</label>
+          <input type="text" id="profileFirstNameInput" name="first_name" placeholder="First name" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+        </div>
+        <div>
+          <label for="profileOtherNameInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Other Name</label>
+          <input type="text" id="profileOtherNameInput" name="other_name" placeholder="Middle / other name" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+        </div>
+        <div>
+          <label for="profileSurnameInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Surname</label>
+          <input type="text" id="profileSurnameInput" name="surname" placeholder="Surname" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="profilePhoneInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Phone Number</label>
+          <input type="tel" id="profilePhoneInput" name="phoneNumber" placeholder="+234 800 000 0000" class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+        </div>
+        <div>
+          <label for="profileGithubInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">GitHub Username</label>
+          <div class="relative">
+            <span class="lt-dash-muted absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-mono">@</span>
+            <input type="text" id="profileGithubInput" name="github_username" placeholder="octocat" class="lt-dash-input w-full rounded-xl border pl-8 pr-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="profileBioInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Developer Bio</label>
+        <textarea id="profileBioInput" name="bio" rows="3" placeholder="Building modules, themes, and plugins for LifeTech OCMS..." class="lt-dash-input w-full rounded-xl border px-3.5 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"></textarea>
+      </div>
+    </form>
+
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-t px-6 py-4">
+      <button type="button" id="cancelProfileModalBtn" class="lt-dash-btn-secondary px-4 py-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer">
+        Cancel
+      </button>
+      <button type="submit" form="profileForm" id="saveProfileBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-xs font-bold text-white shadow-sm hover:from-cyan-400 hover:to-indigo-500 transition inline-flex items-center gap-1.5 cursor-pointer">
+        <i class="fas fa-save"></i> Save Profile
       </button>
     </div>
   </div>
-
-  <!-- Quick Stats Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-    <!-- Stat Card 1 -->
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
-      <div class="flex items-center text-gray-500 text-sm font-medium mb-4">
-        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg mr-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        </div>
-        Total Login
-      </div>
-      <div class="text-3xl font-bold text-gray-900">24,500</div>
-      <div class="mt-2 text-sm text-green-600 flex items-center font-medium">
-        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-        +12.5% <span class="text-gray-400 font-normal ml-1">from last month</span>
-      </div>
-    </div>
-
-    <!-- Stat Card 2 -->
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
-      <div class="flex items-center text-gray-500 text-sm font-medium mb-4">
-        <div class="p-2 bg-purple-50 text-purple-600 rounded-lg mr-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-        </div>
-        Active Users
-      </div>
-      <div class="text-3xl font-bold text-gray-900">1,234</div>
-      <div class="mt-2 text-sm text-green-600 flex items-center font-medium">
-        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-        +5.2% <span class="text-gray-400 font-normal ml-1">from last month</span>
-      </div>
-    </div>
-
-    <!-- Stat Card 3 -->
-    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
-      <div class="flex items-center text-gray-500 text-sm font-medium mb-4">
-        <div class="p-2 bg-orange-50 text-orange-600 rounded-lg mr-3">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-        </div>
-        Conversion Rate
-      </div>
-      <div class="text-3xl font-bold text-gray-900">4.8%</div>
-      <div class="mt-2 text-sm text-red-500 flex items-center font-medium">
-        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6"></path></svg>
-        -1.1% <span class="text-gray-400 font-normal ml-1">from last month</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Recent Activity Section -->
-  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-    <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-white">
-      <h3 class="text-lg font-semibold text-gray-900">Recent Activity</h3>
-      <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-800">View all</a>
-    </div>
-    <div class="divide-y divide-gray-100">
-      
-      <!-- Activity Item 1 -->
-      <div class="p-6 flex items-center hover:bg-gray-50 transition-colors">
-        <div class="h-10 w-10 rounded-full bg-gray-200 flex-shrink-0">
-          <img class="h-10 w-10 rounded-full object-cover" src="https://ui-avatars.com/api/?name=Sarah+Doe&background=random" alt="Avatar">
-        </div>
-        <div class="ml-4 flex-1">
-          <p class="text-sm font-medium text-gray-900">Sarah Doe <span class="font-normal text-gray-500">completed task</span> Update User Flow</p>
-          <p class="text-xs text-gray-400 mt-0.5">2 hours ago</p>
-        </div>
-        <div class="ml-4 flex-shrink-0">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Completed</span>
-        </div>
-      </div>
-
-      <!-- Activity Item 2 -->
-      <div class="p-6 flex items-center hover:bg-gray-50 transition-colors">
-        <div class="h-10 w-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-        </div>
-        <div class="ml-4 flex-1">
-          <p class="text-sm font-medium text-gray-900">System <span class="font-normal text-gray-500">deployed new build</span> v2.4.1</p>
-          <p class="text-xs text-gray-400 mt-0.5">5 hours ago</p>
-        </div>
-        <div class="ml-4 flex-shrink-0">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Info</span>
-        </div>
-      </div>
-
-      <!-- Activity Item 3 -->
-      <div class="p-6 flex items-center hover:bg-gray-50 transition-colors">
-        <div class="h-10 w-10 rounded-full bg-gray-200 flex-shrink-0">
-          <img class="h-10 w-10 rounded-full object-cover" src="https://ui-avatars.com/api/?name=Michael+Smith&background=random" alt="Avatar">
-        </div>
-        <div class="ml-4 flex-1">
-          <p class="text-sm font-medium text-gray-900">Michael Smith <span class="font-normal text-gray-500">left a comment on</span> Design Assets</p>
-          <p class="text-xs text-gray-400 mt-0.5">Yesterday</p>
-        </div>
-        <div class="ml-4 flex-shrink-0">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Comment</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
 </div>
+
+<!-- Change Password Modal -->
+<div id="passwordModal" class="fixed inset-0 z-50 flex hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 transition-all">
+  <div class="lt-dash-modal flex w-full max-w-md flex-col overflow-hidden rounded-2xl shadow-2xl border animate-in fade-in zoom-in-95 duration-200">
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-b px-6 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500 border border-amber-500/25">
+          <i class="fas fa-key text-base"></i>
+        </div>
+        <div>
+          <h2 class="lt-dash-heading text-lg font-bold leading-tight">Change Password</h2>
+          <p class="lt-dash-muted text-xs">Update your account password securely</p>
+        </div>
+      </div>
+      <button type="button" id="closePasswordModalBtn" class="lt-dash-muted h-8 w-8 rounded-lg flex items-center justify-center hover:bg-slate-500/15 transition cursor-pointer" aria-label="Close password modal">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+
+    <form id="passwordForm" class="p-6 space-y-4">
+      <div>
+        <label for="currentPasswordInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Old / Current Password <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <input type="password" id="currentPasswordInput" name="currentPassword" placeholder="Enter current password" required class="lt-dash-input w-full rounded-xl border pl-3.5 pr-11 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+          <button type="button" data-toggle-password="currentPasswordInput" aria-label="Show password" class="lt-dash-muted absolute inset-y-0 right-0 z-10 px-3.5 flex items-center hover:text-cyan-500 transition cursor-pointer">
+            <i class="fas fa-eye text-xs pointer-events-none"></i>
+          </button>
+        </div>
+      </div>
+      <div>
+        <label for="newPasswordInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">New Password <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <input type="password" id="newPasswordInput" name="password" placeholder="Enter new password" required class="lt-dash-input w-full rounded-xl border pl-3.5 pr-11 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+          <button type="button" data-toggle-password="newPasswordInput" aria-label="Show password" class="lt-dash-muted absolute inset-y-0 right-0 z-10 px-3.5 flex items-center hover:text-cyan-500 transition cursor-pointer">
+            <i class="fas fa-eye text-xs pointer-events-none"></i>
+          </button>
+        </div>
+      </div>
+      <div>
+        <label for="confirmPasswordInput" class="lt-dash-heading mb-1.5 block text-xs font-semibold">Confirm New Password <span class="text-rose-500">*</span></label>
+        <div class="relative">
+          <input type="password" id="confirmPasswordInput" name="confirm" placeholder="Confirm new password" required class="lt-dash-input w-full rounded-xl border pl-3.5 pr-11 py-2.5 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20" />
+          <button type="button" data-toggle-password="confirmPasswordInput" aria-label="Show password" class="lt-dash-muted absolute inset-y-0 right-0 z-10 px-3.5 flex items-center hover:text-cyan-500 transition cursor-pointer">
+            <i class="fas fa-eye text-xs pointer-events-none"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="lt-dash-modal-chrome flex items-center justify-between border-t px-6 py-4">
+      <button type="button" id="cancelPasswordModalBtn" class="lt-dash-btn-secondary px-4 py-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer">
+        Cancel
+      </button>
+      <button type="submit" form="passwordForm" id="savePasswordBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-xs font-bold text-white shadow-sm hover:from-amber-400 hover:to-orange-500 transition inline-flex items-center gap-1.5 cursor-pointer">
+        <i class="fas fa-lock"></i> Update Password
+      </button>
+    </div>
+  </div>
+</div>
+
+<?php ltImport('MdLt','LtGlobalConfig.js') ?>
+<script src="<?= ltPluginPath() ?>/PlgMySweetalert/Services/sweetalert.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+       
+
+    let availableCategories = [];
+    
+    const elements = {
+        productName: document.getElementById('productName'),
+        categoryJson: document.getElementById("categoryJson"),
+        supportedCoreVersion: document.getElementById("supportedCoreVersion"),
+        githubUrl: document.getElementById("githubUrl"),
+        paymentCategory: document.getElementById("paymentCategory"),
+        productPrice: document.getElementById("productPrice"),
+        productPriceDisplay: document.getElementById("productPriceDisplay"),
+        productStatus: document.getElementById('productStatus'),
+        githubToken: document.getElementById("githubToken"),
+        shortDescription: document.getElementById("shortDescription"),
+        productTypeSelect: document.getElementById('productTypeSelect'),
+        drawer: document.getElementById('sectionDrawer'),
+        title: document.getElementById('modalLabel'),
+        submitBtn: document.getElementById('submitBtn'),
+        tableInfo: document.getElementById('tableInfo'),
+        paginationNav: document.getElementById('paginationNav'),
+        filterBar: document.getElementById('filterBar'),
+        tableBody: document.getElementById('tableBody')
+    };
+
+    function safeLoaderOpen() {
+        try {
+            if (typeof $ !== 'undefined' && typeof fx_lifetech_button_loader_open === 'function') {
+                fx_lifetech_button_loader_open();
+            }
+        } catch (_) {}
+    }
+
+    function safeLoaderClose() {
+        try {
+            if (typeof $ !== 'undefined' && typeof fx_lifetech_button_loader_close === 'function') {
+                fx_lifetech_button_loader_close();
+            }
+        } catch (_) {}
+    }
+        
+    let products = [];
+    let search = '';
+    let filterType = 'all';
+    let filterApproval = 'all';
+    let entriesPerPage = 10;
+    let page = 1;
+    let editId = null;
+    let showFilters = false;
+                
+    // State
+    let selectedCategories = new Set(); 
+    let packageState = [];
+    
+    // DOM Elements for Categories
+    const container = document.getElementById('multiSelectContainer');
+    const selectBox = document.getElementById('customSelectBox');
+    const dropdownMenu = document.getElementById('customDropdownMenu');
+    const optionsContainer = document.getElementById('dropdownOptionsContainer');
+    const tagsContainer = document.getElementById('selectedTagsContainer');
+    const placeholder = document.getElementById('selectPlaceholder');
+    const hiddenSelect = document.getElementById('categoryJson');
+    const userLogoutBtn = document.getElementById('userLogoutBtn');
+
+    // Dashboard User Profile (populated from /products/users API response)
+    let currentUser = {};
+
+    function renderUserProfile() {
+        const firstName = currentUser?.first_name || currentUser?.firstName || '';
+        const otherName = currentUser?.other_name || currentUser?.otherName || '';
+        const surname = currentUser?.surname || '';
+        const fullNameFromParts = [firstName, otherName, surname].filter(Boolean).join(' ').trim();
+
+        const displayName = currentUser?.username
+            ? currentUser.username.charAt(0).toUpperCase() + currentUser.username.slice(1)
+            : (firstName || 'User');
+        const usernameEl = document.getElementById('username');
+        if (usernameEl) usernameEl.textContent = `${displayName} 👋`;
+
+        const profileNameEl = document.getElementById('profileDisplayName');
+        if (profileNameEl) profileNameEl.textContent = fullNameFromParts || currentUser?.fullName || currentUser?.name || displayName;
+
+        const ghUser = (currentUser?.github_username || currentUser?.githubUsername || '').replace(/^@/, '');
+        const ghEl = document.getElementById('profileGithubHandle');
+        if (ghEl) ghEl.textContent = ghUser ? `@${ghUser}` : '@github-not-set';
+
+        const phone = currentUser?.phoneNumber || currentUser?.phone_number || '';
+        const phoneEl = document.getElementById('profilePhoneText');
+        if (phoneEl) {
+            if (phone) {
+                phoneEl.textContent = `· ${phone}`;
+                phoneEl.classList.remove('hidden');
+            } else {
+                phoneEl.classList.add('hidden');
+            }
+        }
+
+        const bioEl = document.getElementById('profileBioText');
+        if (bioEl) bioEl.textContent = currentUser?.bio || 'Add a short developer bio and GitHub username in Edit Profile.';
+
+        const avatarUrl = currentUser?.avatar_url || currentUser?.avatarUrl || '';
+        const avatarImg = document.getElementById('profileAvatarImg');
+        const avatarFallback = document.getElementById('profileAvatarFallback');
+        if (avatarImg && avatarFallback) {
+            if (avatarUrl) {
+                avatarImg.src = avatarUrl;
+                avatarImg.classList.remove('hidden');
+                avatarFallback.classList.add('hidden');
+            } else {
+                avatarImg.classList.add('hidden');
+                avatarFallback.classList.remove('hidden');
+                avatarFallback.textContent = (fullNameFromParts || displayName).charAt(0).toUpperCase();
+            }
+        }
+    }
+    renderUserProfile();
+    
+    //redirection to sign out page
+    userLogoutBtn?.addEventListener('click', function(){
+      window.location.href = `${window.LT_CONFIG?.siteHostAddress}/user/logout`;
+    })
+
+    // Filter data based on search, productType, and approvalStatus
+    function filterData() {
+      return products.filter(p => {
+        const matchesSearch = !search
+            || (p.productName || '').toLowerCase().includes(search.toLowerCase())
+            || (p.shortDescription || '').toLowerCase().includes(search.toLowerCase());
+        const pType = (p.productType || '').toLowerCase();
+        const matchesType = filterType === 'all' || pType === filterType;
+        const pApproval = (p.approvalStatus || '').toLowerCase();
+        const matchesApproval = filterApproval === 'all'
+            || (filterApproval === 'review' ? (pApproval === 'review' || pApproval === 'under review') : pApproval === filterApproval);
+        return matchesSearch && matchesType && matchesApproval;
+      });
+    }
+    
+    function getCategoryName(nameStr){
+        if(!nameStr) return `<span class="lt-dash-muted italic">None</span>`;
+        let nameArr = nameStr.split(',');
+        
+        let catBadges = availableCategories
+            .filter(c => nameArr.includes(String(c.ltId)))
+            .map(cat => `<span class="lt-dash-chip inline-flex items-center px-2 py-0.5 rounded text-xs font-medium mr-1 mb-1">${cat.categoryName}</span>`)
+            .join('');
+        return catBadges || `<span class="lt-dash-muted italic">None</span>`;
+    }
+
+    function getApprovedBadge(status) {
+        const s = status?.toLowerCase();
+        if (s === 'approved') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">Approved</span>';
+        if (s === 'review' || s === 'under review') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/25">Review</span>';
+        if (s === 'rejected') return '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-500 border border-rose-500/25">Rejected</span>';
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-500/15 lt-dash-muted border border-slate-500/25">${status || 'Unknown'}</span>`;
+    }
+
+    function getDesignBadge(status) {
+        if(status === 'completed') {
+            return `<span class="inline-flex items-center text-xs font-medium text-purple-400"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-1.5"></span>Completed</span>`;
+        }
+        return `<span class="inline-flex items-center text-xs font-medium text-cyan-500"><span class="w-1.5 h-1.5 bg-cyan-500 rounded-full mr-1.5 animate-pulse"></span>Under Design</span>`;
+    }
+
+    function getTypeBadge(type) {
+        const t = type?.toLowerCase();
+        if(t === 'theme') return '<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-orange-500/15 text-orange-500 border border-orange-500/25">Theme</span>';
+        if(t === 'plugin') return '<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-pink-500/15 text-pink-500 border border-pink-500/25">Plugin</span>';
+        return '<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-500/15 text-blue-500 border border-blue-500/25">Module</span>';
+    }
+
+    function paginateData(data) {
+      const start = (page - 1) * entriesPerPage;
+      const end = start + entriesPerPage;
+      return data.slice(start, end);
+    }
+
+    function updateDashboardStats(data) {
+        const stats = {
+            total: data.length,
+            approved: data.filter(p => p.approvalStatus?.toLowerCase() === 'approved').length,
+            review: data.filter(p => p.approvalStatus?.toLowerCase() === 'review' || p.approvalStatus?.toLowerCase() === 'under review').length,
+            rejected: data.filter(p => p.approvalStatus?.toLowerCase() === 'rejected').length,
+            design: data.filter(p => p.productStatus?.toLowerCase() === 'under-design' || p.productStatus?.toLowerCase() === 'under design').length,
+            completed: data.filter(p => p.productStatus?.toLowerCase() === 'completed').length,
+            views: data.reduce((sum, p) => sum + (Number(p.viewCount ?? p.view_count) || 0), 0),
+            downloads: data.reduce((sum, p) => sum + (Number(p.downloadCount ?? p.download_count) || 0), 0),
+            stars: data.reduce((sum, p) => sum + (Number(p.githubStars ?? p.github_stars) || 0), 0),
+        };
+
+        document.getElementById('stat-total').textContent = stats.total;
+        document.getElementById('stat-approved').textContent = stats.approved;
+        document.getElementById('stat-review').textContent = stats.review;
+        document.getElementById('stat-design').textContent = stats.design;
+        document.getElementById('stat-completed').textContent = stats.completed;
+        document.getElementById('stat-rejected').textContent = stats.rejected;
+
+        const viewsEl = document.getElementById('stat-views');
+        const downloadsEl = document.getElementById('stat-downloads');
+        const starsEl = document.getElementById('stat-stars');
+        if (viewsEl) viewsEl.textContent = stats.views.toLocaleString();
+        if (downloadsEl) downloadsEl.textContent = stats.downloads.toLocaleString();
+        if (starsEl) starsEl.textContent = stats.stars.toLocaleString();
+
+        // Contributor Tier Progress
+        const count = stats.total;
+        let tier = 'Newcomer';
+        let nextTarget = 1;
+        let nextLabel = 'Builder';
+        let pct = 0;
+
+        if (count >= 10) {
+            tier = 'Core Architect';
+            nextTarget = 10;
+            nextLabel = 'Max Tier';
+            pct = 100;
+        } else if (count >= 6) {
+            tier = 'Master Builder';
+            nextTarget = 10;
+            nextLabel = 'Core Architect';
+            pct = Math.round((count / 10) * 100);
+        } else if (count >= 3) {
+            tier = 'Top Builder';
+            nextTarget = 6;
+            nextLabel = 'Master Builder';
+            pct = Math.round((count / 6) * 100);
+        } else if (count >= 1) {
+            tier = 'Builder';
+            nextTarget = 3;
+            nextLabel = 'Verified';
+            pct = Math.round((count / 3) * 100);
+        }
+
+        const tierBadge = document.getElementById('contributorTierBadge');
+        const tierHint = document.getElementById('contributorTierHint');
+        const tierProgress = document.getElementById('contributorTierProgress');
+        if (tierBadge) tierBadge.innerHTML = `<i class="fas fa-award text-[10px]"></i> ${tier}`;
+        if (tierHint) tierHint.textContent = count >= 10 ? `${count} products · Max Tier` : `${count} / ${nextTarget} to ${nextLabel}`;
+        if (tierProgress) tierProgress.style.width = `${pct}%`;
+    }
+
+    function updateTable() {
+      const filtered = filterData();
+      const paginated = paginateData(filtered);
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / entriesPerPage));
+
+      elements.tableBody.innerHTML = '';
+      if (paginated.length === 0) {
+        elements.tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-10 lt-dash-muted">No Product Found.</td></tr>';
+      } else {
+        paginated.forEach((s, i) => {
+          const tr = document.createElement('tr');
+          tr.className = `transition-colors`;
+          const note = s.approvalNote || s.approval_note || '';
+          const statusLower = (s.approvalStatus || '').toLowerCase();
+          const showNote = note && (statusLower === 'rejected' || statusLower === 'review' || statusLower === 'under review');
+          const noteTone = statusLower === 'rejected'
+            ? 'text-rose-400 bg-rose-500/10 border-rose-500/20'
+            : 'text-amber-400 bg-amber-500/10 border-amber-500/20';
+
+          tr.innerHTML = `
+            <td class="py-4 px-6 font-medium lt-dash-heading">${(page - 1) * entriesPerPage + i + 1}</td>
+            <td class="py-4 px-6">
+                <div class="font-semibold lt-dash-heading">${s.productName}</div>
+                <div class="text-[11px] lt-dash-muted truncate max-w-[200px] mt-0.5">${s.shortDescription || ''}</div>
+            </td>
+            <td class="py-4 px-6">${getTypeBadge(s.productType)}</td>
+            <td class="py-4 px-6 max-w-[200px]">${getCategoryName(s.categoryJson)}</td>
+            <td class="py-4 px-6 lt-dash-muted font-mono text-xs">v${s.supportedCoreVersion || '1.0'}</td>
+            <td class="py-4 px-6">
+              <div>${getApprovedBadge(s.approvalStatus)}</div>
+              ${showNote ? `<div class="mt-1.5 inline-flex items-start gap-1 px-2 py-0.5 rounded-md border text-[11px] max-w-[220px] ${noteTone}" title="${note.replace(/"/g, '&quot;')}"><i class="fas fa-comment-alt mt-0.5 text-[10px]"></i><span class="truncate">${note}</span></div>` : ''}
+            </td>
+            <td class="py-4 px-6">${getDesignBadge(s.productStatus)}</td>
+            <td class="py-4 px-6">
+              <div class="flex justify-center gap-2">
+                <button aria-label="Sync GitHub" title="Sync GitHub Stats" class="lt-dash-btn-secondary p-1.5 hover:text-cyan-400 border rounded transition shadow-sm cursor-pointer" data-id="${s.ltId}">
+                  <i class="fab fa-github"></i>
+                </button>
+                <button aria-label="Edit" title="Edit Product" class="lt-dash-btn-secondary p-1.5 hover:text-indigo-400 border rounded transition shadow-sm cursor-pointer" data-id="${s.ltId}">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button aria-label="Delete" title="Delete Product" class="lt-dash-btn-secondary p-1.5 hover:text-rose-400 border rounded transition shadow-sm cursor-pointer" data-id="${s.ltId}">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </td>
+          `;
+          elements.tableBody.appendChild(tr);
+        });
+      }
+      
+      updateDashboardStats(products);
+      updatePagination(total, totalPages);
+
+      const start = total === 0 ? 0 : (page - 1) * entriesPerPage + 1;
+      const end = Math.min(page * entriesPerPage, total);
+      elements.tableInfo.textContent = `Showing ${start} to ${end} of ${total} entries`;
+
+      addTableEventListeners();
+    }
+
+    function updatePagination(total, totalPages) {
+      elements.paginationNav.innerHTML = `
+        <button class="lt-dash-btn-secondary px-3 py-1.5 rounded-lg border text-sm font-medium disabled:opacity-50 cursor-pointer" id="prevPageBtn" ${page === 1 ? 'disabled' : ''}>
+          <i class="fas fa-chevron-left text-xs"></i>
+        </button>
+      `;
+    
+      const maxButtons = 5;
+      let startPage, endPage;
+    
+      if (totalPages <= maxButtons) {
+        startPage = 1; endPage = totalPages;
+      } else if (page <= 3) {
+        startPage = 1; endPage = 5;
+      } else if (page >= totalPages - 2) {
+        startPage = totalPages - 4; endPage = totalPages;
+      } else {
+        startPage = page - 2; endPage = page + 2;
+      }
+    
+      for (let i = startPage; i <= endPage; i++) {
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-lg text-sm font-medium border cursor-pointer ${page === i ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white border-transparent shadow-md' : 'lt-dash-btn-secondary'}`;
+        btn.textContent = i;
+        btn.addEventListener('click', () => { page = i; updateTable(); });
+        elements.paginationNav.appendChild(btn);
+      }
+    
+      const nextBtn = document.createElement('button');
+      nextBtn.className = `lt-dash-btn-secondary px-3 py-1.5 rounded-lg border text-sm font-medium disabled:opacity-50 cursor-pointer`;
+      nextBtn.id = 'nextPageBtn';
+      nextBtn.innerHTML = '<i class="fas fa-chevron-right text-xs"></i>';
+      nextBtn.disabled = page === totalPages;
+      nextBtn.addEventListener('click', () => {
+        if (page < totalPages) { page++; updateTable(); }
+      });
+      elements.paginationNav.appendChild(nextBtn);
+    
+      document.getElementById('prevPageBtn').addEventListener('click', () => {
+        if (page > 1) { page--; updateTable(); }
+      });
+    }
+
+    function addTableEventListeners() {
+      document.querySelectorAll('button[aria-label="Sync GitHub"]').forEach(btn => {
+        btn.addEventListener('click', (e) => handleSyncGitHub(e.currentTarget.getAttribute('data-id')));
+      });
+      document.querySelectorAll('button[aria-label="Edit"]').forEach(btn => {
+        btn.addEventListener('click', (e) => handleEdit(e.currentTarget.getAttribute('data-id')));
+      });
+      document.querySelectorAll('button[aria-label="Delete"]').forEach(btn => {
+        btn.addEventListener('click', (e) => handleDelete(e.currentTarget.getAttribute('data-id')));
+      });
+    }
+
+    async function handleSyncGitHub(ltId) {
+        const product = products.find(p => p.ltId == ltId);
+        if (!product) return;
+
+        const ghUrl = product.githubUrl || '';
+        const match = ghUrl.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+        if (!match) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('No GitHub URL', 'Please add a valid GitHub repository URL to this product first.', 'info');
+            }
+            return;
+        }
+
+        const owner = match[1];
+        const repo = match[2].replace(/\.git$/i, '');
+        safeLoaderOpen();
+        try {
+            const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+            if (!resp.ok) throw new Error(`GitHub API responded with ${resp.status}`);
+            const repoData = await resp.json();
+            product.githubStars = repoData.stargazers_count ?? product.githubStars ?? 0;
+            updateDashboardStats(products);
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('GitHub Synced', `${owner}/${repo}: ${repoData.stargazers_count ?? 0} stars, ${repoData.forks_count ?? 0} forks.`, 'success');
+            }
+        } catch (err) {
+            console.error(err);
+            if (typeof Swal !== 'undefined') {
+                Swal.fire('Sync Failed', err.message || 'Unable to fetch repository metadata from GitHub.', 'error');
+            }
+        } finally {
+            safeLoaderClose();
+        }
+    }
+    
+    function handleEdit(ltId) {
+        const product = products.find(q => q.ltId == ltId);
+        if (!product) return;
+    
+        editId = ltId;
+        elements.title.innerHTML = `Edit Product: <span class="text-indigo-600">${product.productName}</span>`;
+    
+        const form = document.getElementById('productForm');
+        const fields = ['productName', 'shortDescription', 'githubUrl', 'supportedCoreVersion', 'productTitle'];
+    
+        fields.forEach(field => {
+            const input = form.querySelector(`[name="${field}"]`);
+            if (input) input.value = product[field] ?? '';
+        });
+        
+        elements.productStatus.value = product.productStatus || 'under-design';
+        elements.productTypeSelect.value = product.productType || 'module';
+        
+        selectedCategories.clear();
+        let category = (product.categoryJson || '').split(',');
+        category.forEach(cat => { if(cat) toggleCategory(cat, true); });
+        
+        elements.paymentCategory.value = product.paymentCategory || 'free';
+        if(product.paymentCategory === 'paid'){
+             elements.productPriceDisplay.classList.remove('hidden');
+             elements.productPrice.value = product.productPrice;
+        }else{
+             elements.productPriceDisplay.classList.add('hidden');
+             elements.productPrice.value = '';
+        }
+        
+        try {
+            packageState = JSON.parse(product.dependsOn || '[]');
+        } catch(e) { packageState = []; }
+        
+        updatePackagesUI();
+        openProfileDrawer();
+    }
+
+    function handleDelete(ltId) {
+        Swal.fire({
+            title: 'Delete Product?',
+            text: `This action cannot be undone.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e11d48',
+            confirmButtonText: 'Yes, delete it'
+        }).then(async result => {
+            if (result.isConfirmed) {
+                try {
+                    // Fallback to standard fetch if ajaxRequest is not globally defined
+                    const response = await fetch(`${window.LT_CONFIG?.baseUrl || ''}/products/${ltId}`, {
+                              method: 'DELETE',
+                              headers: { 'Authorization': `Bearer ${window.LT_CONFIG?.token || ''}` }
+                          });
+                    
+                    let res = await response.json();
+                    console.log(res);
+                    
+                    if (res.responseCategory == '200') {
+                        Swal.fire('Deleted!', 'Product removed successfully.', 'success');
+                        products = products.filter(s => +s.ltId !== +ltId);
+                        updateTable();
+                    } else {
+                        Swal.fire('Error', res.responseResult || 'Failed to delete', 'warning');
+                    }
+                } catch(error) {
+                    Swal.fire('Error', error.toString(), 'error');
+                }
+            }
+        }); 
+    }
+
+    function initEventListeners() {
+        elements.paymentCategory.addEventListener('change', function(e){
+            elements.productPriceDisplay.classList.toggle('hidden', e.target.value !== 'paid');
+        });
+        
+        elements.productName?.addEventListener('input', function(e){
+            let inputValue = e.target.value.trim();
+            let newValue = inputValue.length > 1 ? inputValue.charAt(0).toUpperCase() + inputValue.slice(1) : inputValue;
+            e.target.value = newValue.replaceAll(' ', '-');
+        });   
+        
+        document.getElementById('searchInput')?.addEventListener('input', (e) => {
+            search = e.target.value; page = 1; updateTable();
+        });
+
+        document.getElementById('filterType')?.addEventListener('change', (e) => {
+            filterType = e.target.value; page = 1; updateTable();
+        });
+
+        document.getElementById('filterApproval')?.addEventListener('change', (e) => {
+            filterApproval = e.target.value; page = 1; updateTable();
+        });
+
+        document.getElementById('clearFiltersBtn')?.addEventListener('click', () => {
+            search = '';
+            filterType = 'all';
+            filterApproval = 'all';
+            const searchEl = document.getElementById('searchInput');
+            const typeEl = document.getElementById('filterType');
+            const appEl = document.getElementById('filterApproval');
+            if (searchEl) searchEl.value = '';
+            if (typeEl) typeEl.value = 'all';
+            if (appEl) appEl.value = 'all';
+            page = 1;
+            updateTable();
+        });
+
+        // Profile Modal controls (supports either uploaded image or avatar URL + full user fields)
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModal = () => profileModal?.classList.add('hidden');
+        const avatarFileInput = document.getElementById('profileAvatarFileInput');
+        const avatarUrlInput = document.getElementById('profileAvatarInput');
+        const clearAvatarBtn = document.getElementById('clearProfileAvatarBtn');
+        const avatarPreviewImg = document.getElementById('profileModalAvatarPreview');
+        const avatarPreviewFallback = document.getElementById('profileModalAvatarFallback');
+        const avatarFileStatus = document.getElementById('profileAvatarFileStatus');
+        let previewObjectUrl = '';
+
+        function updateModalAvatarPreview(src, label) {
+            if (!avatarPreviewImg || !avatarPreviewFallback) return;
+            if (src) {
+                avatarPreviewImg.src = src;
+                avatarPreviewImg.classList.remove('hidden');
+                avatarPreviewFallback.classList.add('hidden');
+            } else {
+                avatarPreviewImg.classList.add('hidden');
+                avatarPreviewFallback.classList.remove('hidden');
+                avatarPreviewFallback.textContent = (label || 'U').charAt(0).toUpperCase();
+            }
+        }
+
+        avatarFileInput?.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = URL.createObjectURL(file);
+            if (avatarUrlInput) avatarUrlInput.value = '';
+            clearAvatarBtn?.classList.remove('hidden');
+            if (avatarFileStatus) avatarFileStatus.textContent = `Selected: ${file.name}`;
+            updateModalAvatarPreview(previewObjectUrl, currentUser?.firstName || currentUser?.username);
+        });
+
+        avatarUrlInput?.addEventListener('input', (e) => {
+            const url = e.target.value.trim();
+            if (url) {
+                if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = ''; }
+                if (avatarFileInput) avatarFileInput.value = '';
+                clearAvatarBtn?.classList.add('hidden');
+                if (avatarFileStatus) avatarFileStatus.textContent = 'Using Avatar URL';
+            } else if (avatarFileStatus) {
+                avatarFileStatus.textContent = 'Use either file upload or Avatar URL below';
+            }
+            updateModalAvatarPreview(url, currentUser?.firstName || currentUser?.username);
+        });
+
+        clearAvatarBtn?.addEventListener('click', () => {
+            if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = ''; }
+            if (avatarFileInput) avatarFileInput.value = '';
+            if (avatarUrlInput) avatarUrlInput.value = '';
+            clearAvatarBtn.classList.add('hidden');
+            if (avatarFileStatus) avatarFileStatus.textContent = 'Use either file upload or Avatar URL below';
+            updateModalAvatarPreview('', currentUser?.firstName || currentUser?.username);
+        });
+
+        document.getElementById('openProfileModalBtn')?.addEventListener('click', () => {
+            const firstEl = document.getElementById('profileFirstNameInput');
+            const otherEl = document.getElementById('profileOtherNameInput');
+            const surnameEl = document.getElementById('profileSurnameInput');
+            const phoneEl = document.getElementById('profilePhoneInput');
+            const ghInput = document.getElementById('profileGithubInput');
+            const bioInput = document.getElementById('profileBioInput');
+
+            if (firstEl) firstEl.value = currentUser?.first_name || currentUser?.firstName || '';
+            if (otherEl) otherEl.value = currentUser?.other_name || currentUser?.otherName || '';
+            if (surnameEl) surnameEl.value = currentUser?.surname || '';
+            if (phoneEl) phoneEl.value = currentUser?.phoneNumber || currentUser?.phone_number || '';
+            if (ghInput) ghInput.value = (currentUser?.github_username || currentUser?.githubUsername || '').replace(/^@/, '');
+            if (bioInput) bioInput.value = currentUser?.bio || '';
+
+            const existingAvatar = currentUser?.avatar_url || currentUser?.avatarUrl || '';
+            if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = ''; }
+            if (avatarUrlInput) avatarUrlInput.value = existingAvatar;
+            if (avatarFileInput) avatarFileInput.value = '';
+            clearAvatarBtn?.classList.toggle('hidden', !existingAvatar);
+            if (avatarFileStatus) avatarFileStatus.textContent = 'Use either file upload or Avatar URL below';
+            updateModalAvatarPreview(existingAvatar, currentUser?.firstName || currentUser?.first_name || currentUser?.username);
+
+            profileModal?.classList.remove('hidden');
+        });
+
+        document.getElementById('closeProfileModalBtn')?.addEventListener('click', closeProfileModal);
+        document.getElementById('cancelProfileModalBtn')?.addEventListener('click', closeProfileModal);
+
+        document.getElementById('profileForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const firstName = (document.getElementById('profileFirstNameInput')?.value || '').trim();
+            const otherName = (document.getElementById('profileOtherNameInput')?.value || '').trim();
+            const surname = (document.getElementById('profileSurnameInput')?.value || '').trim();
+            const phoneNumber = (document.getElementById('profilePhoneInput')?.value || '').trim();
+            const github_username = (document.getElementById('profileGithubInput')?.value || '').trim().replace(/^@/, '');
+            const selectedAvatarFile = avatarFileInput?.files?.[0] || null;
+            const urlAvatar = (avatarUrlInput?.value || '').trim();
+            const avatar_url = selectedAvatarFile ? previewObjectUrl : urlAvatar;
+            const bio = (document.getElementById('profileBioInput')?.value || '').trim();
+            const userId = currentUser?.ltId;
+
+            const profilePayload = {
+                firstName,
+                otherName,
+                surname,
+                phoneNumber,
+                github_username,
+                avatar_url,
+                bio,
+                ltId:userId,
+                ...(currentUser?.email ? { email: currentUser.email } : {}),
+                ...(currentUser?.username ? { username: currentUser.username } : {})
+            };
+
+            const confirmResult = typeof Swal !== 'undefined'
+                ? await Swal.fire({
+                    title: 'Update Profile?',
+                    text: 'Save changes to your user profile?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, Save Profile'
+                })
+                : { isConfirmed: true };
+
+            if (!confirmResult.isConfirmed) return;
+
+            const baseUrl = window.LT_CONFIG?.baseUrl || '';
+            const lwToken = window.LT_CONFIG?.token || '';
+            
+            // const selectedAvatarFile = avatarFileInput?.files?.[0] || null;
+            const saveBtn = document.getElementById('saveProfileBtn');
+            const origBtnHtml = saveBtn?.innerHTML || '';
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1.5"></i>Saving...';
+            }
+            safeLoaderOpen();
+
+            try {
+                let savedData = {};
+                if (baseUrl && userId) {
+                    let fetchOptions;
+                    if (selectedAvatarFile) {
+                        const fd = new FormData();
+                        fd.append('_method', 'PATCH');
+                        fd.append('avatar', selectedAvatarFile);
+                        Object.entries(profilePayload).forEach(([k, v]) => {
+                            if (k !== 'avatar_url' && v !== undefined) fd.append(k, v);
+                        });
+                        fetchOptions = {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'Authorization': `Bearer ${lwToken}`
+                            },
+                            body: fd
+                        };
+                    } else {
+                        fetchOptions = {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'Authorization': `Bearer ${lwToken}`
+                            },
+                            body: JSON.stringify(profilePayload)
+                        };
+                    }
+
+                    const response = await fetch(`${baseUrl}/users/${userId}`, fetchOptions);
+                    const res = await response.json().catch(() => ({}));
+                    if (res.responseCategory != 200) {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire('Error', res.responseResult || 'Unable to update profile.', 'warning');
+                        }
+                        return;
+                    }
+                    if (res.responseData && typeof res.responseData === 'object') {
+                        savedData = res.responseData;
+                    }
+                }
+
+                currentUser = { ...currentUser, ...profilePayload, ...savedData };
+                renderUserProfile();
+                closeProfileModal();
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire('Profile Updated', 'Your user profile has been saved.', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire('Error', err.message || 'Network error while updating profile.', 'error');
+                }
+            } finally {
+                safeLoaderClose();
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = origBtnHtml;
+                }
+            }
+        });
+
+        // Change Password Modal controls
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordForm = document.getElementById('passwordForm');
+
+        const resetPasswordVisibility = () => {
+            document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+                const target = document.getElementById(btn.getAttribute('data-toggle-password'));
+                if (target) target.type = 'password';
+                btn.setAttribute('aria-label', 'Show password');
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.add('fa-eye');
+                    icon.classList.remove('fa-eye-slash');
+                }
+            });
+        };
+
+        const closePasswordModal = () => {
+            passwordModal?.classList.add('hidden');
+            passwordForm?.reset();
+            resetPasswordVisibility();
+        };
+
+        document.getElementById('openPasswordModalBtn')?.addEventListener('click', () => {
+            passwordForm?.reset();
+            resetPasswordVisibility();
+            passwordModal?.classList.remove('hidden');
+        });
+        document.getElementById('closePasswordModalBtn')?.addEventListener('click', closePasswordModal);
+        document.getElementById('cancelPasswordModalBtn')?.addEventListener('click', closePasswordModal);
+
+        passwordForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPass = document.getElementById('currentPasswordInput')?.value || '';
+            const newPass = document.getElementById('newPasswordInput')?.value || '';
+            const confirmPass = document.getElementById('confirmPasswordInput')?.value || '';
+
+            if (!currentPass || !newPass || !confirmPass) {
+                if (typeof Swal !== 'undefined') Swal.fire('Notice', 'All password fields are required.', 'warning');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                if (typeof Swal !== 'undefined') Swal.fire('Mismatch', 'New password and confirm password do not match.', 'warning');
+                return;
+            }
+
+            const confirmResult = typeof Swal !== 'undefined'
+                ? await Swal.fire({
+                    title: 'Change Password?',
+                    text: 'Are you sure you want to update your account password?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, Update Password'
+                })
+                : { isConfirmed: true };
+
+            if (!confirmResult.isConfirmed) return;
+
+            const baseUrl = window.LT_CONFIG?.baseUrl || '';
+            const lwToken = window.LT_CONFIG?.token || '';
+            const userId = currentUser?.ltId;
+            const payload = {
+                currentPassword: currentPass,
+                password: newPass,
+                confirm: confirmPass
+            };
+
+            const savePassBtn = document.getElementById('savePasswordBtn');
+            const origPassHtml = savePassBtn?.innerHTML || '';
+            if (savePassBtn) {
+                savePassBtn.disabled = true;
+                savePassBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1.5"></i>Updating...';
+            }
+            safeLoaderOpen();
+            try {
+                const response = await fetch(`${baseUrl}/users/${userId}/change-password`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${lwToken}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const res = await response.json().catch(() => ({}));
+                if (Number(res.responseCategory) === 200) {
+                    closePasswordModal();
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire('Password Changed', res.responseResult || 'Your password has been updated.', 'success');
+                    }
+                } else {
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire('Error', res.responseResult || 'Unable to change password.', 'warning');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire('Error', err.message || 'Network error while changing password.', 'error');
+                }
+            } finally {
+                safeLoaderClose();
+                if (savePassBtn) {
+                    savePassBtn.disabled = false;
+                    savePassBtn.innerHTML = origPassHtml;
+                }
+            }
+        });
+
+        document.getElementById('entriesPerPageSelect')?.addEventListener('change', (e) => {
+            entriesPerPage = parseInt(e.target.value); page = 1; updateTable();
+        });
+
+        document.getElementById('toggleFiltersBtn')?.addEventListener('click', () => {
+            showFilters = !showFilters;
+            elements.filterBar.classList.toggle('hidden', !showFilters);
+        });
+
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+            editId = null;
+            elements.title.innerHTML = 'New Product';
+            openProfileDrawer();
+        });
+
+        document.getElementById('closeDrawerBtn')?.addEventListener('click', closeProfileDrawer);
+        document.getElementById('cancelBtn')?.addEventListener('click', closeProfileDrawer);
+        elements.submitBtn?.addEventListener('click', handleFormSubmit);
+    }
+
+    function openProfileDrawer() {
+      elements.drawer.classList.remove('hidden');
+      elements.githubToken.value = '';
+    }
+
+    function closeProfileDrawer() {
+      elements.drawer.classList.add('hidden');
+      document.getElementById('productForm').reset();
+      elements.productTypeSelect.value = 'module';
+      elements.paymentCategory.dispatchEvent(new Event('change'));
+      
+      selectedCategories.clear();
+      updateUI(); // Resets custom select
+      
+      editId = null;
+      packageState = [];
+      updatePackagesUI();
+    }
+    
+    function updatePackagesUI() {
+        // Placeholder for advanced package logic based on user's old script
+        const c = document.getElementById('packagesUIContainer');
+        if(c) c.innerHTML = `Loaded ${packageState.length} dependencies.`;
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      let formData = new FormData(document.getElementById('productForm'));
+      if(!formData.get('productName')?.trim()){
+        Swal.fire('Notice', 'Product Name is required', 'warning');
+        return;
+      }
+      
+      let category = formData.getAll('categoryJson[]').join(",");
+      formData.delete('categoryJson[]');
+      formData.set('categoryJson', category);
+      
+      // Handle dependsOn
+      formData.set('dependsOn', JSON.stringify(packageState));
+      
+      if (editId) {
+          const formEdit = Object.fromEntries(formData.entries());
+          Swal.fire({
+              title: 'Update Product?',
+              icon: 'question',
+              showCancelButton: true,
+              confirmButtonText: 'Yes, Update'
+          }).then(async result => {
+              if (result.isConfirmed) {
+                  elements.submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+                  try {
+                      const response = await fetch(`${window.LT_CONFIG?.baseUrl || ''}/products/${editId}`, {
+                          method: 'PATCH',
+                          headers: {
+                              'Authorization': `Bearer ${window.LT_CONFIG?.token || ''}`,
+                              'Accept': 'application/json',
+                              'Content-Type': 'application/json'
+                          },
+                          body: JSON.stringify(formEdit)
+                      });
+                      
+                      const res = await response.json();
+                      if(res.responseCategory == 200){
+                          products = products.map(s => +s.ltId === +editId ? { ...s, ...res.responseData } : s);
+                          Swal.fire('Success', 'Updated Successfully', 'success').then(() => {
+                              elements.submitBtn.textContent = 'Save Product';
+                              updateTable(); closeProfileDrawer();
+                          });
+                      } else {
+                          Swal.fire('Error', res.responseResult, 'warning');
+                          elements.submitBtn.textContent = 'Save Product';
+                      }
+                  } catch(error) {
+                      Swal.fire('Error', error.toString(), 'error');
+                      elements.submitBtn.textContent = 'Save Product';
+                  }
+              }
+          });
+      } else {
+          Swal.fire({
+              title: 'Add Product?',
+              icon: 'question',
+              showCancelButton: true,
+              confirmButtonText: 'Yes, Add'
+          }).then(async result => {
+              if (result.isConfirmed) {
+                  elements.submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+                  try {
+                      const response = await fetch(`${window.LT_CONFIG?.baseUrl || ''}/products`, {
+                          method: 'POST',
+                          headers: {
+                              'Authorization': `Bearer ${window.LT_CONFIG?.token || ''}`,
+                              'Accept': 'application/json'
+                          },
+                          body: formData
+                      });
+                  
+                      const res = await response.json();
+                      if(res.responseCategory == 200){
+                          products = [res.responseData, ...products];
+                          Swal.fire('Success', 'Product Added', 'success').then(() => {
+                              elements.submitBtn.textContent = 'Save Product';
+                              updateTable(); closeProfileDrawer();
+                          });
+                      } else {
+                          Swal.fire('Error', res.responseResult, 'warning');
+                          elements.submitBtn.textContent = 'Save Product';
+                      }
+                  } catch (error) {
+                      Swal.fire('Error', 'Network error occurred', 'error');
+                      elements.submitBtn.textContent = 'Save Product';
+                  }
+              }
+          }); 
+      }
+    }
+
+    function initCategorySelect() {
+        optionsContainer.innerHTML = '';
+        hiddenSelect.innerHTML = '';
+        
+        availableCategories.forEach(category => {
+            const optionEl = document.createElement('label');
+            optionEl.className = "lt-dash-dropdown-option flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors group";
+            optionEl.innerHTML = `
+                <div class="lt-dash-checkbox-box relative flex items-center justify-center w-5 h-5 border rounded group-hover:border-cyan-400 transition-colors">
+                    <input type="checkbox" value="${category.ltId}" class="sr-only category-checkbox">
+                    <svg class="w-3.5 h-3.5 text-cyan-500 opacity-0 transition-opacity check-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <span class="lt-dash-heading text-sm font-medium">${category.categoryName}</span>
+            `;
+            optionsContainer.appendChild(optionEl);
+
+            const nativeOption = document.createElement('option');
+            nativeOption.value = category.ltId;
+            nativeOption.text = category.categoryName;
+            hiddenSelect.appendChild(nativeOption);
+
+            const checkbox = optionEl.querySelector('input');
+            checkbox.addEventListener('change', (e) => toggleCategory(category.ltId, e.target.checked));
+        });
+    }
+
+    function toggleCategory(category, isSelected) {
+        if (isSelected) {
+            selectedCategories.add(parseInt(category));
+        } else {
+            selectedCategories.delete(parseInt(category));
+        }
+        updateUI();
+    }
+
+    function updateUI() {
+        tagsContainer.innerHTML = '';
+        placeholder.style.display = selectedCategories.size > 0 ? 'none' : 'block';
+
+        availableCategories.forEach(category => {
+            const isSelected = selectedCategories.has(category.ltId);
+            
+            const nativeOpt = hiddenSelect.querySelector(`option[value="${category.ltId}"]`);
+            if (nativeOpt) nativeOpt.selected = isSelected;
+
+            const checkbox = optionsContainer.querySelector(`input[value="${category.ltId}"]`);
+            if (checkbox) {
+                checkbox.checked = isSelected;
+                const checkIcon = checkbox.nextElementSibling;
+                const box = checkbox.parentElement;
+                
+                if (isSelected) {
+                    checkIcon.classList.remove('opacity-0');
+                    box.classList.add('border-cyan-500', 'bg-cyan-500/15');
+                } else {
+                    checkIcon.classList.add('opacity-0');
+                    box.classList.remove('border-cyan-500', 'bg-cyan-500/15');
+                }
+            }
+
+            if (isSelected) {
+                const tag = document.createElement('span');
+                tag.className = "lt-dash-chip inline-flex items-center gap-1.5 rounded-lg pl-2.5 pr-1.5 py-1 text-xs font-semibold";
+                tag.innerHTML = `
+                    ${category.categoryName}
+                    <button type="button" class="flex h-4 w-4 items-center justify-center rounded-md hover:bg-cyan-500/20 transition-colors cursor-pointer">
+                        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                `;
+                tagsContainer.appendChild(tag);
+                tag.querySelector('button').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleCategory(category.ltId, false);
+                });
+            }
+        });
+    }
+
+    function toggleDropdown() {
+        const isHidden = dropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+            dropdownMenu.classList.remove('hidden');
+            setTimeout(() => {
+                dropdownMenu.classList.remove('scale-95', 'opacity-0');
+                dropdownMenu.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            selectBox.classList.add('ring-2', 'ring-indigo-500/20', 'border-indigo-500');
+        } else {
+            closeDropdown();
+        }
+    }
+
+    function closeDropdown() {
+        dropdownMenu.classList.remove('scale-100', 'opacity-100');
+        dropdownMenu.classList.add('scale-95', 'opacity-0');
+        selectBox.classList.remove('ring-2', 'ring-indigo-500/20', 'border-indigo-500');
+        setTimeout(() => dropdownMenu.classList.add('hidden'), 150);
+    }
+
+    selectBox.addEventListener('click', toggleDropdown);
+    document.addEventListener('click', (e) => {
+        if (!container.contains(e.target)) closeDropdown();
+    });
+
+
+    async function onLoad() {
+        safeLoaderOpen();
+        
+        try {
+            const baseUrl = window.LT_CONFIG?.baseUrl || '';
+            const lwToken = window.LT_CONFIG?.token || '';
+
+            // Fetch Mock Data if fetch throws an error for missing env vars during test
+            let [response, categoryResp] = [null, null];
+            
+                [response, categoryResp] = await Promise.all([
+                    fetch(`${baseUrl}/products/users`, { headers: { "Authorization": `Bearer ${lwToken}`, "Accept": "application/json" } }),
+                    fetch(`${baseUrl}/products/categories?status=active`, { headers: { "Authorization": `Bearer ${lwToken}`, "Accept": "application/json" } })
+                ]);
+
+            
+            if(response && response.ok) {
+                const productsData = await response.json();
+                const categoryData = await categoryResp.json();
+                
+                const requestRes = {
+                        productsData,
+                        categoryData
+                    }
+                    for(const [name, response] of Object.entries(requestRes)){
+                        if(Number(response.responseCategory) !== 200){
+                            console.log( `${name} failed to fetch: ${response.responseResult}`);
+                            if (typeof Swal !== 'undefined') {
+                                await Swal.fire('Notice!!', `${name} failed to fetch: ${response.responseResult}`, 'warning');
+                                 window.location.href = `${window.LT_CONFIG?.siteHostAddress}/user/logout`;
+                                 return;
+                            }
+                           
+                        }
+                    }
+                const {responseResult, responseData:payload, responseCategory} = productsData;
+                
+                availableCategories = categoryData.responseData || [];
+                if (Array.isArray(payload)) {
+                    products = payload;
+                } else if (payload && typeof payload === 'object') {
+                    currentUser = payload.user || payload.profile || currentUser;
+                    products = Array.isArray(payload.products) ? payload.products : [];
+                } else {
+                    products = [];
+                }
+                renderUserProfile();
+            } else {
+                // Fallback for visual demonstration when API isn't live
+                availableCategories = [{ltId: 1, categoryName: "E-Commerce"}, {ltId: 2, categoryName: "Blog"}, {ltId: 3, categoryName: "Utilities"}];
+                products = [
+                   { ltId: 1, productName: "MdCommerce", productType: "module", categoryJson: "1", supportedCoreVersion: "2.1", approvalStatus: "approved", productStatus: "completed", paymentCategory: "paid", productPrice: "29.99" },
+                   { ltId: 2, productName: "ThemeBlog", productType: "theme", categoryJson: "2", supportedCoreVersion: "1.0", approvalStatus: "review", productStatus: "under-design", paymentCategory: "free" }
+                ];
+                console.warn('API connection failed or variables missing. Loading placeholder data.');
+            }
+            
+            initCategorySelect();
+            initEventListeners();
+            updateTable();
+
+        } catch(error) {
+            console.error(error);
+        } finally {
+            safeLoaderClose(); 
+        }
+    }
+
+    // Password visibility toggle (bound immediately on DOMContentLoaded, independent of onLoad)
+    document.getElementById('passwordForm')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-password]');
+        if (!btn) return;
+        const target = document.getElementById(btn.getAttribute('data-toggle-password'));
+        if (!target) return;
+        const show = target.type === 'password';
+        target.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        const icon = btn.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-eye', !show);
+            icon.classList.toggle('fa-eye-slash', show);
+        }
+    });
+
+    onLoad();
+}); 
+</script>
+

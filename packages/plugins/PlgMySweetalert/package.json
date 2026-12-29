@@ -2,11 +2,11 @@
     "ltId": "178887873388388",
     "packageName": "PlgMySweetalert",
     "packageType": "plugin",
-    "version": "2.0.2",
+    "version": "2.0.4",
     "dependsOn": [],
     "isPublished": null,
     "readme": "",
     "languageUsed": "javascript",
     "description": "my sweetalert js for theme developers",
-    "ltVersion": "2.7.4"
+    "ltVersion": "2.8.1"
 }
