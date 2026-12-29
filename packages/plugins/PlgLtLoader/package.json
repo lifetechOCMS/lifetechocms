@@ -1,0 +1,12 @@
+{
+    "ltId": "179735697333619",
+    "packageName": "PlgLtLoader",
+    "packageType": "plugin",
+    "version": "2.0.1",
+    "dependsOn": [],
+    "isPublished": null,
+    "readme": "LifeTech Branded Blueprint Logo Loader Plugin",
+    "description": "Zero-dependency animated LifeTech Blueprint SVG logo loader for full-page overlays, inline containers, and button-scale spinners with Dark\/Light mode support",
+    "languageUsed": "css, javascript",
+    "ltVersion": "2.8.3"
+}

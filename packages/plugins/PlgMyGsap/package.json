@@ -2,11 +2,11 @@
     "ltId": "179588655650625",
     "packageName": "PlgMyGsap",
     "packageType": "plugin",
-    "version": "3.12.7",
+    "version": "3.12.9",
     "dependsOn": [],
-    "isPublished": "0",
+    "isPublished": null,
     "readme": "GSAP 3.12.7 + ScrollTrigger",
-    "description": "Offline GSAP &amp; ScrollTrigger animation library for LifeTech OCMS theme developers",
+    "description": "Offline GSAP &amp;amp; ScrollTrigger animation library for LifeTech OCMS theme developers",
     "languageUsed": "javascript",
     "ltVersion": "2.8.1"
 }
