@@ -1,70 +1,15 @@
-<?php use Lt\Modules\MdLt\Services\LtCsrf; ?>
-<!-- MdUserLogin/Views/Register.html (ThemeLifeTechNew + PlgLtThemeMode Case Study) -->
-<style>
-  #lt-register-root { color-scheme: light; }
-  [data-theme="dark"] #lt-register-root,
-  :root.dark #lt-register-root { color-scheme: dark; }
-
-  #lt-register-root input:not([type="checkbox"]) {
-    border: 1px solid rgba(6, 182, 212, 0.55);
-  }
-  [data-theme="dark"] #lt-register-root input:not([type="checkbox"]),
-  :root.dark #lt-register-root input:not([type="checkbox"]) {
-    border: 1px solid rgba(34, 211, 238, 0.45);
-  }
-  #lt-register-root input:not([type="checkbox"]):focus {
-    border-color: #10b981 !important;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-    outline: none;
-  }
-
-  #lt-register-root input:autofill,
-  #lt-register-root input:-webkit-autofill,
-  #lt-register-root input:-webkit-autofill:hover,
-  #lt-register-root input:-webkit-autofill:focus,
-  #lt-register-root input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
-    box-shadow: 0 0 0 1000px #f8fafc inset !important;
-    -webkit-text-fill-color: #0f172a !important;
-    caret-color: #0f172a !important;
-    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
-  }
-  [data-theme="dark"] #lt-register-root input:autofill,
-  [data-theme="dark"] #lt-register-root input:-webkit-autofill,
-  [data-theme="dark"] #lt-register-root input:-webkit-autofill:hover,
-  [data-theme="dark"] #lt-register-root input:-webkit-autofill:focus,
-  [data-theme="dark"] #lt-register-root input:-webkit-autofill:active,
-  :root.dark #lt-register-root input:autofill,
-  :root.dark #lt-register-root input:-webkit-autofill,
-  :root.dark #lt-register-root input:-webkit-autofill:hover,
-  :root.dark #lt-register-root input:-webkit-autofill:focus,
-  :root.dark #lt-register-root input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
-    box-shadow: 0 0 0 1000px #0f172a inset !important;
-    -webkit-text-fill-color: #f8fafc !important;
-    caret-color: #f8fafc !important;
-    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s !important;
-  }
-  #lt-register-root input::selection,
-  #lt-register-root textarea::selection {
-    background-color: rgba(6, 182, 212, 0.25);
-    color: #0f172a;
-  }
-  [data-theme="dark"] #lt-register-root input::selection,
-  [data-theme="dark"] #lt-register-root textarea::selection,
-  :root.dark #lt-register-root input::selection,
-  :root.dark #lt-register-root textarea::selection {
-    background-color: rgba(34, 211, 238, 0.35);
-    color: #ffffff;
-  }
-</style>
-<section id="lt-register-root" class="relative min-h-[calc(100vh-8rem)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+<?php ltImport('PlgMyTailwind', 'tailwind_4_cdn.js'); ?>
+<style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
+<?php ltImport('PlgMyFontAwesome', 'font-awesome.css'); ?>
+<?php ltImport('MdLt', 'LtCsrf.php'); ?>
+<!-- MdUserLogin/Views/Register.html -->
+<section class="relative min-h-[calc(100vh-8rem)] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
   <div
     id="snackbar"
     class="fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center hidden"
   ></div>
 
-  <div class="w-full max-w-5xl rounded-2xl bg-white/95 dark:bg-[#1E293B]/90 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden grid lg:grid-cols-12 backdrop-blur-xl transition-colors">
+  <div class="w-full max-w-5xl rounded-2xl bg-white/95 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden grid lg:grid-cols-12 backdrop-blur-xl transition-colors">
     <!-- Left Ecosystem Panel -->
     <div class="lg:col-span-4 bg-gradient-to-br from-cyan-50 via-sky-50 to-indigo-100 dark:from-[#0B1426] dark:via-[#0E1930] dark:to-[#111B33] p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-white/10">
       <div>
@@ -90,40 +35,40 @@
     <div class="lg:col-span-8 p-6 sm:p-10">
       <form id="signUpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <?php
-          if (class_exists(LtCsrf::class)) {
-            echo LtCsrf::input();
+          if (class_exists(\Lt\Modules\MdLt\Services\LtCsrf::class)) {
+            echo \Lt\Modules\MdLt\Services\LtCsrf::input();
           }
         ?>
 
         <div>
           <label for="firstname" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">First Name</label>
           <input type="text" id="firstname" name="firstName" required placeholder="John"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
         </div>
 
         <div>
           <label for="surname" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Last Name</label>
           <input type="text" id="surname" name="surname" required placeholder="Doe"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
         </div>
 
         <div>
           <label for="username" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Username</label>
           <input type="text" id="username" name="username" required minlength="6" placeholder="Minimum 6 characters"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
         </div>
 
         <div>
           <label for="email" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
           <input type="email" id="email" name="email" required placeholder="builder@lifetech.host"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
         </div>
 
         <div>
           <label for="passwordInput" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
           <div class="relative">
             <input type="password" name="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters"
-              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
             <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-500 text-xs">
               <i class="fa-regular fa-eye"></i>
             </button>
@@ -134,15 +79,39 @@
           <label for="confirmInput" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
           <div class="relative">
             <input type="password" name="confirm" id="confirmInput" required minlength="6" placeholder="Re-enter password"
-              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F172A] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+              class="w-full px-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
             <button type="button" id="toggleConfirm" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-500 text-xs">
               <i class="fa-regular fa-eye"></i>
             </button>
           </div>
         </div>
 
+        <!-- Optional Developer Profile -->
+        <div class="sm:col-span-2 pt-2 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-300">Developer Profile (Optional)</span>
+          <span class="text-[10px] font-mono text-slate-400">MarketHub Ready</span>
+        </div>
+
+        <div>
+          <label for="github_username" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">GitHub Username</label>
+          <input type="text" id="github_username" name="github_username" maxlength="100" placeholder="e.g. ajayi-abolore"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div>
+          <label for="avatar_url" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Avatar URL</label>
+          <input type="url" id="avatar_url" name="avatar_url" maxlength="255" placeholder="https://github.com/username.png"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="bio" class="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5">Short Bio</label>
+          <textarea id="bio" name="bio" rows="2" maxlength="255" placeholder="Tell the community what you build..."
+            class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-[#070B14] border border-slate-300 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 transition resize-none"></textarea>
+        </div>
+
         <div class="sm:col-span-2 flex items-center gap-2 py-1">
-          <input type="checkbox" id="terms" required class="rounded bg-slate-50 dark:bg-[#0F172A] border-slate-300 dark:border-white/20 text-cyan-500 focus:ring-cyan-400" />
+          <input type="checkbox" id="terms" required class="rounded bg-slate-50 dark:bg-[#070B14] border-slate-300 dark:border-white/20 text-cyan-500 focus:ring-cyan-400" />
           <label for="terms" class="text-xs text-slate-600 dark:text-slate-400">
             I agree to the <a href="#" class="text-cyan-600 dark:text-cyan-300 underline">Terms of Service</a> and <a href="#" class="text-cyan-600 dark:text-cyan-300 underline">Privacy Policy</a>.
           </label>
@@ -162,109 +131,6 @@
   </div>
 </section>
 
-<script>
-(function () {
-  const getLtRegCfg = () => {
-    const cfg = window.LIFETECH_CONFIG || window.LT_CONFIG || {};
-    return {
-      baseUrl: (window.LT_CONFIG?.baseUrl || cfg.baseUrl || `${window.location.origin}/api/v1/v2`).replace(/\/$/, ""),
-      siteHost: (window.LT_CONFIG?.siteHostAddress || cfg.siteHostAddress || "").replace(/\/$/, ""),
-      csrfToken: window.LIFETECH_CONFIG?.csrfToken || "",
-    };
-  };
-
-  const elements = {
-    signUpForm: document.getElementById("signUpForm"),
-    passwordInput: document.getElementById("passwordInput"),
-    confirmInput: document.getElementById("confirmInput"),
-    togglePassword: document.getElementById("togglePassword"),
-    toggleConfirm: document.getElementById("toggleConfirm"),
-    submitBtn: document.getElementById("submitBtn"),
-    snackbar: document.getElementById("snackbar"),
-  };
-
-  function showSnackbar(message, color = "green") {
-    if (!elements.snackbar) return;
-    const bg = color === "green" ? "bg-emerald-600" : color === "yellow" ? "bg-amber-600" : "bg-rose-600";
-    elements.snackbar.textContent = message;
-    elements.snackbar.className = `fixed top-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl shadow-2xl text-white text-xs font-mono transition-all duration-300 flex items-center gap-2 ${bg}`;
-    const icon = document.createElement("i");
-    icon.className = `fa-solid ${color === "green" ? "fa-circle-check" : "fa-circle-exclamation"}`;
-    elements.snackbar.prepend(icon);
-    setTimeout(() => elements.snackbar.classList.add("hidden"), color === "green" ? 2000 : 3200);
-  }
-
-  function bindToggle(btn, input) {
-    btn?.addEventListener("click", () => {
-      const show = input.type === "password";
-      input.type = show ? "text" : "password";
-      const icon = btn.querySelector("i");
-      if (icon) {
-        icon.classList.toggle("fa-eye", !show);
-        icon.classList.toggle("fa-eye-slash", show);
-      }
-    });
-  }
-  bindToggle(elements.togglePassword, elements.passwordInput);
-  bindToggle(elements.toggleConfirm, elements.confirmInput);
-
-  elements.signUpForm?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const formData = Object.fromEntries(new FormData(elements.signUpForm).entries());
-    const confirmPassword = formData.confirm || "";
-
-    if (!formData.username || formData.username.trim().length < 6) {
-      showSnackbar("Username must be at least 6 characters", "yellow");
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email || !emailRegex.test(formData.email.trim())) {
-      showSnackbar("Please enter a valid email address", "yellow");
-      return;
-    }
-    if (!formData.password || formData.password.length < 6) {
-      showSnackbar("Password must be at least 6 characters", "yellow");
-      return;
-    }
-    if (formData.password !== confirmPassword) {
-      showSnackbar("Passwords do not match", "yellow");
-      return;
-    }
-
-    const { baseUrl, siteHost, csrfToken } = getLtRegCfg();
-    formData._csrf_token = csrfToken || formData._csrf_token || "";
-    formData.formName = "UserRegForm";
-
-    elements.submitBtn.disabled = true;
-    elements.submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...';
-
-    try {
-      const res = await fetch(`${baseUrl}/users`, {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          ...(formData._csrf_token ? { "X-CSRF-TOKEN": formData._csrf_token } : {}),
-        },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-      const { responseCategory, responseResult } = data || {};
-      if (String(responseCategory) === "200") {
-        showSnackbar("Registration Successful", "green");
-        setTimeout(() => {
-          window.location.href = `${siteHost}/sign-in`;
-        }, 1000);
-      } else {
-        showSnackbar(`Failed: ${responseResult || "Invalid credentials"}`, "red");
-      }
-    } catch (err) {
-      showSnackbar(`Error: ${err.message || "Something went wrong"}`, "red");
-    } finally {
-      elements.submitBtn.disabled = false;
-      elements.submitBtn.textContent = "Create My Account";
-    }
-  });
-})();
-</script>
+<?php ltImport('MdLt', 'LtJsConfig.php'); ?>
+<?php ltImport('MdUserLogin', 'UserAuthCore.js'); ?>
+<?php ltImport('MdUserLogin', 'Register.js'); ?>

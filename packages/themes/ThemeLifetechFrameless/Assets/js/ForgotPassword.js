@@ -10,7 +10,7 @@
 
     const cfg = theme.config || {};
     const setBtnLoading = theme.setButtonLoading || (() => {});
-    const baseUrl = cfg.baseUrl || "";
+    const { ltSecureFetch, buildApiUrl } = theme.api || {};
     const siteHost = (cfg.siteHostAddress || "").replace(/\/$/, "");
     const csrfToken = cfg.csrfToken || "";
 
@@ -50,30 +50,21 @@
     }
 
     async function requestPassword(email) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
-
-      try {
-        const response = await fetch(`${baseUrl}/users/request-password-reset`, {
+      const response = await ltSecureFetch(
+        buildApiUrl("/users/request-password-reset"),
+        {
           method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            ...(csrfToken ? { "X-CSRF-TOKEN": csrfToken } : {}),
-          },
+          timeout: 30000,
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, _csrf_token: csrfToken }),
-          signal: controller.signal,
-        });
+        },
+      );
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        return response.json();
-      } finally {
-        clearTimeout(timeoutId);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
+
+      return response.json();
     }
 
     async function handleForgotSubmit(e) {
@@ -222,14 +213,10 @@
         let isSuccess = false;
 
         try {
-          const res = await fetch(`${baseUrl}/users/verify-otp`, {
+          const res = await ltSecureFetch(buildApiUrl("/users/verify-otp"), {
             method: "POST",
-            credentials: "same-origin",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-              ...(csrfToken ? { "X-CSRF-TOKEN": csrfToken } : {}),
-            },
+            timeout: 15000,
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, otp: otpCode, _csrf_token: csrfToken }),
           });
 
@@ -424,14 +411,10 @@
         setBtnLoading(btn, true, "Saving...");
 
         try {
-          const res = await fetch(`${baseUrl}/users/reset-password`, {
+          const res = await ltSecureFetch(buildApiUrl("/users/reset-password"), {
             method: "POST",
-            credentials: "same-origin",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-              ...(csrfToken ? { "X-CSRF-TOKEN": csrfToken } : {}),
-            },
+            timeout: 15000,
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, token, password, _csrf_token: csrfToken }),
           });
 

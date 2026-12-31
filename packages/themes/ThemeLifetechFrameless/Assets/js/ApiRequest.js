@@ -57,7 +57,7 @@
   }
 
   function resolveAvatarUrl(avatarUrl, basePath = cfg.siteHostAddress || "") {
-    if (!avatarUrl) return `${basePath}/storage/media/no_image.jgp`;
+    if (!avatarUrl) return `${basePath}/storage/media/no_image.jpg`;
     if (/^(https?:)?\/\//i.test(avatarUrl)) return avatarUrl;
     const cleanBase = String(basePath).replace(/\/+$/, "");
     const cleanPath = String(avatarUrl).replace(/^\/+/, "");

@@ -54,15 +54,6 @@
         "publishSource": "content"
     },
     {
-        "ltId": 178882824348586,
-        "contentId": "177801602714447",
-        "contentType": "module",
-        "packageName": "MdUserLogin",
-        "pageId": "3028",
-        "sortOrder": 152,
-        "publishSource": "content"
-    },
-    {
         "ltId": 179101477861892,
         "contentId": "179101477853093",
         "contentType": "module",
@@ -95,15 +86,6 @@
         "contentType": "module",
         "packageName": "MdUserLogin",
         "pageId": "179529622347484",
-        "sortOrder": 8,
-        "publishSource": "content"
-    },
-    {
-        "ltId": 179554012061089,
-        "contentId": "179554012032496",
-        "contentType": "module",
-        "packageName": "MdUserLogin",
-        "pageId": "179554012043890",
         "sortOrder": 8,
         "publishSource": "content"
     }

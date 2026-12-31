@@ -2,19 +2,23 @@
     "ltId": "177787805032728",
     "packageName": "MdUserLogin",
     "packageType": "module",
-    "version": "1.2.5",
+    "version": "1.2.6",
     "dependsOn": [
         {
             "packageName": "PlgMyFontAwesome",
-            "version": "2.0.0"
+            "version": "2.0.4"
         },
         {
             "packageName": "PlgMyTailwind",
-            "version": "4.0.0"
+            "version": "4.0.4"
         },
         {
-            "packageName": "ThemeLifetechFrameless",
-            "version": "2.0.0"
+            "packageName": "MdLt",
+            "version": "1.4.7"
+        },
+        {
+            "packageName": "PlgMySweetalert",
+            "version": "2.0.4"
         }
     ],
     "isPublished": null,

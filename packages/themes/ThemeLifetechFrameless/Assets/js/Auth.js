@@ -5,7 +5,7 @@
   theme.modules.auth = function () {
     const cfg = theme.config || {};
     const setBtnLoading = theme.setButtonLoading || (() => {});
-    const TokenManager = theme.api?.TokenManager;
+    const { TokenManager, ltSecureFetch, buildApiUrl } = theme.api || {};
     const baseUrl = cfg.baseUrl || "";
     const csrfToken = cfg.csrfToken || "";
     const siteHost = (cfg.siteHostAddress || "").replace(/\/$/, "");
@@ -51,12 +51,11 @@
         setBtnLoading(submitBtn, true, "Signing in...");
 
         try {
-          const res = await fetch(`${baseUrl}/users/login`, {
+          const res = await ltSecureFetch(buildApiUrl("/users/login"), {
             method: "POST",
-            credentials: "same-origin",
+            timeout: 15000,
             headers: {
               "Content-Type": "application/json",
-              Accept: "application/json",
               ...(csrfToken ? { "X-CSRF-TOKEN": csrfToken } : {}),
             },
             body: JSON.stringify({
@@ -209,12 +208,11 @@
       setBtnLoading(submitBtn, true, "Processing...");
 
       try {
-        const res = await fetch(`${baseUrl}/users`, {
+        const res = await ltSecureFetch(buildApiUrl("/users"), {
           method: "POST",
-          credentials: "same-origin",
+          timeout: 15000,
           headers: {
             "Content-Type": "application/json",
-            Accept: "application/json",
             ...(csrfToken ? { "X-CSRF-TOKEN": csrfToken } : {}),
           },
           body: JSON.stringify(formData),
@@ -295,12 +293,11 @@
         setBtnLoading(submitBtn, true, "Logging in...");
 
         try {
-          const res = await fetch(`${baseUrl}/users/login`, {
+          const res = await ltSecureFetch(buildApiUrl("/users/login"), {
             method: "POST",
-            credentials: "same-origin",
+            timeout: 15000,
             headers: {
               "Content-Type": "application/json",
-              Accept: "application/json",
               ...(finalCsrf ? { "X-CSRF-TOKEN": finalCsrf } : {}),
             },
             body: JSON.stringify({ _csrf_token: finalCsrf, username, password }),
@@ -400,12 +397,11 @@
         setBtnLoading(submitBtn, true, "Processing...");
 
         try {
-          const res = await fetch(`${baseUrl}/users`, {
+          const res = await ltSecureFetch(buildApiUrl("/users"), {
             method: "POST",
-            credentials: "same-origin",
+            timeout: 15000,
             headers: {
               "Content-Type": "application/json",
-              Accept: "application/json",
               ...(finalCsrf ? { "X-CSRF-TOKEN": finalCsrf } : {}),
             },
             body: JSON.stringify(formData),

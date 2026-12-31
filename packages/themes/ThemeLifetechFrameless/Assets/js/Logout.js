@@ -9,10 +9,11 @@
 
     // Use single config source from window.LT_THEME.config (fed by LtJsConfig.php)
     const themeCfg = theme.config || {};
-    const BASEURL = themeCfg.baseUrl || "";
+    const { ltSecureFetch, buildApiUrl, TokenManager } = theme.api || {};
     const siteHostAddress = themeCfg.siteHostAddress || "";
     const getTokenNameNew = themeCfg.tokenName || "";
     const LWTOKEN =
+      TokenManager?.getCachedToken() ||
       window.LT_CONFIG?.token ||
       (getTokenNameNew ? localStorage.getItem(getTokenNameNew) : "") ||
       "";
@@ -22,22 +23,22 @@
 
     async function logout() {
       try {
-        const res = await fetch(`${BASEURL}/users/logout`, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            Authorization: `Bearer ${LWTOKEN}`,
-            "Content-Type": "application/json",
-            Accept: "application/json",
+        const res = await ltSecureFetch(
+          buildApiUrl("/users/logout"),
+          {
+            method: "POST",
+            timeout: 15000,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: LWTOKEN }),
           },
-          body: JSON.stringify({ token: LWTOKEN }),
-        });
+          true,
+        );
 
         const responseRecord = await res.json();
         const { responseResult, responseCategory } = responseRecord || {};
 
         if (responseCategory === 200) {
-          if (getTokenNameNew) localStorage.removeItem(getTokenNameNew);
+          TokenManager?.clearToken();
           localStorage.removeItem(userDetailsKey);
           localStorage.removeItem(siteInfoKey);
 

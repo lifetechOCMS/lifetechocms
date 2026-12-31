@@ -1,183 +1,53 @@
-<!-- Views/Lfth-about-us.html -->
-<style>
-  @keyframes lt-infinite-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-  .animate-infinite-scroll {
-    animation: lt-infinite-scroll 28s linear infinite;
-  }
-  .pause-on-hover:hover .animate-infinite-scroll {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .animate-infinite-scroll {
-      animation: none;
-    }
-  }
-</style>
-
-<section
-  id="origin"
-  class="py-16 lg:py-24 container mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden"
->
-  <div id="about" class="grid xl:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
-    <!-- Left Column: Origin Story -->
-    <div class="xl:col-span-5 space-y-5 reveal-block">
-      <span
-        class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20"
-      >
-        <i class="fa-solid fa-clock-rotate-left"></i> Origin &amp; Mission
+<?php ltImport('PlgMyTailwind', 'tailwind_4_cdn.js'); ?>
+<style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
+<?php ltImport('PlgMyFontAwesome', 'font-awesome.css'); ?>
+<section id="about" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
+  <div class="grid xl:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="xl:col-span-5 space-y-5">
+      <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20">
+        About Us
       </span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
-        Born from Security Research. Built for Modern Builders.
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white leading-tight">
+        Welcome to Lifetech OCMS. The leading CMS platform for web development
       </h2>
-      <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-        Our story began in 2016 when <strong class="text-slate-200">Ajayi Abolore</strong>,
-        founder of LifeTech OCMS, responded to widespread website hijacking and
-        blocklisting. Following extensive research and testing at
-        <strong class="text-slate-200">Ogun State Institute of Technology (OGITECH), Igbesa</strong>,
-        LifeTech OCMS launched its first release in 2021—empowering developers
-        to build secure, modular websites rapidly and efficiently.
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        Our story started in 2016 when Ajayi Abolore, the founder of Lifetech OCMS, was triggered by the rate at which websites were being blocklisted or hijacked by hackers. Following research and testing at Ogun State Institute of Technology (OGITECH), Igbesa, Lifetech OCMS launched in 2021—empowering developers to build secure websites quickly and efficiently.
       </p>
-      <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
-        <span class="inline-flex items-center gap-1.5 text-emerald-400">
-          <i class="fa-solid fa-shield-halved"></i> Est. 2016 Research
-        </span>
-        <span class="text-slate-600">•</span>
-        <span class="inline-flex items-center gap-1.5 text-cyan-300">
-          <i class="fa-solid fa-code-commit"></i> v1.0.0 Released 2021
-        </span>
-      </div>
     </div>
 
-    <!-- Right Column: 2x2 Milestone Bento Grid -->
     <div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <div class="bento-card spotlight-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div
-            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4"
-          >
-            <i class="fa-solid fa-award"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white">Dedication</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Dedicated to Late Mr Aluko Temitope Sunday from the Computer Science
-            Department, OGITECH, Igbesa.
-          </p>
+      <div class="rounded-2xl bg-white/95 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-award"></i>
         </div>
-        <div class="mt-5 pt-3 border-t border-white/5 text-[11px] font-mono text-emerald-400">
-          In Memoriam • OGITECH
-        </div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Dedication</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Dedicated to Late Mr Aluko Temitope Sunday from Comp Sci. Dept, OGITECH, Igbesa.</p>
       </div>
 
-      <div class="bento-card spotlight-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div
-            class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 flex items-center justify-center mb-4"
-          >
-            <i class="fa-solid fa-seedling"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white">Origination</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Designed and incubated in the Computer Science Department at Ogun
-            State Institute of Technology, Igbesa.
-          </p>
+      <div class="rounded-2xl bg-white/95 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-seedling"></i>
         </div>
-        <div class="mt-5 pt-3 border-t border-white/5 text-[11px] font-mono text-cyan-300">
-          Academic Foundation
-        </div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Origination</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Designed from the Computer Science Department at Ogun State Institute of Technology, Igbesa.</p>
       </div>
 
-      <div class="bento-card spotlight-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div
-            class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 flex items-center justify-center mb-4"
-          >
-            <i class="fa-solid fa-rocket"></i>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white">Start-up Platform</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            Asst. Prof. Olufunke Akinkurolere provided the CBE platform to launch
-            and stress-test framework scalability.
-          </p>
+      <div class="rounded-2xl bg-white/95 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-rocket"></i>
         </div>
-        <div class="mt-5 pt-3 border-t border-white/5 text-[11px] font-mono text-indigo-300">
-          Production Scalability
-        </div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Start-up Platform</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Asst. Prof. Olufunke Akinkurolere gave us the CBE platform to start with and improve scalability.</p>
       </div>
 
-      <div class="bento-card spotlight-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 flex items-center justify-center"
-            >
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <span
-              class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25"
-              >Pending</span
-            >
-          </div>
-          <h3 class="font-display font-bold text-lg text-white">Current Innovation</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            The <code class="font-mono text-amber-300 text-xs">li-li</code> AI
-            system is in development to scaffold 70% of standard OCMS modules.
-          </p>
+      <div class="rounded-2xl bg-white/95 dark:bg-[#0D1322]/90 border border-slate-200 dark:border-white/10 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-brain"></i>
         </div>
-        <div class="mt-5 pt-3 border-t border-white/5 text-[11px] font-mono text-amber-300">
-          Next-Gen R&amp;D
-        </div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Current Innovation</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">An AI system named li-li is under development to scaffold 70% completion modules for developers.</p>
       </div>
     </div>
-  </div>
-
-  <!-- Ecosystem Links Marquee -->
-  <?php
-    $ecoLinks = [
-      ['href' => 'https://github.com/lifetechOCMS?tab=repositories', 'ext' => true, 'hover' => 'hover:text-cyan-300 hover:border-cyan-500/30', 'icon' => 'fa-brands fa-github', 'label' => 'GitHub Repositories'],
-      ['href' => 'https://github.com/lifetechOCMS/lifetechocms/issues', 'ext' => true, 'hover' => 'hover:text-rose-300 hover:border-rose-500/30', 'icon' => 'fa-solid fa-bug', 'label' => 'Report Issue'],
-      ['href' => 'https://github.com/lifetechOCMS/docs/blob/master/contributing.md', 'ext' => true, 'hover' => 'hover:text-emerald-300 hover:border-emerald-500/30', 'icon' => 'fa-solid fa-code-branch', 'label' => 'Contribution Guide'],
-      ['href' => '#forum', 'ext' => false, 'hover' => 'hover:text-sky-300 hover:border-sky-500/30', 'icon' => 'fa-solid fa-comments', 'label' => 'Developer Forum'],
-      ['href' => 'https://lifetech.host/hubs/Docs', 'ext' => true, 'hover' => 'hover:text-purple-300 hover:border-purple-500/30', 'icon' => 'fa-solid fa-book', 'label' => 'Documentation'],
-    ];
-  ?>
-  <div
-    class="reveal-block w-full relative overflow-hidden pause-on-hover flex bg-[var(--lt-surface)] rounded-2xl border border-white/10 py-3.5 px-2"
-  >
-    <div
-      class="absolute left-0 top-0 bottom-0 w-12 md:w-20 lt-surface-fade-l z-10 pointer-events-none rounded-l-2xl"
-    ></div>
-
-    <div class="flex w-full items-center">
-      <?php for ($track = 0; $track < 2; $track++): ?>
-      <div
-        class="flex whitespace-nowrap gap-3 px-1.5 animate-infinite-scroll shrink-0 min-w-full justify-around"
-        <?= $track === 1 ? 'aria-hidden="true"' : '' ?>
-      >
-        <?php for ($rep = 0; $rep < 2; $rep++): ?>
-          <?php foreach ($ecoLinks as $link): ?>
-            <a
-              href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>"
-              <?= $link['ext'] ? 'target="_blank" rel="noopener"' : '' ?>
-              <?= $track === 1 ? 'tabindex="-1"' : '' ?>
-              class="px-4 py-2 bg-[var(--lt-bg)] rounded-xl border border-white/10 text-xs font-mono text-slate-300 <?= $link['hover'] ?> transition flex items-center gap-2 shrink-0"
-            >
-              <i class="<?= $link['icon'] ?>"></i> <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
-            </a>
-          <?php endforeach; ?>
-        <?php endfor; ?>
-      </div>
-      <?php endfor; ?>
-    </div>
-
-    <div
-      class="absolute right-0 top-0 bottom-0 w-12 md:w-20 lt-surface-fade-r z-10 pointer-events-none rounded-r-2xl"
-    ></div>
   </div>
 </section>
+<?php ltImport('MdUserLogin', 'AboutUs.js'); ?>
