@@ -3,8 +3,8 @@
     "description": "Lifetech OCMS - A Secure and Modular PHP Framework",
     "type": "library",
     "license": "MIT",
-    "version": "2.8.1",
-    "keywords": ["php", "framework", "secure", "modular", "LifetechOCMS", "CMSUK","Backend"],
+    "version": "2.8.2",
+    "keywords": ["php", "framework", "secure", "modular", "LifetechOCMS", "CMSUK","Backend","themes","plugins"],
     "homepage": "https://www.lifetech.host", 
     "autoload": {
         "psr-4": { 
