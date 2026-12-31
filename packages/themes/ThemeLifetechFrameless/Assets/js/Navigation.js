@@ -70,7 +70,9 @@
 
       tabbar.querySelectorAll(".lt-mob-tab").forEach((tab) => {
         const tabRoute = tab.dataset.route || "/";
-        tab.href = `${siteUrl}${tabRoute.startsWith("/") ? tabRoute : `/${tabRoute}`}`;
+        tab.href = /^https?:\/\//i.test(tabRoute)
+          ? tabRoute
+          : `${siteUrl}${tabRoute.startsWith("/") ? tabRoute : `/${tabRoute}`}`;
       });
 
       let basePath = "";

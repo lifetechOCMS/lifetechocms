@@ -135,7 +135,7 @@ class TbContentService
         $this->contentModel->updatedAt           = $this->ltNow;
         $this->contentModel->createdAt           = $this->ltNow;
 
-        if ($roleExist && $packageResourceType === 'Views') {
+        if ($roleExist && ($packageResourceType === 'Views' || (($contentType === 'text' || $contentType === 'html') && $isPage))) {
             $this->contentModel->$developerRoleId = 1;
         }
 
@@ -373,29 +373,55 @@ class TbContentService
 
         $contentModel->orderBy('sort_order')->get();
 
-        if (is_array($contentModel->responseData)) {
+        if (is_array($contentModel->responseData) && !empty($contentModel->responseData)) {
+            $needsAnyPageInfo = false;
             foreach ($contentModel->responseData as $data) {
+                $typeLower = strtolower((string) ($data->contentType ?? ''));
+                if (in_array($typeLower, ['text', 'html'], true) || (($data->packageResourceType ?? '') === 'Views')) {
+                    $needsAnyPageInfo = true;
+                    break;
+                }
+            }
+
+            // Batch-load tb_page rows once to avoid N+1 queries and query-state reuse bugs.
+            $pageMap = [];
+            if ($needsAnyPageInfo) {
+                $pageModel->select('package_name, page_name, route_path, theme_layout, theme_layout_package');
+                if (!empty($packageName)) {
+                    $pageModel->where('packageName', '=', $packageName);
+                } elseif (in_array(strtolower((string) $contentType), ['text', 'html'], true)) {
+                    $pageModel->where('createdFrom', '=', 'FromLifeContent');
+                }
+                $pageRows = $pageModel->get();
+                if (is_array($pageRows)) {
+                    foreach ($pageRows as $p) {
+                        $pPkg  = strtolower(trim((string) ($p->packageName ?? '')));
+                        $pName = strtolower(trim((string) ($p->pageName ?? '')));
+                        if ($pName !== '') {
+                            $pageMap["{$pPkg}|{$pName}"] = $p;
+                        }
+                    }
+                }
+            }
+
+            foreach ($contentModel->responseData as $data) {
+                $typeLower     = strtolower((string) ($data->contentType ?? ''));
+                $isLifeContent = in_array($typeLower, ['text', 'html'], true);
+
                 // Load file content if contentType is 'html' or 'text'
-                if ($data->contentType === 'html' || $data->contentType === 'text') {
+                if ($isLifeContent) {
                     $filePath = "includes/lifecontents/" . $data->contentName;
                     if (file_exists($filePath)) {
                         $data->contentBody = file_get_contents($filePath);
                     }
                 }
 
-                if (($data->packageResourceType ?? '') === 'Views') {
-                    if ($data->packageName !== null) {
-                        $pageRows = $pageModel->select('route_path, theme_layout, theme_layout_package')
-                            ->where('packageName', '=', $data->packageName)
-                            ->andWhere('pageName', '=', $data->contentName)
-                            ->get();
-                    } else {
-                        $pageRows = $pageModel->select('route_path, theme_layout, theme_layout_package')
-                            ->where('pageName', '=', $data->contentName)
-                            ->get();
-                    }
+                $needsPageInfo = $isLifeContent || (($data->packageResourceType ?? '') === 'Views');
+                if ($needsPageInfo) {
+                    $pkgKey      = strtolower(trim((string) ($data->packageName ?? '')));
+                    $nameKey     = strtolower(trim((string) ($data->contentName ?? '')));
+                    $pageContent = $pageMap["{$pkgKey}|{$nameKey}"] ?? ($pkgKey !== '' ? null : ($pageMap["|{$nameKey}"] ?? null));
 
-                    $pageContent = !empty($pageRows) ? $pageRows[0] : null;
                     $contentArr[] = array_merge((array) $data, [
                         'routePath'          => $pageContent->routePath ?? null,
                         'themeLayout'        => $pageContent->themeLayout ?? null,

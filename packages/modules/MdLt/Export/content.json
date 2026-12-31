@@ -17,7 +17,7 @@
         "sortOrder": 1,
         "description": "the model for page content",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -40,7 +40,7 @@
         "sortOrder": 1,
         "description": "the controller for page content",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -63,7 +63,7 @@
         "sortOrder": 1,
         "description": "the service for page content",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -86,7 +86,7 @@
         "sortOrder": 1,
         "description": "this the model for packages",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -109,7 +109,7 @@
         "sortOrder": 1,
         "description": "this is the controller for packages",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -127,12 +127,12 @@
         "contentName": "TbPackageService.php",
         "contentCategory": null,
         "contentBody": "",
-        "ccurrent": "e2b4faa7b04651fc1a7bf300569cb839",
-        "ccname": "34306d99c63613fad5b2a140398c0420",
+        "ccurrent": "c75cc9b9853c73beaa75de3959c9eb21",
+        "ccname": "690bb330e5e7e3e07867fafc4d32ec82",
         "sortOrder": 1,
         "description": "this is the services for packages",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-31 16:02:21",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -155,7 +155,7 @@
         "sortOrder": 1,
         "description": "Lifetech File Management",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -178,7 +178,7 @@
         "sortOrder": 1,
         "description": "Form Role Model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -201,7 +201,7 @@
         "sortOrder": 1,
         "description": "Lifetech Response model content",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -224,7 +224,7 @@
         "sortOrder": 17,
         "description": "Lifetech Response Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -247,7 +247,7 @@
         "sortOrder": 25,
         "description": "Response Service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -270,7 +270,7 @@
         "sortOrder": 9,
         "description": "Lifetech Page Service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -293,7 +293,7 @@
         "sortOrder": 41,
         "description": "Lifetech Site Info Model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -316,7 +316,7 @@
         "sortOrder": 49,
         "description": "Lifetech Site Info Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -339,7 +339,7 @@
         "sortOrder": 57,
         "description": "Api Route Model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -362,7 +362,7 @@
         "sortOrder": 65,
         "description": "Software update model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -385,7 +385,7 @@
         "sortOrder": 73,
         "description": "Software Update Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -408,7 +408,7 @@
         "sortOrder": 81,
         "description": "Table Management Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -431,7 +431,7 @@
         "sortOrder": 89,
         "description": "Table Management Service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -454,7 +454,7 @@
         "sortOrder": 97,
         "description": "Dashboard Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -477,7 +477,7 @@
         "sortOrder": 105,
         "description": "AiChatController",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -500,10 +500,33 @@
         "sortOrder": 113,
         "description": "display error",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
+    },
+    {
+        "ltId": "177927424714930",
+        "packageName": "MdLt",
+        "pageType": "theme",
+        "useLiferazor": 0,
+        "storeType": "folder",
+        "packageResourceType": "Views",
+        "isThemeDefault": 0,
+        "contentType": "module",
+        "contentSource": "user",
+        "contentName": "Dashboard.html",
+        "contentCategory": "",
+        "contentBody": "",
+        "ccurrent": "b5f8dbe31a8e7c0d7af7646408baa68f",
+        "ccname": "ac627ab1ccbdb62ec96e702f07f6425b",
+        "sortOrder": 121,
+        "description": "Dashboard Content",
+        "additionalPath": null,
+        "updatedAt": "2026-12-26 20:21:51",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 1
     },
     {
         "ltId": "178618982727580",
@@ -523,7 +546,7 @@
         "sortOrder": 129,
         "description": null,
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -546,7 +569,7 @@
         "sortOrder": 121,
         "description": null,
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -569,7 +592,7 @@
         "sortOrder": 137,
         "description": "LtCsrf is a LifeTechOCMS core security service that generates and validates Cross-Site Request Forgery (CSRF) tokens. It helps protect authenticated and anonymous web forms from unauthorized cross-site submissions by ensuring that state-changing requests contain a valid session-associated token.",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -592,7 +615,7 @@
         "sortOrder": 145,
         "description": "Lt Global Configuration Script",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -615,7 +638,7 @@
         "sortOrder": 153,
         "description": "Provides server and API configuration to JavaScript-based applications, including the API base URL and site host address, through the global window.LT_CONFIG object",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-27 12:55:35",
+        "updatedAt": "2026-12-27 13:55:35",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -638,7 +661,7 @@
         "sortOrder": 161,
         "description": "Provides site information, branding, contact details, social links and resource paths to JavaScript-based applications.",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -661,7 +684,7 @@
         "sortOrder": 169,
         "description": "Ide Cmd Controller",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-23 18:01:34",
+        "updatedAt": "2026-12-23 19:01:34",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -684,7 +707,7 @@
         "sortOrder": 185,
         "description": "Synchronized from file manager",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-23 18:09:10",
+        "updatedAt": "2026-12-23 19:09:10",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -707,7 +730,7 @@
         "sortOrder": 177,
         "description": "Synchronized from file manager",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-23 18:09:10",
+        "updatedAt": "2026-12-23 19:09:10",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -730,7 +753,7 @@
         "sortOrder": 193,
         "description": "Synchronized from file manager",
         "additionalPath": "\/",
-        "updatedAt": "2026-12-23 18:09:10",
+        "updatedAt": "2026-12-23 19:09:10",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -753,7 +776,7 @@
         "sortOrder": 217,
         "description": "Auto Created Content",
         "additionalPath": null,
-        "updatedAt": "2026-12-27 10:59:25",
+        "updatedAt": "2026-12-27 11:59:25",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -776,7 +799,7 @@
         "sortOrder": 209,
         "description": "Auto Created Content",
         "additionalPath": null,
-        "updatedAt": "2026-12-27 10:58:14",
+        "updatedAt": "2026-12-27 11:58:14",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -799,7 +822,7 @@
         "sortOrder": 201,
         "description": "Auto Created Content",
         "additionalPath": null,
-        "updatedAt": "2026-12-27 10:55:05",
+        "updatedAt": "2026-12-27 11:55:05",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -822,7 +845,7 @@
         "sortOrder": 1,
         "description": "Route for this module..Autmotically all your View will use this router to determine the controllers to invoke",
         "additionalPath": null,
-        "updatedAt": "2026-12-27 11:07:11",
+        "updatedAt": "2026-12-27 12:07:11",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -845,7 +868,7 @@
         "sortOrder": 1,
         "description": "this is going to implement the convention name cases",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -868,7 +891,7 @@
         "sortOrder": 1,
         "description": "this is component manager for separating task for user roles",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -891,7 +914,7 @@
         "sortOrder": 1,
         "description": "This is the service that handle navigation between two or more pages",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 1,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -914,7 +937,7 @@
         "sortOrder": 1,
         "description": "this is the route services",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -937,7 +960,7 @@
         "sortOrder": 1,
         "description": "this is the site information service for your website",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -960,7 +983,7 @@
         "sortOrder": 1,
         "description": "This is the services for responses on the framework",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -983,7 +1006,7 @@
         "sortOrder": 1,
         "description": "this is the url request services from the framework",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1006,7 +1029,7 @@
         "sortOrder": 1,
         "description": "this is the session services for the framework",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1029,7 +1052,7 @@
         "sortOrder": 1,
         "description": "This is the validator services for input and the rest",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1052,7 +1075,7 @@
         "sortOrder": 1,
         "description": "this is the user authentication services on the framework",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1075,7 +1098,7 @@
         "sortOrder": 1,
         "description": "this is the Maplite ORM for the database interaction",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1098,7 +1121,7 @@
         "sortOrder": 1,
         "description": "this is lifetech Web Token service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1121,7 +1144,7 @@
         "sortOrder": 1,
         "description": "this is the service for date settings",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1144,7 +1167,7 @@
         "sortOrder": 1,
         "description": "this is the mail configuration setting",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1167,7 +1190,7 @@
         "sortOrder": 1,
         "description": "this is the file management service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1190,7 +1213,7 @@
         "sortOrder": 1,
         "description": "this is the model for tb users",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1213,7 +1236,7 @@
         "sortOrder": 1,
         "description": "this is the user model controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1236,7 +1259,7 @@
         "sortOrder": 1,
         "description": "this is the user model services",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1259,7 +1282,7 @@
         "sortOrder": 1,
         "description": "this is the general service functions for the module",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1282,7 +1305,7 @@
         "sortOrder": 1,
         "description": "this is the model to role",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1305,7 +1328,7 @@
         "sortOrder": 1,
         "description": "this is the controller for tb role",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1328,7 +1351,7 @@
         "sortOrder": 1,
         "description": "this is the service",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1351,7 +1374,7 @@
         "sortOrder": 1,
         "description": "Module Content model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1374,7 +1397,7 @@
         "sortOrder": 1,
         "description": "Module content controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1392,12 +1415,12 @@
         "contentName": "TbContentService.php",
         "contentCategory": null,
         "contentBody": "",
-        "ccurrent": "1e7a7e98367a0c629d19a472d98b7c10",
-        "ccname": "05ee45de8d877c3949760a94fa691533",
+        "ccurrent": "e997af46d99beec445d79c7ead3572a1",
+        "ccname": "b43a6403c17870707ca3c44984a2da22",
         "sortOrder": 1,
         "description": "Module Content Services",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-31 13:33:18",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1420,7 +1443,7 @@
         "sortOrder": 1,
         "description": "lifetech menu model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1443,7 +1466,7 @@
         "sortOrder": 1,
         "description": "Lifetech Menu Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1466,7 +1489,7 @@
         "sortOrder": 1,
         "description": "Lifetech Menu Services",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1489,7 +1512,7 @@
         "sortOrder": 1,
         "description": "Page Model",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0
@@ -1512,7 +1535,7 @@
         "sortOrder": 1,
         "description": "Lifetech page Controller",
         "additionalPath": null,
-        "updatedAt": "2026-12-25 04:15:53",
+        "updatedAt": "2026-12-25 05:15:53",
         "c81e728d9d4c2f": 0,
         "accbc87e4b5ce2": 0,
         "ri3wqzb4sc1v": 0

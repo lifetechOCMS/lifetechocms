@@ -126,6 +126,7 @@ class TbPackageService
             $packageName = trim($model->packageName ?? '');
             $packageType = trim($model->packageType ?? '');
             $rawDepends  = $this->request->dependsOn ?? '[]';
+            $isPublished = $model->isPublished ?? '1';
         
             // 1. Strict Package Name Validation (Fixes Bug #7: prevents spaces, slashes, path traversal)
             if (!preg_match('/^[A-Za-z0-9_-]+$/', $packageName)) {
@@ -169,6 +170,7 @@ class TbPackageService
             $packageId        = ltId();
             $model->ltId      = $packageId;
             $model->dependsOn = $dependsOnJson;
+            $model->isPublished = $isPublished;
             $model->updatedBy = $this->userId;
             $model->updatedAt = $this->ltNow;
             $model->createdAt = $this->ltNow;
@@ -186,7 +188,7 @@ class TbPackageService
                 'packageType'  => $packageType,
                 'version'      => $model->version,
                 'dependsOn'    => $dependsOnArray,
-                'isPublished'  => $model->isPublished ?? '1',
+                'isPublished'  => $isPublished,
                 'readme'       => $model->readme,
                 'description'  => $model->description,
                 'languageUsed' => $model->languageUsed,
